@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار – التربية الإسلامية – الصف الخامس</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1"></head>
+<body><div class="wrap"><div class="paper" id="app"><p style="padding:30px;text-align:center">جارٍ تحميل الاختبار...</p></div></div>
+<script src="engine.js?v=1"></script>
+<script>
+const id=(new URLSearchParams(location.search).get("id")||"").replace(/[^a-z0-9]/gi,"");
+const s=document.createElement("script"); s.src="data/"+id+".js?v=1";
+s.onload=()=>render(window.EX); s.onerror=()=>{document.getElementById("app").innerHTML='<p style="padding:30px;text-align:center">لم يُعثر على الاختبار. <a href="index.html">العودة إلى القائمة</a></p>'};
+document.body.appendChild(s);
+</script></body></html>
