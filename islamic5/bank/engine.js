@@ -34,7 +34,7 @@ function render(EX) {
     if (sec.note) h += `<div class="qdesc">${sec.note}</div>`;
     sec.items.forEach(it => {
       const id = "i" + ITEMS.length; it.id = id; it.sec = si; it.m = it.m || 1; ITEMS.push(it);
-      h += `<div class="item" id="box_${id}">${it.head ? `<div class="ihead">${it.head}</div>` : ""}<div class="stem"><span class="num">${it.n || ""}</span>${it.s} <span class="mm">(${fm(it.m)} ${it.m > 2 && it.m <= 10 ? "درجات" : (it.m == 2 ? "درجتان" : "درجة")})</span></div>`;
+      h += `<div class="item" id="box_${id}">${it.head ? `<div class="ihead">${it.head}</div>` : ""}<div class="stem"><span class="num">${it.n || ""}</span>${it.s} <span class="mm">(${it.m == 2 ? "درجتان" : it.m == 1 ? "درجة واحدة" : fm(it.m) + " " + (it.m > 2 && it.m <= 10 ? "درجات" : "درجة")})</span></div>`;
       if (it.t === "mcq") h += `<div class="opts">${it.o.map((o, k) => `<label class="opt" id="${id}_o${k}"><input type="radio" name="${id}" value="${k}"> ${o}</label>`).join("")}</div>`;
       else if (it.t === "tf") h += `<div class="tf"><label class="opt" id="${id}_oT"><input type="radio" name="${id}" value="T"> صح ✔</label><label class="opt" id="${id}_oF"><input type="radio" name="${id}" value="F"> خطأ ✘</label></div>` + (it.fix ? `<div class="fixrow">إن كانت خطأ فصحّح ما تحته خط: <input class="txt" name="${id}_fix" placeholder="التصحيح"></div>` : "");
       else if (it.t === "fill") h += `<div><input class="txt" name="${id}" placeholder="اكتب الإجابة"></div>`;
