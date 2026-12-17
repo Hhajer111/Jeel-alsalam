@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الاختبار النهائي – الرياضيات – الصف السابع – الفصل الأول</title>
+<style>
+:root{--c1:#0e6e8c;--c2:#1a9aa0;--gold:#c98a1b;--ink:#1d2b36;--muted:#5d6b75;--line:#dfe6ec;--ok:#1e8c4e;--bad:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:#eef4f7;color:var(--ink);font-family:"Times New Roman",Times,serif;font-size:19px;line-height:1.9}
+.wrap{max-width:920px;margin:0 auto;padding:18px}
+.paper{background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(14,110,140,.12);overflow:hidden}
+header.top{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;padding:20px 26px 16px}
+header.top .row{display:flex;justify-content:space-between;font-weight:bold;font-size:17px;line-height:1.7}
+header.top h1{margin:8px 0 2px;font-size:25px;text-align:center}
+header.top .sub{text-align:center;font-size:18px}
+.meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:1px 14px;border-radius:30px;font-size:16px}
+.student{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px 24px;background:#f6fafc;border-bottom:2px solid var(--line)}
+.student label{font-weight:bold;font-size:16px;color:var(--c1)}
+.student input{width:100%;font:inherit;font-size:17px;padding:5px 10px;border:1.5px solid var(--line);border-radius:8px}
+.instructions{padding:12px 26px;border-bottom:1px dashed var(--line);font-size:17px;color:var(--muted)}
+.instructions b{color:var(--ink)}
+.instructions .key{background:#fff8e6;border:1px solid #f0d9a6;border-radius:10px;padding:6px 12px;margin-top:6px;color:var(--ink)}
+.timer{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:8px 22px;font-size:16px}
+.timer .t{font-weight:bold;color:var(--c1);font-size:19px}.timer .t.warn{color:var(--bad)}
+.prog{flex:1;margin:0 16px;height:8px;background:#e7eef2;border-radius:6px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+section.q{padding:6px 26px 16px;border-bottom:2px solid var(--line)}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin:14px 0 4px;gap:10px}
+.qhead h2{margin:0;font-size:21px;color:var(--c1)}
+.qhead .mk{background:var(--gold);color:#fff;border-radius:30px;padding:0 14px;font-weight:bold;font-size:16px;white-space:nowrap}
+.qdesc{color:var(--muted);font-size:17px}
+.item{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;background:#fff}
+.item.answered{border-color:#a9d3e0}
+.item .stem{font-weight:bold}
+.num{display:inline-block;min-width:30px;height:30px;line-height:30px;text-align:center;background:var(--c1);color:#fff;border-radius:50%;font-size:15px;margin-left:8px}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 12px;margin-top:6px}
+.opts.two{grid-template-columns:repeat(2,1fr)}
+.opt{display:flex;align-items:center;gap:8px;padding:3px 10px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+.opt:hover{background:#f1f7fa}
+.opt input{accent-color:var(--c1);width:18px;height:18px}
+.ansin{display:inline-flex;align-items:center;gap:6px;margin-top:4px}
+.ansin input{direction:ltr;font:inherit;font-size:19px;width:150px;padding:2px 10px;border:1.5px solid var(--gold);border-radius:8px;background:#fffdf6;text-align:center}
+.part{margin:6px 0;padding:4px 0;border-top:1px dashed var(--line)}
+.part:first-of-type{border-top:none}
+textarea{width:100%;min-height:70px;font:inherit;font-size:17px;padding:6px 10px;border:1.5px dashed #b9c7cf;border-radius:10px;margin-top:6px;resize:vertical}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 2px;font-size:.9em}
+.fr i{font-style:normal;padding:0 3px}.fr i:first-child{border-bottom:1.5px solid currentColor}
+.m{white-space:nowrap}
+.lvl{display:inline-block;font-size:13px;border-radius:20px;padding:0 10px;margin-right:6px;border:1px solid var(--line);color:var(--muted);font-weight:normal}
+.actions{padding:22px;text-align:center}
+button{font:inherit;font-size:19px;font-weight:bold;border:none;border-radius:12px;padding:10px 34px;cursor:pointer}
+.submit{background:var(--c1);color:#fff}
+.ghost{background:#fff;color:var(--c1);border:2px solid var(--c1)}
+.result-card{margin:20px 26px;border-radius:16px;padding:20px;background:linear-gradient(135deg,#fff8e6,#fff);border:2px solid var(--gold);text-align:center}
+.result-card .big{font-size:46px;font-weight:bold;color:var(--c1);line-height:1.2}
+.result-card .grade{font-size:22px;font-weight:bold}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px;font-size:16px}.stats b{display:block;font-size:20px;color:var(--c1)}
+.sectab{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}.sectab td,.sectab th{border:1px solid var(--line);padding:4px 8px}.sectab th{background:#f6fafc}
+.fb{margin-top:8px;padding:8px 12px;border-radius:10px;font-size:17px}
+.fb.ok{background:#e8f6ee;border:1px solid #bfe3cd}.fb.bad{background:#fdeceb;border:1px solid #f3c6c1}
+.fb .lbl{font-weight:bold}
+.badge{float:left;font-weight:bold;border-radius:20px;padding:0 12px;font-size:15px;color:#fff}.badge.ok{background:var(--ok)}.badge.bad{background:var(--bad)}
+.sol{background:#f4f8ff;border:1px solid #d5e2f5;border-radius:10px;padding:6px 12px;margin-top:6px}
+.item.ok{border-color:#9fd6b5}.item.bad{border-color:#efb1aa}
+.opt.correct{background:#e8f6ee;border-color:#9fd6b5}.opt.wrong{background:#fdeceb;border-color:#efb1aa}
+.ansin input.okc{border-color:var(--ok);background:#e8f6ee}.ansin input.badc{border-color:var(--bad);background:#fdeceb}
+.footer{text-align:center;color:var(--muted);font-size:15px;padding:12px}
+.hidden{display:none}
+@media(max-width:700px){.student{grid-template-columns:1fr}.opts{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr}}
+@media print{.timer,.actions,.noprint{display:none!important}body{background:#fff}.paper{box-shadow:none}.item{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="paper">
+<header class="top">
+  <div class="row"><span>سلطنة عُمان<br>وزارة التعليم</span><span style="text-align:left">العام الدراسي<br>٢٠٢٦ / ٢٠٢٧ م</span></div>
+  <h1>اختبار نهاية الفصل الدراسي الأول</h1>
+  <div class="sub">مادة الرياضيات – الصف السابع</div>
+  <div class="meta"><span>الدرجة الكلية: ٤٠ درجة</span><span>عدد الأسئلة: ٣ أسئلة</span><span>الزمن: ٩٠ دقيقة</span></div>
+</header>
+<div class="student">
+  <div><label>اسم الطالب/ ـة</label><input id="sname" placeholder="اكتب اسمك الثلاثي"></div>
+  <div><label>الصف/ الشعبة</label><input id="sclass" placeholder="مثال: سابع/ ٣"></div>
+  <div><label>المدرسة</label><input id="sschool" placeholder="اسم المدرسة"></div>
+</div>
+<div class="instructions">
+  <b>تعليمات الاختبار:</b> أجب عن جميع الأسئلة. لكل إجابة صحيحة <b>درجة واحدة</b>. يمكنك استخدام ورقة خارجية للحل، ثم اكتب الناتج النهائي في المربع. عند الضغط على «تسليم الاختبار» تظهر درجتك في كل سؤال مع الحل النموذجي.
+  <div class="key">✍️ <b>طريقة كتابة الإجابة:</b> اكتب الأرقام فقط دون الوحدة • العدد السالب بإشارة (-) مثل ‎-7‎ • الكسر العشري بالفاصلة مثل ٤,٦٥ • الكسر الاعتيادي بالشكل ٣/٤ في أبسط صورة. يمكنك الكتابة بالأرقام العربية أو الإنجليزية.</div>
+</div>
+<div class="timer" id="timerBar"><span>الوقت المتبقي: <span class="t" id="tleft">٩٠:٠٠</span></span><div class="prog"><i id="progBar"></i></div><span id="progTxt"></span></div>
+<div id="resultArea"></div>
+<form id="exam" onsubmit="return false" autocomplete="off"></form>
+<div class="actions" id="actions"><button class="submit" id="submitBtn" type="button">تسليم الاختبار ✔</button></div>
+<div class="actions hidden noprint" id="afterActions"><button class="ghost" type="button" onclick="window.print()">🖨️ طباعة النتيجة</button></div>
+<div class="footer">مع تمنياتنا لكم بالتوفيق والنجاح 🌟</div>
+</div></div>
+
+<script>
+const ar=s=>String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const F=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+const M=s=>`<span class="m">${s}</span>`;
+const LV={m:"معرفة",t:"تطبيق",r:"استدلال"};
+
+const SECTIONS=[
+{title:"السؤال الأول: اختر الإجابة الصحيحة",desc:"ظلّل البديل الصحيح.",type:"mcq",items:[
+ {lv:"m",s:"العدد الأولي من بين الأعداد الآتية هو:",o:["٢١","٢٧","٢٩","٣٣"],a:2,sol:"٢٩ له عاملان فقط (١ و ٢٩). أما ٢١ = ٣ × ٧ ، ٢٧ = ٣ × ٩ ، ٣٣ = ٣ × ١١"},
+ {lv:"m",s:`ناتج ${M("⁻٧ × ⁻٣")} يساوي:`,o:["⁻٢١","٢١","⁻١٠","١٠"],a:1,sol:"إشارتان متشابهتان ← الناتج موجب: ٧ × ٣ = ٢١"},
+ {lv:"m",s:"قيمة ∛٦٤ تساوي:",o:["٨","٤","١٦","٣٢"],a:1,sol:"٤ × ٤ × ٤ = ٦٤ ← ∛٦٤ = ٤"},
+ {lv:"m",s:"أيّ زوج مما يأتي يمثّل حدّين متشابهين؟",o:["٣س ، ٣ص","٣س ، ٥س","٢س ، ٢س<sup>٢</sup>","٤ ، ٤س"],a:1,sol:"الحدود المتشابهة لها المتغير نفسه بالأس نفسه: ٣س و ٥س"},
+ {lv:"m",s:"تقريب العدد ٥٩,٥٢ لأقرب منزلة عشرية واحدة هو:",o:["٥٩,٥","٥٩,٦","٦٠","٥٩,٥٢"],a:0,sol:"الرقم بعد المنزلة الأولى هو ٢ < ٥ ← نُبقي الرقم: ٥٩,٥"},
+ {lv:"m",s:"٣,٥ كغم = ............ غم",o:["٣٥","٣٥٠","٣٥٠٠","٣٥٠٠٠"],a:2,sol:"من وحدة كبيرة إلى صغيرة نضرب: ٣,٥ × ١٠٠٠ = ٣٥٠٠ غم"},
+ {lv:"m",s:"مجموع قياسات زوايا المثلث يساوي:",o:["٩٠°","١٨٠°","٢٧٠°","٣٦٠°"],a:1,sol:"مجموع قياسات زوايا المثلث = ١٨٠°"},
+ {lv:"m",s:"عندما يقطع مستقيمٌ خطين متوازيين تكون الزاويتان المتبادلتان:",o:["متساويتين","مجموعهما ٩٠°","مجموعهما ٣٦٠°","مختلفتين دائمًا"],a:0,sol:"الزوايا المتبادلة متساوية (شكل Z)"},
+ {lv:"t",s:`أبسط صورة للكسر ${F("١٨","٢٤")} هي:`,o:[F("٩","١٢"),F("٣","٤"),F("٦","٨"),F("٢","٣")],a:1,sol:`ع م ك (١٨، ٢٤) = ٦ ← ${F("١٨ ÷ ٦","٢٤ ÷ ٦")} = ${F("٣","٤")}`},
+ {lv:"t",s:"أكبر كسر من بين الكسور الآتية هو:",o:[F("٢","٣"),F("٣","٥"),F("٧","١٢"),F("٥","٩")],a:0,sol:`بالتحويل لكسور عشرية: ${F("٢","٣")} ≈ ٠,٦٧ ، ${F("٣","٥")} = ٠,٦ ، ${F("٧","١٢")} ≈ ٠,٥٨ ، ${F("٥","٩")} ≈ ٠,٥٦ ← الأكبر ${F("٢","٣")}`},
+ {lv:"t",s:"مثلث طول قاعدته ١٠ سم وارتفاعه ٦ سم، مساحته تساوي:",o:["٦٠ سم<sup>٢</sup>","١٦ سم<sup>٢</sup>","٣٠ سم<sup>٢</sup>","٣٢ سم<sup>٢</sup>"],a:2,sol:`المساحة = ${F("١","٢")} × ١٠ × ٦ = ٣٠ سم<sup>٢</sup>`},
+ {lv:"t",s:"٢٥٪ من ٨٠ ريالًا تساوي:",o:["٢٠ ريالًا","٢٥ ريالًا","٤٠ ريالًا","٨ ريالات"],a:0,sol:`٢٥٪ = ${F("١","٤")} ← ٨٠ ÷ ٤ = ٢٠ ريالًا`}
+]},
+{title:"السؤال الثاني: أوجد الناتج واكتبه في المربع",desc:"احسب ثم اكتب الناتج النهائي فقط.",type:"num",items:[
+ {lv:"m",s:`${M("⁻١٢ − (⁻٥) =")}`,a:-7,show:"⁻٧",sol:"طرح السالب = جمع الموجب: ⁻١٢ + ٥ = ⁻٧"},
+ {lv:"m",s:`${M("٢٠ − ٣ × ٥ =")}`,a:5,show:"٥",sol:"الضرب أولًا: ٣ × ٥ = ١٥ ، ثم ٢٠ − ١٥ = ٥"},
+ {lv:"m",s:`${M("٢<sup>٣</sup> × ٣<sup>٢</sup> =")}`,a:72,show:"٧٢",sol:"٢<sup>٣</sup> = ٨ ، ٣<sup>٢</sup> = ٩ ← ٨ × ٩ = ٧٢"},
+ {lv:"m",s:"٤,٢ م = ............ سم",a:420,show:"٤٢٠",sol:"٤,٢ × ١٠٠ = ٤٢٠ سم"},
+ {lv:"t",s:"العامل المشترك الأكبر (ع م ك) للعددين ٢٤ ، ٣٠ =",a:6,show:"٦",sol:"٢٤ = ٢<sup>٣</sup> × ٣ ، ٣٠ = ٢ × ٣ × ٥ ← العوامل المشتركة ٢ × ٣ = ٦"},
+ {lv:"t",s:"المضاعف المشترك الأصغر (م م ص) للعددين ٦ ، ١٠ =",a:30,show:"٣٠",sol:"مضاعفات ٦: ٦، ١٢، ١٨، ٢٤، ٣٠ ... ومضاعفات ١٠: ١٠، ٢٠، ٣٠ ← م م ص = ٣٠"},
+ {lv:"t",s:`حل المعادلة: ${M("٣س + ٥ = ٢٠")} ، س =`,a:5,show:"٥",sol:"٣س = ٢٠ − ٥ = ١٥ ← س = ١٥ ÷ ٣ = ٥ ، التحقق: ٣(٥) + ٥ = ٢٠ ✔"},
+ {lv:"t",s:`${M("٣٧,٦٥ ÷ ٥ =")}`,a:7.53,show:"٧,٥٣",sol:"بالقسمة المطولة: ٣٧,٦٥ ÷ ٥ = ٧,٥٣ ، التحقق: ٧,٥٣ × ٥ = ٣٧,٦٥ ✔"},
+ {lv:"t",s:`${F("١","٢")} + ${F("١","٣")} = <small>(اكتب الكسر في أبسط صورة مثل ٣/٤)</small>`,a:[5,6],show:F("٥","٦"),sol:`نوحّد المقامات (م م ص = ٦): ${F("٣","٦")} + ${F("٢","٦")} = ${F("٥","٦")}`},
+ {lv:"t",s:`اكتب الكسر ${F("٣","٥")} في صورة نسبة مئوية: ............ ٪`,a:60,show:"٦٠٪",sol:`${F("٣","٥")} = ${F("٦٠","١٠٠")} = ٦٠٪`}
+]},
+{title:"السؤال الثالث: حل المسائل الآتية (مقالي)",desc:"اكتب خطوات الحل في المربع المخصص، ثم اكتب الناتج النهائي لكل فرع.",type:"prob",items:[
+ {lv:"t",s:"التعويض في العبارات والصيغ:",parts:[
+   {q:`(أ) أوجد قيمة العبارة ${M("٤م + ٣")} عندما م = ⁻٢`,a:-5,show:"⁻٥",sol:"٤(⁻٢) + ٣ = ⁻٨ + ٣ = ⁻٥"},
+   {q:"(ب) محيط المستطيل ح = ٢ل + ٢ض. أوجد ح عندما ل = ٨ سم ، ض = ٥ سم. ح =",a:26,show:"٢٦ سم",sol:"ح = ٢(٨) + ٢(٥) = ١٦ + ١٠ = ٢٦ سم"}]},
+ {lv:"r",s:"عمر أحمد س سنة، وعمر أخيه يساوي ضعف عمر أحمد ناقص ٣ سنوات. إذا كان مجموع عمريهما ٣٠ سنة:",parts:[
+   {q:"(أ) كوّن معادلة وحلّها لتجد عمر أحمد. س =",a:11,show:"١١ سنة",sol:"عمر الأخ = ٢س − ٣ ← س + ٢س − ٣ = ٣٠ ← ٣س = ٣٣ ← س = ١١"},
+   {q:"(ب) عمر أخيه =",a:19,show:"١٩ سنة",sol:"٢(١١) − ٣ = ١٩ سنة ، التحقق: ١١ + ١٩ = ٣٠ ✔"}]},
+ {lv:"t",s:"مستطيل طوله ١٢ سم وعرضه ٥ سم:",parts:[
+   {q:"(أ) مساحته = ............ سم<sup>٢</sup>",a:60,show:"٦٠ سم<sup>٢</sup>",sol:"المساحة = الطول × العرض = ١٢ × ٥ = ٦٠ سم<sup>٢</sup>"},
+   {q:"(ب) محيطه = ............ سم",a:34,show:"٣٤ سم",sol:"المحيط = ٢ × (١٢ + ٥) = ٢ × ١٧ = ٣٤ سم"}]},
+ {lv:"t",s:`دائرة طول نصف قطرها ٧ سم (استخدم π = ${F("٢٢","٧")}):`,parts:[
+   {q:"(أ) محيطها = ............ سم",a:44,show:"٤٤ سم",sol:`المحيط = ٢ × π × نق = ٢ × ${F("٢٢","٧")} × ٧ = ٤٤ سم`},
+   {q:"(ب) مساحتها = ............ سم<sup>٢</sup>",a:154,show:"١٥٤ سم<sup>٢</sup>",sol:`المساحة = π × نق<sup>٢</sup> = ${F("٢٢","٧")} × ٧ × ٧ = ٢٢ × ٧ = ١٥٤ سم<sup>٢</sup>`}]},
+ {lv:"r",s:`حديقة مستطيلة الشكل طولها ٢٠ م وعرضها ١٥ م، في وسطها بركة دائرية طول نصف قطرها ٣,٥ م (استخدم π = ${F("٢٢","٧")}):`,parts:[
+   {q:"(أ) مساحة البركة = ............ م<sup>٢</sup>",a:38.5,show:"٣٨,٥ م<sup>٢</sup>",sol:`${F("٢٢","٧")} × ٣,٥ × ٣,٥ = ١١ × ٣,٥ = ٣٨,٥ م<sup>٢</sup>`},
+   {q:"(ب) مساحة الحديقة المتبقية بدون البركة = ............ م<sup>٢</sup>",a:261.5,show:"٢٦١,٥ م<sup>٢</sup>",sol:"مساحة الحديقة = ٢٠ × ١٥ = ٣٠٠ م<sup>٢</sup> ← المتبقي = ٣٠٠ − ٣٨,٥ = ٢٦١,٥ م<sup>٢</sup>"}]},
+ {lv:"t",s:"الزوايا:",parts:[
+   {q:"(أ) مثلث قياسا زاويتين فيه ٤٥° و ٧٠°. قياس الزاوية الثالثة = ............ °",a:65,show:"٦٥°",sol:"١٨٠ − (٤٥ + ٧٠) = ١٨٠ − ١١٥ = ٦٥° (لأن مجموع زوايا المثلث ١٨٠°)"},
+   {q:"(ب) زاويتان متجاورتان على خط مستقيم، قياس إحداهما ١٢٠° والأخرى س. س = ............ °",a:60,show:"٦٠°",sol:"س = ١٨٠ − ١٢٠ = ٦٠° (لأن مجموع الزوايا على خط مستقيم ١٨٠°)"}]},
+ {lv:"t",s:"جهاز لوحي سعره ٢٤٠ ريالًا، وعليه خصم ١٥٪:",parts:[
+   {q:"(أ) قيمة الخصم = ............ ريالًا",a:36,show:"٣٦ ريالًا",sol:"١٠٪ من ٢٤٠ = ٢٤ ، ٥٪ = ١٢ ← ١٥٪ = ٢٤ + ١٢ = ٣٦ ريالًا"},
+   {q:"(ب) السعر بعد الخصم = ............ ريالًا",a:204,show:"٢٠٤ ريالات",sol:"٢٤٠ − ٣٦ = ٢٠٤ ريالات"}]},
+ {lv:"r",s:`في مدرسة ٦٠٠ طالب، ${F("٣","٨")} منهم يفضّلون مادة الرياضيات، و ٢٥٪ يفضّلون مادة العلوم، والباقون يفضّلون مادة اللغة العربية:`,parts:[
+   {q:"(أ) عدد الطلاب الذين يفضّلون الرياضيات =",a:225,show:"٢٢٥ طالبًا",sol:`${F("٣","٨")} × ٦٠٠ = ٦٠٠ ÷ ٨ × ٣ = ٧٥ × ٣ = ٢٢٥`},
+   {q:"(ب) عدد الطلاب الذين يفضّلون اللغة العربية =",a:225,show:"٢٢٥ طالبًا",sol:"العلوم: ٢٥٪ من ٦٠٠ = ١٥٠ ← اللغة العربية = ٦٠٠ − (٢٢٥ + ١٥٠) = ٢٢٥"}]},
+ {lv:"r",s:"اشترت دانة ٣ أكياس طحين كتلة كل منها ٧٥٠ غم، وكيسين كتلة كل منهما ١,٢ كغم:",parts:[
+   {q:"(أ) الكتلة الكلية للطحين بالكيلوغرام = ............ كغم",a:4.65,show:"٤,٦٥ كغم",sol:"٣ × ٧٥٠ = ٢٢٥٠ غم = ٢,٢٥ كغم ، ٢ × ١,٢ = ٢,٤ كغم ← المجموع = ٢,٢٥ + ٢,٤ = ٤,٦٥ كغم"},
+   {q:"(ب) وزّعت دانة الطحين كله بالتساوي على ٥ علب. كتلة الطحين في كل علبة بالغرام = ............ غم",a:930,show:"٩٣٠ غم",sol:"٤,٦٥ كغم = ٤٦٥٠ غم ← ٤٦٥٠ ÷ ٥ = ٩٣٠ غم"}]}
+]}
+];
+
+// ---------- parsing ----------
+function parseAns(raw){
+  if(!raw) return null;
+  let s=String(raw).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+  s=s.replace(/[٫,،]/g,".").replace(/[⁻−–—]/g,"-").replace(/[^0-9.\-\/]/g,"");
+  if(!s) return null;
+  if(!s.startsWith("-") && s.endsWith("-")) s="-"+s.slice(0,-1);
+  if(s.includes("/")){const [a,b]=s.split("/");const x=parseFloat(a),y=parseFloat(b);if(isNaN(x)||isNaN(y)||y===0)return null;return {frac:[x,y],val:x/y};}
+  const v=parseFloat(s); return isNaN(v)?null:{val:v};
+}
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function check(expected,raw){
+  const p=parseAns(raw); if(!p) return false;
+  if(Array.isArray(expected)){ if(!p.frac) return false; const [x,y]=p.frac; return Number.isInteger(x)&&Number.isInteger(y)&&gcd(x,y)===1&&Math.abs(x/y-expected[0]/expected[1])<1e-9; }
+  return Math.abs(p.val-expected)<1e-9;
+}
+
+// ---------- build ----------
+const form=document.getElementById("exam"); const UNITS=[]; let uid=0;
+SECTIONS.forEach((sec,si)=>{
+  const el=document.createElement("section"); el.className="q";
+  const marks=sec.items.reduce((a,i)=>a+(i.parts?i.parts.length:1),0);
+  el.innerHTML=`<div class="qhead"><h2>${sec.title}</h2><span class="mk">${ar(marks)} درجة</span></div><div class="qdesc">${sec.desc}</div>`;
+  sec.items.forEach((it,ii)=>{
+    const d=document.createElement("div"); d.className="item"; const num=`<span class="num">${ar(ii+1)}</span>`;
+    if(sec.type==="mcq"){ const id="u"+(uid++); it.id=id; UNITS.push({it,sec:si,kind:"mcq",lv:it.lv,box:d});
+      d.innerHTML=`<div class="stem">${num}${it.s}</div><div class="opts">${it.o.map((o,k)=>`<label class="opt" id="${id}_o${k}"><input type="radio" name="${id}" value="${k}"> ${["أ","ب","ج","د"][k]}) ${o}</label>`).join("")}</div>`;
+    } else if(sec.type==="num"){ const id="u"+(uid++); it.id=id; UNITS.push({it,sec:si,kind:"num",lv:it.lv,box:d});
+      d.innerHTML=`<div class="stem">${num}${it.s} <span class="ansin"><input name="${id}" inputmode="text" placeholder="الناتج"></span></div>`;
+    } else { let h=`<div class="stem">${num}${it.s}</div>`;
+      it.parts.forEach(p=>{ const id="u"+(uid++); p.id=id; UNITS.push({it:p,sec:si,kind:"num",lv:it.lv,box:d,part:true});
+        h+=`<div class="part" id="part_${id}">${p.q} <span class="ansin"><input name="${id}" placeholder="الناتج"></span></div>`; });
+      h+=`<textarea name="work_${si}_${ii}" placeholder="✍️ اكتب خطوات الحل هنا..."></textarea>`; d.innerHTML=h; }
+    el.appendChild(d);
+  });
+  form.appendChild(el);
+});
+const TOTAL=UNITS.length;
+function valOf(u){ if(u.kind==="mcq"){const r=form.querySelector(`[name="${u.it.id}"]:checked`);return r?r.value:null;} const v=form.querySelector(`[name="${u.it.id}"]`).value.trim(); return v||null; }
+function updateProg(){ let n=0; UNITS.forEach(u=>{if(valOf(u))n++;}); document.querySelectorAll(".item").forEach(b=>{const ins=[...b.querySelectorAll("input")];b.classList.toggle("answered",ins.some(i=>i.type==="radio"?i.checked:i.value.trim()));});
+  document.getElementById("progBar").style.width=(n/TOTAL*100)+"%"; document.getElementById("progTxt").textContent=`أجبت عن ${ar(n)} من ${ar(TOTAL)}`; return n; }
+form.addEventListener("input",updateProg); form.addEventListener("change",updateProg); updateProg();
+
+// ---------- timer ----------
+let left=90*60, done=false; const tEl=document.getElementById("tleft");
+const tick=setInterval(()=>{ if(done)return clearInterval(tick); left--; const m=Math.floor(left/60),s=left%60;
+  tEl.textContent=ar(String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")); if(left<=300)tEl.classList.add("warn");
+  if(left<=0){clearInterval(tick);alert("انتهى وقت الاختبار، سيتم تسليم إجاباتك الآن.");grade(true);} },1000);
+
+document.getElementById("submitBtn").onclick=()=>{
+  if(!document.getElementById("sname").value.trim()){alert("فضلًا اكتب اسمك قبل التسليم.");document.getElementById("sname").focus();return;}
+  const n=updateProg(); const msg=n<TOTAL?`لم تُجب عن ${ar(TOTAL-n)} مفردة. هل تريد تسليم الاختبار؟`:"هل أنت متأكد من تسليم الاختبار؟ لن تتمكن من تعديل إجاباتك بعد التسليم.";
+  if(confirm(msg)) grade(false);
+};
+
+function grade(auto){
+  if(done)return; done=true;
+  let score=0; const lv={m:[0,0],t:[0,0],r:[0,0]}; const secS=SECTIONS.map(()=>[0,0]);
+  UNITS.forEach(u=>{
+    const v=valOf(u); let ok, your="لم يُجب", right;
+    if(u.kind==="mcq"){ ok=v!==null&&+v===u.it.a; if(v!==null) your=u.it.o[+v]; right=u.it.o[u.it.a];
+      u.it.o.forEach((_,k)=>{const o=document.getElementById(`${u.it.id}_o${k}`); if(k===u.it.a)o.classList.add("correct"); else if(v!==null&&+v===k)o.classList.add("wrong");});
+    } else { ok=check(u.it.a,v); if(v) your=v.replace(/</g,"&lt;"); right=u.it.show;
+      const inp=form.querySelector(`[name="${u.it.id}"]`); inp.classList.add(ok?"okc":"badc"); }
+    const mk=ok?1:0; u.got=mk; score+=mk; lv[u.lv][0]+=mk; lv[u.lv][1]++; secS[u.sec][0]+=mk; secS[u.sec][1]++;
+    const fb=document.createElement("div"); fb.className="fb "+(ok?"ok":"bad");
+    fb.innerHTML=`<span class="badge ${ok?"ok":"bad"}">الدرجة: ${ar(mk)} / ١</span>
+      <div><span class="lbl">إجابتك:</span> ${your}</div>
+      <div><span class="lbl">✅ الإجابة الصحيحة:</span> ${right}</div>
+      <div class="sol"><span class="lbl">📝 الحل النموذجي:</span> ${u.it.sol}</div><span class="lvl">${LV[u.lv]}</span>`;
+    if(u.part){ document.getElementById("part_"+u.it.id).appendChild(fb); } else { u.box.appendChild(fb); }
+  });
+  document.querySelectorAll(".item").forEach(b=>{ const fbs=[...b.querySelectorAll(".fb")]; b.classList.add(fbs.every(f=>f.classList.contains("ok"))?"ok":(fbs.some(f=>f.classList.contains("ok"))?"answered":"bad")); });
+  form.querySelectorAll("input,textarea").forEach(e=>e.disabled=true);
+  ["sname","sclass","sschool"].forEach(i=>document.getElementById(i).readOnly=true);
+  const pct=Math.round(score/TOTAL*100);
+  const g=pct>=90?"ممتاز 🌟":pct>=80?"جيد جدًّا 👏":pct>=65?"جيد 👍":pct>=50?"مقبول":"يحتاج إلى مزيد من المراجعة 📚";
+  document.getElementById("resultArea").innerHTML=`<div class="result-card">
+    <div style="font-size:18px">${auto?"تم التسليم تلقائيًّا لانتهاء الوقت — ":""}نتيجة الطالب/ ـة: <b>${document.getElementById("sname").value.replace(/</g,"")}</b> ${document.getElementById("sclass").value?("— "+document.getElementById("sclass").value.replace(/</g,"")):""}</div>
+    <div class="big">${ar(score)} / ${ar(TOTAL)}</div><div class="grade">${g} — النسبة ${ar(pct)}٪</div>
+    <div class="stats"><div>معرفة<b>${ar(lv.m[0])} / ${ar(lv.m[1])}</b></div><div>تطبيق<b>${ar(lv.t[0])} / ${ar(lv.t[1])}</b></div><div>استدلال<b>${ar(lv.r[0])} / ${ar(lv.r[1])}</b></div></div>
+    <table class="sectab"><tr><th>السؤال</th><th>الدرجة</th></tr>${SECTIONS.map((s,i)=>`<tr><td>${s.title.split(":")[0]}</td><td>${ar(secS[i][0])} / ${ar(secS[i][1])}</td></tr>`).join("")}</table>
+    <div style="margin-top:10px;font-size:16px;color:#5d6b75">انزل للأسفل لمراجعة درجتك في كل سؤال والحل النموذجي له.</div></div>`;
+  document.getElementById("actions").classList.add("hidden"); document.getElementById("afterActions").classList.remove("hidden"); document.getElementById("timerBar").classList.add("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+</body>
+</html>
