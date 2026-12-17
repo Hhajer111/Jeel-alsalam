@@ -183,7 +183,7 @@ const form=document.getElementById("exam"); const UNITS=[]; let uid=0;
 SECTIONS.forEach((sec,si)=>{
   const el=document.createElement("section"); el.className="q";
   const marks=sec.items.reduce((a,i)=>a+(i.parts?i.parts.length:1),0);
-  el.innerHTML=`<div class="qhead"><h2>${sec.title}</h2><span class="mk">${ar(marks)} درجة</span></div><div class="qdesc">${sec.desc}</div>`;
+  el.innerHTML=`<div class="qhead"><h2>${sec.title}</h2><span class="mk">${ar(marks)} ${marks>=3&&marks<=10?"درجات":"درجة"}</span></div><div class="qdesc">${sec.desc}</div>`;
   sec.items.forEach((it,ii)=>{
     const d=document.createElement("div"); d.className="item"; const num=`<span class="num">${ar(ii+1)}</span>`;
     if(sec.type==="mcq"){ const id="u"+(uid++); it.id=id; UNITS.push({it,sec:si,kind:"mcq",lv:it.lv,box:d});
