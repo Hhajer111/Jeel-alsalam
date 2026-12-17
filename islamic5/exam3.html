@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>النموذج الثالث – الاختبار النهائي – التربية الإسلامية – الصف الخامس – الفصل الأول</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0f6b4f; --green2:#14876a; --gold:#b8892d; --cream:#fbf7ee;
+  --ink:#1f2a2e; --muted:#5f6b70; --line:#e4dccb; --ok:#1e8c4e; --bad:#c0392b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#eef3f0;color:var(--ink);font-family:"Times New Roman",Times,serif;font-size:19px;line-height:1.9}
+.wrap{max-width:900px;margin:0 auto;padding:18px}
+.paper{background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(15,107,79,.12);overflow:hidden}
+header.top{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;padding:22px 26px 18px;position:relative}
+header.top .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+header.top .ministry{font-weight:bold;line-height:1.7;font-size:17px}
+header.top h1{margin:10px 0 4px;font-size:25px;text-align:center}
+header.top .sub{text-align:center;font-size:18px;opacity:.95}
+.meta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:2px 14px;border-radius:30px;font-size:16px}
+.student{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px 24px;background:var(--cream);border-bottom:2px solid var(--line)}
+.student label{font-weight:bold;font-size:16px;color:var(--green)}
+.student input{width:100%;font:inherit;font-size:17px;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:#fff}
+.instructions{padding:14px 26px;border-bottom:1px dashed var(--line);font-size:17px;color:var(--muted)}
+.instructions b{color:var(--ink)}
+.timer{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:8px 22px;font-size:16px}
+.timer .t{font-weight:bold;color:var(--green);font-size:19px}
+.timer .t.warn{color:var(--bad)}
+.prog{flex:1;margin:0 16px;height:8px;background:#e9eee9;border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+section.q{padding:8px 26px 18px;border-bottom:2px solid var(--line)}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin:16px 0 6px;gap:10px}
+.qhead h2{margin:0;font-size:21px;color:var(--green)}
+.qhead .mk{background:var(--gold);color:#fff;border-radius:30px;padding:0 14px;font-weight:bold;font-size:16px;white-space:nowrap}
+.qdesc{color:var(--muted);font-size:17px;margin-bottom:6px}
+.item{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;background:#fff;transition:border-color .2s}
+.item.answered{border-color:#b9d8c8}
+.item .stem{font-weight:bold}
+.item .num{display:inline-block;min-width:30px;height:30px;line-height:30px;text-align:center;background:var(--green);color:#fff;border-radius:50%;font-size:15px;margin-left:8px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 14px;margin-top:6px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+.opt:hover{background:#f3f8f5}
+.opt input{accent-color:var(--green);width:18px;height:18px}
+.quran{font-family:"Amiri","Traditional Arabic","Times New Roman",serif;font-size:23px;color:#7a1f1f;font-weight:normal}
+.hl{background:#fde68a;border-radius:4px;padding:0 3px}
+.hadith{color:#1d4f91}
+select{font:inherit;font-size:17px;padding:3px 8px;border:1.5px solid var(--gold);border-radius:8px;background:#fffdf6;color:var(--ink);max-width:100%}
+.tf{display:flex;gap:16px;margin-top:4px}
+.actions{padding:22px;text-align:center}
+button{font:inherit;font-size:19px;font-weight:bold;border:none;border-radius:12px;padding:10px 34px;cursor:pointer}
+.submit{background:var(--green);color:#fff}
+.submit:hover{background:var(--green2)}
+.ghost{background:#fff;color:var(--green);border:2px solid var(--green)}
+/* results */
+.result-card{margin:20px 26px;border-radius:16px;padding:20px;background:linear-gradient(135deg,#fff8e6,#fff);border:2px solid var(--gold);text-align:center}
+.result-card .big{font-size:46px;font-weight:bold;color:var(--green);line-height:1.2}
+.result-card .grade{font-size:22px;font-weight:bold;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px;font-size:16px}
+.stats b{display:block;font-size:20px;color:var(--green)}
+.sectab{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}
+.sectab td,.sectab th{border:1px solid var(--line);padding:4px 8px}
+.sectab th{background:var(--cream)}
+.fb{margin-top:8px;padding:8px 12px;border-radius:10px;font-size:17px}
+.fb.ok{background:#e8f6ee;border:1px solid #bfe3cd}
+.fb.bad{background:#fdeceb;border:1px solid #f3c6c1}
+.fb .lbl{font-weight:bold}
+.badge{float:left;font-weight:bold;border-radius:20px;padding:0 12px;font-size:15px;color:#fff}
+.badge.ok{background:var(--ok)} .badge.bad{background:var(--bad)}
+.lvl{display:inline-block;font-size:13px;border-radius:20px;padding:0 10px;margin-right:6px;border:1px solid var(--line);color:var(--muted);font-weight:normal}
+.item.ok{border-color:#9fd6b5} .item.bad{border-color:#efb1aa}
+.opt.correct{background:#e8f6ee;border-color:#9fd6b5}
+.opt.wrong{background:#fdeceb;border-color:#efb1aa}
+.footer{text-align:center;color:var(--muted);font-size:15px;padding:12px}
+.hidden{display:none}
+textarea{width:100%;min-height:90px;font:inherit;font-size:18px;padding:8px 12px;border:1.5px solid var(--gold);border-radius:10px;background:#fffdf6;margin-top:6px;resize:vertical}
+.ess-note{font-size:15px;color:#8a6d1f;margin-top:4px}
+.tadj{margin-top:6px;font-size:16px}
+.teacherBtn{background:#fff;color:#8a6d1f;border:2px solid var(--gold);font-size:16px;padding:6px 18px}
+@media(max-width:640px){.student{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.stats{grid-template-columns:1fr}body{font-size:18px}}
+@media print{.timer,.actions,.noprint{display:none!important}body{background:#fff}.paper{box-shadow:none}.item{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="paper">
+  <header class="top">
+    <div class="row">
+      <div class="ministry">سلطنة عُمان<br>وزارة التعليم</div>
+      <div class="ministry" style="text-align:left">العام الدراسي<br>٢٠٢٦ / ٢٠٢٧ م</div>
+    </div>
+    <h1>اختبار نهاية الفصل الدراسي الأول</h1>
+    <div class="sub">مادة التربية الإسلامية (ديني قيمي) – الصف الخامس</div>
+    <div class="meta"><span>النموذج الثالث</span><span>الدرجة الكلية: ٤٠ درجة</span><span>عدد الأسئلة: ٧ أسئلة</span><span>موضوعي ٣٠ + مقالي ١٠</span><span>الزمن: ٩٠ دقيقة</span></div>
+  </header>
+
+  <div class="student">
+    <div><label>اسم الطالب/ ـة</label><input id="sname" placeholder="اكتب اسمك الثلاثي"></div>
+    <div><label>الصف/ الشعبة</label><input id="sclass" placeholder="مثال: خامس/ ٢"></div>
+    <div><label>المدرسة</label><input id="sschool" placeholder="اسم المدرسة"></div>
+  </div>
+
+  <div class="instructions">
+    <b>تعليمات الاختبار:</b> اقرأ كل سؤال بعناية قبل الإجابة. لكل مفردة في الأسئلة الموضوعية <b>درجة واحدة</b>، ولكل مفردة مقالية <b>درجتان</b>. أجب عن جميع الأسئلة، ثم اضغط زر <b>«تسليم الاختبار»</b> لتظهر درجتك في كل سؤال مع الحل النموذجي. عند انتهاء الوقت يُسلَّم الاختبار تلقائيًّا.
+  </div>
+
+  <div class="timer" id="timerBar">
+    <span>الوقت المتبقي: <span class="t" id="tleft">٩٠:٠٠</span></span>
+    <div class="prog"><i id="progBar"></i></div>
+    <span id="progTxt">أجبت عن ٠ من ٣٥</span>
+  </div>
+
+  <div id="resultArea"></div>
+  <form id="exam" onsubmit="return false"></form>
+
+  <div class="actions" id="actions">
+    <button class="submit" id="submitBtn" type="button">تسليم الاختبار ✔</button>
+  </div>
+  <div class="actions hidden noprint" id="afterActions">
+    <button class="ghost" type="button" onclick="window.print()">🖨️ طباعة النتيجة</button>
+  </div>
+  <div class="footer">مع تمنياتنا لكم بالتوفيق والنجاح 🌟</div>
+</div>
+</div>
+
+<script>
+const ar = s => String(s).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const Q = n => `<span class="quran">${n}</span>`;
+const H = n => `<span class="hadith">${n}</span>`;
+const LV = {m:"معرفة وفهم", t:"تطبيق", r:"استدلال"};
+
+const SECTIONS = [
+ { title:"السؤال الأول: اختر الإجابة الصحيحة", desc:"اختر الإجابة الصحيحة من بين البدائل المعطاة.", type:"mcq", items:[
+  {lv:"m", s:"معنى «التَّجويد» في الاصطلاح:", o:["قراءة القرآن الكريم بسرعة","إعطاء كلمات القرآن الكريم وحروفه حقّها ومستحقّها من غير زيادة أو نقصان","حفظ القرآن الكريم كاملًا","كتابة القرآن الكريم بخط جميل"], a:1, why:"التجويد اصطلاحًا: إعطاء كلمات القرآن الكريم وحروفه حقها ومستحقها من غير زيادة أو نقصان."},
+  {lv:"m", s:"وردت آية الكرسي في سورة:", o:["آل عمران","الكهف","البقرة","الإسراء"], a:2, why:"آية الكرسي هي الآية (٢٥٥) من سورة البقرة."},
+  {lv:"m", s:"معنى «القَيُّوم» في آية الكرسي:", o:["دائم الحياة الذي لا يموت","المدبّر لكل شيء","الذي لا يُثقله شيء","النعاس"], a:1, why:"القيّوم: القائم بتدبير أمر عباده، المدبّر لكل شيء، يحفظهم ويرزقهم."},
+  {lv:"m", s:"رافق الرسولَ ﷺ في رحلته إلى الطائف الصحابيُّ:", o:["أبو بكر الصديق","زيد بن حارثة","أنس بن مالك","عمر بن الخطاب"], a:1, why:"رافق الرسولَ ﷺ زيدُ بن حارثة رضي الله عنه، ودافع عنه حتى شُجّ رأسه."},
+  {lv:"t", s:`قال تعالى على لسان سيدنا إبراهيم عليه السلام: ${Q("﴿وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ﴾")}. صفة الله تعالى المستخرجة من الآية:`, o:["الرزّاق","الشافي","الخالق","الهادي"], a:1, why:"الله تعالى هو الشافي الذي يشفي المريض، وهي من صفاته الواردة في آيات سورة الشعراء."},
+  {lv:"t", s:`قال تعالى: ${Q("﴿وَٱلَّذِينَ ءَامَنُوٓا۟ أَشَدُّ حُبًّا لِّلَّهِ﴾")}. علامة الإيمان بالله تعالى التي تدل عليها الآية:`, o:["التوكل على الله","حب الله تعالى","دعاء الله تعالى","الإخلاص في العبادة"], a:1, why:"تدل الآية على أن من علامات الإيمان بالله تعالى حبَّه سبحانه حبًّا شديدًا."},
+  {lv:"t", s:`فعل الصلاة المستخرج من قوله تعالى: ${Q("﴿فَٱسْجُدُوا۟ لِلَّهِ وَٱعْبُدُوا۟﴾")}:`, o:["الركوع","القيام","السجود","الجلوس للتشهد"], a:2, why:"الآية تأمر بالسجود لله تعالى، وهو من أفعال الصلاة."},
+  {lv:"t", s:"سافرت فاطمة مع أسرتها وحان وقت صلاة المغرب. تصلي المغرب في سفرها:", o:["ركعتين","ثلاث ركعات","أربع ركعات","ركعة واحدة"], a:1, why:"المغرب لا تُقصر؛ لأن القصر مختص بالصلوات الرباعية، فتُصلّى ثلاث ركعات في الحضر والسفر."},
+  {lv:"t", s:"لاحظ المعلم خطأً عند أحد الطلاب أثناء القيام في الصلاة. أيّ مما يأتي يُعدّ من أخطاء القيام؟", o:["النظر في موضع السجود","المباعدة بين القدمين","الميلان أثناء القيام","استقبال القبلة"], a:2, why:"من أخطاء القيام: الميلان أثناء القيام، ورصّ القدمين أو المباعدة بينهما بصورة كبيرة."}
+ ]},
+ { title:"السؤال الثاني: ضع علامة (صح) أو (خطأ)", desc:"حدد صحة العبارات الآتية.", type:"tf", items:[
+  {lv:"m", s:"نشأ سيدنا إبراهيم عليه السلام في العراق بمدينة بابل.", a:true, why:"صح: نشأ سيدنا إبراهيم عليه السلام في العراق بمدينة بابل، ولم يكن أهلها يعبدون الله تعالى."},
+  {lv:"t", s:"يقصر المسافر صلاة الفجر فيصليها ركعة واحدة.", a:false, why:"خطأ: الفجر لا تُقصر، والقصر مختص بالصلوات الرباعية: الظهر والعصر والعشاء."},
+  {lv:"t", s:"يجوز للمسافر أن يصلي العشاء ركعتين.", a:true, why:"صح: العشاء صلاة رباعية فيجوز قصرها في السفر فتُصلّى ركعتين."},
+  {lv:"t", s:"الإقعاء في الجلوس من صفة الجلوس الصحيحة للتشهد.", a:false, why:"خطأ: الإقعاء في الجلوس من أخطاء الجلوس للتشهد، ومن صفته الصحيحة وضع اليدين على أطراف الركبتين."},
+  {lv:"r", s:`قال تعالى: ﴿وَقَالَ رَبُّكُمُ ٱدْعُونِىٓ أَسْتَجِبْ لَكُمْ﴾. نستنتج من الآية أن دعاء الله تعالى من علامات الإيمان به.`, a:true, why:"صح: المؤمن يدعو ربه ويلجأ إليه وحده لأنه يؤمن أنه سبحانه يستجيب الدعاء."}
+ ]},
+ { title:"السؤال الثالث: صِل الموقف بالمفهوم المناسب له", desc:"اختر من القائمة المفهوم المناسب لكل موقف (توجد مفاهيم زائدة).", type:"match",
+   pool:["الإسراء","المعراج","البغض","الحسد","الإخفاء الشفوي","الإظهار الشفوي"], items:[
+  {lv:"t", s:"قرأ سالم ﴿تَرْمِيهِم بِحِجَارَةٍ﴾ فأخفى الميم الساكنة مع الغنة لمجيء الباء بعدها.", a:"الإخفاء الشفوي", why:"الإخفاء الشفوي: إخفاء الميم الساكنة مع الغنة إذا جاء بعدها حرف الباء."},
+  {lv:"t", s:"يكره خالد زميله ولا يحب الجلوس معه دون سبب.", a:"البغض", why:"البغض: الكُره."},
+  {lv:"t", s:"انتقل الرسول ﷺ ليلًا من المسجد الحرام إلى المسجد الأقصى.", a:"الإسراء", why:"الإسراء: الرحلة الليلية من المسجد الحرام إلى المسجد الأقصى."},
+  {lv:"t", s:"صعد الرسول ﷺ من المسجد الأقصى إلى السماوات العُلا.", a:"المعراج", why:"المعراج: الصعود بالرسول ﷺ من المسجد الأقصى إلى السماوات العُلا."}
+ ]},
+ { title:"السؤال الرابع: أكمل الآيات الكريمة والأحاديث الشريفة", desc:"اختر الكلمة المناسبة لإكمال النص كما حفظته.", type:"fill", items:[
+  {lv:"m", pre:H("قال رسول الله ﷺ: «أَدِّ الأَمانَةَ إلى مَنِ ائْتَمَنَكَ، ولا تَخُنْ"), post:H("»"), o:["مَنْ ظَلَمَكَ","أَحَدًا","مَنْ خانَكَ","صَديقَكَ"], a:"مَنْ خانَكَ", full:"«أَدِّ الأَمانَةَ إلى مَنِ ائْتَمَنَكَ، ولا تَخُنْ مَنْ خانَكَ»"},
+  {lv:"m", pre:H("قال ﷺ: «أَرَأَيْتُمْ لَوْ أَنَّ نَهْرًا بِبابِ أَحَدِكُمْ يَغْتَسِلُ مِنْهُ كُلَّ يَوْمٍ"), post:H("مَرّاتٍ، هَلْ يَبْقى مِنْ دَرَنِهِ شَيْءٌ؟»"), o:["ثَلاثَ","خَمْسَ","سَبْعَ","عَشْرَ"], a:"خَمْسَ", full:"«أَرَأَيْتُمْ لَوْ أَنَّ نَهْرًا بِبابِ أَحَدِكُمْ يَغْتَسِلُ مِنْهُ كُلَّ يَوْمٍ خَمْسَ مَرّاتٍ، هَلْ يَبْقى مِنْ دَرَنِهِ شَيْءٌ؟»"},
+  {lv:"m", pre:H("قال ﷺ: «لا تَباغَضوا ولا"), post:H("ولا تَدابَروا وكونوا عِبادَ اللَّهِ إِخْوانًا»"), o:["تَخاصَموا","تَحاسَدوا","تَكاسَلوا","تَفاخَروا"], a:"تَحاسَدوا", full:"«لا تَباغَضوا ولا تَحاسَدوا ولا تَدابَروا وكونوا عِبادَ اللَّهِ إِخْوانًا»"},
+  {lv:"m", pre:"قال تعالى: "+Q("﴿وَأَسْقَيْنَٰكُم مَّآءً"), post:Q("﴾")+" (المرسلات: ٢٧)", o:["مَّهِينًا","فُرَاتًا","طَهُورًا","غَدَقًا"], a:"فُرَاتًا", full:"﴿وَأَسْقَيْنَٰكُم مَّآءً فُرَاتًا﴾"},
+  {lv:"m", pre:"قال تعالى: "+Q("﴿يُوفُونَ بِٱلنَّذْرِ وَيَخَافُونَ يَوْمًا كَانَ شَرُّهُۥ"), post:Q("﴾")+" (الإنسان: ٧)", o:["عَسِيرًا","قَمْطَرِيرًا","مُسْتَطِيرًا","عَظِيمًا"], a:"مُسْتَطِيرًا", full:"﴿يُوفُونَ بِٱلنَّذْرِ وَيَخَافُونَ يَوْمًا كَانَ شَرُّهُۥ مُسْتَطِيرًا﴾"}
+ ]},
+ { title:"السؤال الخامس: حدّد حكم الميم الساكنة", desc:"حدّد حكم الميم الساكنة في الكلمة المظللة.", type:"mcq", items:[
+  {lv:"t", s:`قال تعالى: ${Q('﴿أَلَمْ نَخْلُق<span class="hl">كُّم مِّ</span>ن مَّآءٍ مَّهِينٍ﴾')} (المرسلات: ٢٠)`, o:["إدغام شفوي","إخفاء شفوي","إظهار شفوي"], a:0, why:"إدغام شفوي: جاء بعد الميم الساكنة حرف الميم، فأُدغمتا مع الغنة."},
+  {lv:"t", s:`قال تعالى: ${Q('﴿فَٱحْكُم بَيْنَ<span class="hl">هُم بِ</span>مَآ أَنزَلَ ٱللَّهُ﴾')} (المائدة: ٤٨)`, o:["إدغام شفوي","إخفاء شفوي","إظهار شفوي"], a:1, why:"إخفاء شفوي: جاء بعد الميم الساكنة حرف الباء."},
+  {lv:"t", s:`قال تعالى: ${Q('﴿وَسَلَكَ لَ<span class="hl">كُمْ فِ</span>يهَا سُبُلًا﴾')} (طه: ٥٣)`, o:["إدغام شفوي","إخفاء شفوي","إظهار شفوي"], a:2, why:"إظهار شفوي: جاء بعد الميم الساكنة حرف الفاء (من غير الميم والباء)، فتُنطق الميم واضحة."},
+  {lv:"t", s:`قال تعالى: ${Q('﴿فَسَبِّحْ بِحَ<span class="hl">مْدِ</span> رَبِّكَ وَٱسْتَغْفِرْهُ﴾')} (النصر: ٣)`, o:["إدغام شفوي","إخفاء شفوي","إظهار شفوي"], a:2, why:"إظهار شفوي: جاء بعد الميم الساكنة حرف الدال، فتُنطق الميم واضحة."}
+ ]},
+ { title:"السؤال السادس: فكّر واستنتج (مواقف حياتية)", desc:"اقرأ كل موقف، ثم اختر الاستنتاج أو التصرف الصحيح.", type:"mcq", items:[
+  {lv:"r", s:"يقاطع محمد معلمه أثناء الشرح، ويتحدث مع زملائه دون استئذان. التوجيه المناسب له:", o:["لا بأس بذلك إذا كان الدرس طويلًا","من آداب طالب العلم احترام المعلم والإنصات له أثناء الشرح","يتحدث بصوت منخفض فقط","يخرج من الصف إذا شعر بالملل"], a:1, why:"أهم أدب يتحلى به طالب العلم احترام معلمه، وقد كان الصحابة يعظّمون معلمهم الأول محمدًا ﷺ."},
+  {lv:"r", s:"شقّت السيدة أسماء بنت أبي بكر نطاقها نصفين، فربطت بأحدهما السقاء وبالآخر السفرة للنبي ﷺ وأبيها في الهجرة. نستنتج من موقفها:", o:["حبها للزينة","حرصها على خدمة النبي ﷺ ونصرة الدعوة والتضحية","خوفها من قريش","رغبتها في السفر"], a:1, why:"دلّ موقفها على حرصها على خدمة النبي ﷺ وتضحيتها في سبيل نصرة الدعوة، فكان لها دور كبير في الهجرة."},
+  {lv:"r", s:"دافع زيد بن حارثة رضي الله عنه عن الرسول ﷺ في الطائف حتى شُجّ رأسه. الصفة التي نستنتجها من موقفه:", o:["الشجاعة والوفاء والتضحية","التردد والخوف","حب الشهرة","الكسل"], a:0, why:"عُرف زيد بالشجاعة والإخلاص والوفاء والتضحية في سبيل الدعوة، ولُقّب بحِبّ رسول الله ﷺ."}
+ ]},
+ { title:"السؤال السابع: أجب عن الأسئلة المقالية الآتية", desc:"اكتب إجابتك بأسلوبك في المكان المخصص. لكل مفردة درجتان (درجة لكل نقطة صحيحة).", type:"essay", items:[
+  {lv:"m", marks:2, s:"اذكر صفتين من صفات الله تعالى وردت في آية الكرسي.", any:["الحي","القيوم","العلي","العظيم","علم","العليم","مالك","يملك","المالك","سنه","نوم","لا ينام","حفظ","الحافظ","يحفظ","كرسيه","واحد","المدبر","يدبر"], model:"من صفات الله تعالى في آية الكرسي: الحيّ، القيّوم، العليّ، العظيم، لا تأخذه سِنة ولا نوم، مالك ما في السماوات والأرض، علمه محيط بكل شيء، ولا يُثقله حفظ السماوات والأرض (تُقبل أي صفتين)."},
+  {lv:"t", marks:2, s:"سافرت عائشة مع أسرتها، وأرادت أن تصلي الظهر والمغرب في سفرها. اذكر عدد ركعات كل صلاة منهما.", pts:[["ركعتين","ركعتان","٢ ركع","2 ركع"],["ثلاث","٣","3"]], model:"١) الظهر: ركعتان (قصرًا لأنها رباعية). ٢) المغرب: ثلاث ركعات (لا تُقصر)."},
+  {lv:"t", marks:2, s:"يرغب محمد في تجويد تلاوته للقرآن الكريم. اقترح عليه طريقتين تعينانه على ذلك.", any:["حلق","مسجد","معلم","مقري","محاكا","يحاكي","استماع","استمع","يسمع","اسمع","تطبيق","تطبيقات","يطبق","تسجيل","يسجل","دروس","دوره","احكام التجويد","تكرار","يكرر","مراجع","يقرا على"], model:"١) حضور حلقات تعلّم أحكام التجويد في المسجد والقراءة على معلم. ٢) الاستماع إلى القرّاء المجيدين ومحاكاة قراءتهم، والاستفادة من التطبيقات الإلكترونية، وتطبيق الأحكام عمليًّا (تُقبل أي طريقتين)."},
+  {lv:"r", marks:2, s:"ماذا تستنتج من قول الرسول ﷺ: «إذا قرأتَ القرآنَ فرتِّلْه ترتيلًا»؟", pts:[["يجب","وجوب","واجب","لازم","ضرور","اهمي","امر","ينبغي","علينا","على قاري","على القاري"],["تجويد","احكام","ترتيل","تمهل","بتمهل","تطبيق","يطبق","صحيح","صحيحه","تحسين"]], model:"نستنتج أنه يجب على قارئ القرآن الكريم تطبيق أحكام التجويد، وأن يقرأه بتمهّل وترتيل صحيح."},
+  {lv:"r", marks:2, s:"استنتج حكمتين من حادثة الإسراء والمعراج للرسول ﷺ.", any:["تكريم","اكرام","كرامه","تسليه","تسلي","يسلي","مواسا","تخفيف","ايات","يريه","حجه","تثبيت","ثبات","منحه","المحنه","الصلاه","فرض"], model:"١) تكريمًا للرسول ﷺ وتسليةً لنفسه مما أصابه من المشركين. ٢) ليريه الله تعالى من آياته الكبرى، وحجةً له على المشركين (بعد المحنة منحة)."}
+ ]}
+];
+
+// ---------- build ----------
+const form = document.getElementById("exam");
+let gid = 0; const ALL = [];
+SECTIONS.forEach((sec, si) => {
+  const el = document.createElement("section"); el.className = "q";
+  el.innerHTML = `<div class="qhead"><h2>${sec.title}</h2><span class="mk">${ar(sec.items.reduce((a,i)=>a+(i.marks||1),0))} درجات</span></div><div class="qdesc">${sec.desc}</div>`;
+  sec.items.forEach((it, ii) => {
+    const id = "q" + (gid++); it.id = id; it.sec = si; ALL.push(it);
+    const d = document.createElement("div"); d.className = "item"; d.id = "box_" + id;
+    const num = `<span class="num">${ar(ii+1)}</span>`;
+    if (sec.type === "mcq") {
+      d.innerHTML = `<div class="stem">${num}${it.s}</div><div class="opts ${it.one?'':''}">` +
+        it.o.map((o,k)=>`<label class="opt" id="${id}_o${k}"><input type="radio" name="${id}" value="${k}"> ${["أ","ب","ج","د"][k]}) ${o}</label>`).join("") + `</div>`;
+    } else if (sec.type === "tf") {
+      d.innerHTML = `<div class="stem">${num}${it.s}</div><div class="tf">
+        <label class="opt" id="${id}_oT"><input type="radio" name="${id}" value="T"> صح ✔</label>
+        <label class="opt" id="${id}_oF"><input type="radio" name="${id}" value="F"> خطأ ✘</label></div>`;
+    } else if (sec.type === "match") {
+      d.innerHTML = `<div class="stem">${num}${it.s}</div><div style="margin-top:6px">المفهوم: <select name="${id}"><option value="">— اختر —</option>${sec.pool.map(p=>`<option>${p}</option>`).join("")}</select></div>`;
+    } else if (sec.type === "essay") {
+      d.innerHTML = `<div class="stem">${num}${it.s} <span class="lvl">درجتان</span></div><textarea name="${id}" placeholder="اكتب إجابتك هنا..."></textarea>`;
+    } else if (sec.type === "fill") {
+      d.innerHTML = `<div class="stem" style="font-weight:normal">${num}${it.pre} <select name="${id}"><option value="">— اختر —</option>${it.o.map(p=>`<option>${p}</option>`).join("")}</select> ${it.post}</div>`;
+    }
+    el.appendChild(d);
+  });
+  form.appendChild(el);
+});
+
+const TOTAL = ALL.length;
+function valOf(it){
+  const sec = SECTIONS[it.sec];
+  if (sec.type==="match"||sec.type==="fill"||sec.type==="essay"){ return form.querySelector(`[name="${it.id}"]`).value.trim() || null; }
+  const r = form.querySelector(`[name="${it.id}"]:checked`); return r ? r.value : null;
+}
+function updateProg(){
+  let n=0; ALL.forEach(it=>{ const v=valOf(it); document.getElementById("box_"+it.id).classList.toggle("answered", !!v); if(v) n++; });
+  document.getElementById("progBar").style.width = (n/TOTAL*100)+"%";
+  document.getElementById("progTxt").textContent = `أجبت عن ${ar(n)} من ${ar(TOTAL)}`;
+  return n;
+}
+form.addEventListener("change", updateProg); form.addEventListener("input", updateProg);
+
+// ---------- timer ----------
+let left = 90*60, done = false;
+const tEl = document.getElementById("tleft");
+const tick = setInterval(()=>{
+  if (done) return clearInterval(tick);
+  left--; const m = Math.floor(left/60), s = left%60;
+  tEl.textContent = ar(String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"));
+  if (left <= 300) tEl.classList.add("warn");
+  if (left <= 0){ clearInterval(tick); alert("انتهى وقت الاختبار، سيتم تسليم إجاباتك الآن."); grade(true); }
+},1000);
+
+// ---------- grading ----------
+const TEACHER_CODE = "1234"; // رمز المعلمة لتعديل درجات المقالي — غيّريه قبل النشر
+const MAXT = ALL.reduce((a,i)=>a+(i.marks||1),0);
+const norm = t => (t||"").replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/\s+/g," ");
+function essayScore(it, v){
+  const t = norm(v); if(!t) return 0;
+  if (it.any){ const n = it.any.filter(k=>t.includes(norm(k))).length; return Math.min(it.marks, n); }
+  return it.pts.filter(g=>g.some(k=>t.includes(norm(k)))).length;
+}
+document.getElementById("submitBtn").onclick = () => {
+  if (!document.getElementById("sname").value.trim()){ alert("فضلًا اكتب اسمك قبل التسليم."); document.getElementById("sname").focus(); return; }
+  const n = updateProg();
+  const msg = n < TOTAL ? `لم تُجب عن ${ar(TOTAL-n)} مفردة. هل تريد تسليم الاختبار؟` : "هل أنت متأكد من تسليم الاختبار؟ لن تتمكن من تعديل إجاباتك بعد التسليم.";
+  if (confirm(msg)) grade(false);
+};
+
+function grade(auto){
+  if (done) return; done = true;
+  let score = 0; const lv = {m:[0,0], t:[0,0], r:[0,0]}; const secS = SECTIONS.map(()=>[0,0]);
+  ALL.forEach(it=>{
+    const sec = SECTIONS[it.sec], v = valOf(it); let ok=false, yourTxt="لم يُجب", rightTxt="";
+    if (sec.type==="mcq"){ ok = v!==null && +v===it.a; yourTxt = v!==null? it.o[+v] : yourTxt; rightTxt = it.o[it.a];
+      it.o.forEach((_,k)=>{ const o=document.getElementById(`${it.id}_o${k}`); if(k===it.a) o.classList.add("correct"); else if(v!==null && +v===k) o.classList.add("wrong"); });
+    } else if (sec.type==="tf"){ const vb = v===null?null:(v==="T"); ok = vb===it.a; yourTxt = v===null? yourTxt : (vb?"صح":"خطأ"); rightTxt = it.a?"صح":"خطأ";
+      document.getElementById(`${it.id}_o${it.a?"T":"F"}`).classList.add("correct"); if(v!==null && !ok) document.getElementById(`${it.id}_o${v}`).classList.add("wrong");
+    } else if (sec.type==="essay"){ yourTxt = v ? v.replace(/</g,"&lt;").replace(/\n/g,"<br>") : yourTxt; rightTxt = it.model; }
+    else { ok = v===it.a; yourTxt = v||yourTxt; rightTxt = sec.type==="fill" ? it.full : it.a; }
+    const mx = it.marks||1;
+    const mark = sec.type==="essay" ? essayScore(it, v) : (ok?1:0);
+    it.got = mark;
+    score += mark; lv[it.lv][0]+=mark; lv[it.lv][1]+=mx; secS[it.sec][0]+=mark; secS[it.sec][1]+=mx;
+    const box = document.getElementById("box_"+it.id); box.classList.add(mark===mx?"ok":(mark>0?"answered":"bad"));
+    const fb = document.createElement("div"); fb.className = "fb " + (mark>0?"ok":"bad");
+    fb.innerHTML = `<span class="badge ${mark>0?"ok":"bad"}" id="badge_${it.id}">الدرجة: ${ar(mark)} / ${ar(mx)}</span>
+      ${sec.type==="mcq"||sec.type==="tf" ? "" : `<div><span class="lbl">إجابتك:</span> ${yourTxt}</div>`}
+      ${(sec.type==="mcq"||sec.type==="tf") && v===null ? `<div><span class="lbl">إجابتك:</span> لم يُجب</div>` : ""}
+      <div><span class="lbl">✅ الحل النموذجي:</span> ${rightTxt}</div>
+      ${it.why ? `<div style="color:#40514f">💡 ${it.why}</div>` : ""}
+      <span class="lvl">${LV[it.lv]}</span>
+      ${sec.type==="essay" ? `<div class="ess-note">⚠️ درجة مبدئية آلية حسب الكلمات المفتاحية، وتعتمدها المعلمة بعد المراجعة.</div>
+        <div class="tadj hidden" data-adj="1">تعديل المعلمة: <select data-id="${it.id}">${[0,1,2].map(n=>`<option value="${n}" ${n===mark?"selected":""}>${ar(n)}</option>`).join("")}</select></div>` : ""}`;
+    box.appendChild(fb);
+  });
+  form.querySelectorAll("input,select,textarea").forEach(e=>e.disabled=true);
+  ["sname","sclass","sschool"].forEach(i=>document.getElementById(i).readOnly=true);
+  renderResult(score, lv, secS, auto);
+}
+function renderResult(score, lv, secS, auto){
+  const pct = Math.round(score/MAXT*100);
+  const g = pct>=90?"ممتاز 🌟":pct>=80?"جيد جدًّا 👏":pct>=65?"جيد 👍":pct>=50?"مقبول":"يحتاج إلى مزيد من المراجعة 📚";
+  document.getElementById("resultArea").innerHTML = `
+   <div class="result-card">
+     <div style="font-size:18px">${auto?"تم التسليم تلقائيًّا لانتهاء الوقت — ":""}نتيجة الطالب/ ـة: <b>${document.getElementById("sname").value}</b> ${document.getElementById("sclass").value?("— "+document.getElementById("sclass").value):""}</div>
+     <div class="big">${ar(score)} / ${ar(MAXT)}</div>
+     <div class="grade">${g} — النسبة ${ar(pct)}٪</div>
+     <div class="stats">
+       <div>معرفة وفهم<b>${ar(lv.m[0])} / ${ar(lv.m[1])}</b></div>
+       <div>تطبيق<b>${ar(lv.t[0])} / ${ar(lv.t[1])}</b></div>
+       <div>استدلال<b>${ar(lv.r[0])} / ${ar(lv.r[1])}</b></div>
+     </div>
+     <table class="sectab"><tr><th>السؤال</th><th>الدرجة</th></tr>
+       ${SECTIONS.map((s,i)=>`<tr><td>${s.title.split(":")[0]}</td><td>${ar(secS[i][0])} / ${ar(secS[i][1])}</td></tr>`).join("")}
+     </table>
+     <div class="noprint" style="margin-top:10px"><button type="button" class="teacherBtn" onclick="teacherMode()">✏️ تعديل درجات المقالي (للمعلمة)</button></div>
+     <div style="margin-top:10px;font-size:16px;color:#5f6b70">انزل للأسفل لمراجعة درجتك في كل سؤال والحل النموذجي له.</div>
+   </div>`;
+  document.getElementById("actions").classList.add("hidden");
+  document.getElementById("afterActions").classList.remove("hidden");
+  document.getElementById("timerBar").classList.add("hidden");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function teacherMode(){
+  const c = prompt("أدخلي رمز المعلمة:"); if (c===null) return;
+  if (c !== TEACHER_CODE){ alert("الرمز غير صحيح."); return; }
+  document.querySelectorAll("[data-adj]").forEach(d=>{ d.classList.remove("hidden"); const s=d.querySelector("select"); s.disabled=false;
+    s.onchange = () => { const it = ALL.find(x=>x.id===s.dataset.id); it.got = +s.value; recompute(); }; });
+}
+function recompute(){
+  let score=0; const lv={m:[0,0],t:[0,0],r:[0,0]}; const secS=SECTIONS.map(()=>[0,0]);
+  ALL.forEach(it=>{ const mx=it.marks||1, g=it.got; score+=g; lv[it.lv][0]+=g; lv[it.lv][1]+=mx; secS[it.sec][0]+=g; secS[it.sec][1]+=mx;
+    const b=document.getElementById("badge_"+it.id); b.textContent=`الدرجة: ${ar(g)} / ${ar(mx)}`; b.className="badge "+(g>0?"ok":"bad"); });
+  renderResult(score, lv, secS, false);
+}
+</script>
+</body>
+</html>
