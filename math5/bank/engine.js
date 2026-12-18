@@ -46,7 +46,7 @@ function render(EX) {
     h += `</section>`;
   });
   h += `</form><div class="actions"><button class="submit" id="sub">تسليم الاختبار ✔</button> <button class="ghost noprint" onclick="location.reload()">إعادة المحاولة</button></div>
-  <section class="q hidden" id="keyArea"><div class="qhead"><h2>نموذج الإجابة الرسمي</h2></div>${(EX.key || []).map(k => `<a href="${k}" target="_blank" class="pimg"><img src="${k}" loading="lazy" alt="نموذج الإجابة"></a>`).join("")}</section>`;
+  ${(EX.key||[]).length?`<section class="q hidden" id="keyArea"><div class="qhead"><h2>نموذج الإجابة الرسمي</h2></div>${(EX.key || []).map(k => `<a href="${k}" target="_blank" class="pimg"><img src="${k}" loading="lazy" alt="نموذج الإجابة"></a>`).join("")}</section>`:""}`;
   app.innerHTML = h;
   const F = document.getElementById("exam");
   const val = nm => { const e = F.elements[nm]; if (!e) return ""; return e.value !== undefined ? e.value : ""; };
@@ -75,7 +75,7 @@ function render(EX) {
       else s = c === P.length ? it.m : 0;
       it.score = s; it.auto = s;
     });
-    ITEMS.forEach(fb); total(); document.getElementById("keyArea").classList.remove("hidden");
+    ITEMS.forEach(fb); total(); {const ka=document.getElementById("keyArea"); if(ka) ka.classList.remove("hidden");}
     F.querySelectorAll("input,textarea").forEach(e => e.disabled = true);
     document.getElementById("resultArea").scrollIntoView({ behavior: "smooth" });
   }
