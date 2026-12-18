@@ -53,6 +53,9 @@ function render(EX) {
   const prog = () => { let n = 0; ITEMS.forEach(it => { const any = (it.p || []).some((p, k) => val(`${it.id}_${k}`)) || (it.self && val(it.id + "_t")); if (any) n++; document.getElementById("box_" + it.id).classList.toggle("answered", !!any); }); document.getElementById("progTxt").textContent = `أجبت عن ${ar(n)} من ${ar(ITEMS.length)}`; };
   F.addEventListener("input", prog); F.addEventListener("change", prog); prog();
   let done = false;
+  (function(){const f=document.createElement("button");f.id="fab";f.className="fab noprint";f.type="button";f.textContent="تسليم الاختبار ✔";f.onclick=()=>document.getElementById("sub").click();document.body.appendChild(f);
+   const t=document.createElement("button");t.type="button";t.className="topsub noprint";t.textContent="تسليم ✔";t.onclick=()=>document.getElementById("sub").click();const b=document.querySelector(".bar");if(b)b.appendChild(t);})();
+  document.getElementById("sub").addEventListener("click",()=>setTimeout(()=>{if(document.querySelector(".result-card")){document.querySelectorAll("#fab,.topsub").forEach(x=>x.style.display="none")}},300));
   document.getElementById("sub").onclick = () => {
     if (done) return; const empty = ITEMS.filter(it => !it.self && !(it.p || []).every((p, k) => val(`${it.id}_${k}`)));
     if (empty.length && !confirm(`لم تُكمل ${ar(empty.length)} من الأسئلة. هل تريد التسليم الآن؟`)) return;

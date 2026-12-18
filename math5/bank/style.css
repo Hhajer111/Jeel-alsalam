@@ -71,3 +71,7 @@ body{background:#eef2f8}
 input.txt{width:min(260px,100%)}
 input.okin{border-color:var(--ok);background:#e8f6ee}input.badin{border-color:var(--bad);background:#fdeceb}
 .corr{color:var(--ok);font-weight:bold;font-size:17px}
+
+.fab{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:50;background:var(--g);color:#fff;border:0;border-radius:30px;padding:12px 26px;font-size:18px;font-weight:bold;white-space:nowrap;font-family:inherit;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
+.topsub{background:var(--g);color:#fff;border:0;border-radius:18px;padding:4px 12px;font-family:inherit;font-weight:bold;font-size:14px;white-space:nowrap;cursor:pointer}
+body{padding-bottom:80px}
