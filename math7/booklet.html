@@ -14,7 +14,8 @@ body{background:#8d8478;font-family:"Times New Roman",Times,FreeSerif,serif;colo
 .page{width:210mm;height:297mm;margin:12px auto;position:relative;overflow:hidden;background-color:#f4ecdc;
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
  box-shadow:0 4px 18px rgba(0,0,0,.35);break-after:page;page-break-after:always}
-.spiral{position:absolute;top:0;bottom:0;right:0;width:15mm;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='34'%3E%3Ccircle cx='38' cy='17' r='5' fill='%23574e44'/%3E%3Cpath d='M38 17 C 20 4, 6 8, 6 17' fill='none' stroke='%23777' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M38 17 C 20 4, 6 8, 6 17' fill='none' stroke='%23c9c9c9' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") repeat-y right 6mm top 4mm/ 100% auto}
+.spiral{position:absolute;top:0;bottom:0;right:0;width:15mm}
+.spiral svg{width:100%;height:100%}
 .inner{position:absolute;top:10mm;bottom:15mm;right:17mm;left:11mm}
 .fit{transform-origin:top right}
 .foot{position:absolute;bottom:5mm;left:11mm;right:17mm;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#6d6258}
@@ -69,7 +70,7 @@ body{background:#8d8478;font-family:"Times New Roman",Times,FreeSerif,serif;colo
 .legend span{background:#fff;border-radius:20px;padding:2px 12px;display:flex;align-items:center;gap:6px}
 body.m #book{zoom:var(--z)}
 @media print{body.m #book{zoom:1}}
-@media print{body{background:none}.bar{display:none}.page{margin:0;box-shadow:none}}
+@media print{.page{background-image:none}.card,.note,.ixu,.tag,.who{box-shadow:none!important}.card{border:1px solid #e6dccb}body{background:none}.bar{display:none}.page{margin:0;box-shadow:none}}
 </style>
 </head>
 <body>
@@ -884,9 +885,10 @@ const IC={
  try:c=>`<svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="#fff" stroke="${c}" stroke-width="2.4"/><circle cx="15" cy="15" r="7.5" fill="none" stroke="${c}" stroke-width="2.4"/><circle cx="15" cy="15" r="3" fill="${c}"/><path d="M15 15l11-11" stroke="#1d2b36" stroke-width="2"/></svg>`};
 const ARW=`<svg class="doodle" width="90" height="60" viewBox="0 0 90 60"><path d="M85 10 C 60 0, 30 10, 25 40" fill="none" stroke="#8a7f74" stroke-width="2" stroke-dasharray="4 5"/><path d="M18 34l7 10 6-11" fill="none" stroke="#8a7f74" stroke-width="2"/></svg>`;
 const STAR=c=>`<svg class="doodle2" width="46" height="46" viewBox="0 0 46 46"><path d="M23 3l5.5 13 14 1-10.5 9 3.3 14L23 32.5 10.7 40 14 26 3.5 17l14-1z" fill="${c}" fill-opacity=".25" stroke="${c}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const SPI=`<svg viewBox="0 0 56 1123" preserveAspectRatio="none">`+[...Array(33)].map((_,i)=>{const y=20+i*33.5;return `<circle cx="36" cy="${y}" r="5" fill="#574e44"/><path d="M36 ${y} C 20 ${y-13}, 6 ${y-9}, 6 ${y}" fill="none" stroke="#777" stroke-width="4" stroke-linecap="round"/><path d="M36 ${y} C 20 ${y-13}, 6 ${y-9}, 6 ${y}" fill="none" stroke="#cfcfcf" stroke-width="1.5" stroke-linecap="round"/>`}).join('')+`</svg>`;
 const CREDIT="تنفيذ المعلمة: هاجر البلوشية";
 let pages=[],pn=0;
-const PAGE=(cls,html,c)=>{pn++;pages.push(`<section class="page ${cls}" style="--c:${c||'#0e6e8c'};--hl:${c||'#0e6e8c'}33"><div class="spiral"></div><div class="inner"><div class="fit">${html}</div></div>`+(cls=='cover'?'':`<div class="foot"><div class="pn" style="background:${c||'#0e6e8c'}">${ar(pn)}</div><div>${CREDIT}</div><div>الرياضيات بالصور – الصف السابع</div></div>`)+`</section>`)};
+const PAGE=(cls,html,c)=>{pn++;pages.push(`<section class="page ${cls}" style="--c:${c||'#0e6e8c'};--hl:${c||'#0e6e8c'}33"><div class="spiral">${SPI}</div><div class="inner"><div class="fit">${html}</div></div>`+(cls=='cover'?'':`<div class="foot"><div class="pn" style="background:${c||'#0e6e8c'}">${ar(pn)}</div><div>${CREDIT}</div><div>الرياضيات بالصور – الصف السابع</div></div>`)+`</section>`)};
 /* الغلاف */
 const COVERART=S(640,330,
   Ci(110,190,80,'#fff','b',3)+P('M110 190 L110 110 A80 80 0 0 1 186 165 Z','b','b',2)+P('M110 190 L186 165 A80 80 0 0 1 157 254 Z','o','o',2)+T(110,300,'الكسور',{f:18,b:1,c:'b'})+
