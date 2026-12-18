@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بنك الامتحانات التفاعلية – الرياضيات – الصف الخامس</title>
+<link rel="stylesheet" href="style.css?v=1">
+<style>
+.yr{margin:18px 0 6px;color:#1d5fa8;font-size:22px;font-weight:bold;border-bottom:2px solid #e4dccb}
+a.c{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:12px 18px;margin:8px 0;text-decoration:none;color:inherit;border:2px solid #e4dccb;font-size:19px;font-weight:bold}
+a.c:hover{border-color:#1d5fa8}a.c span{font-size:28px}
+.hint{background:#fff;border-radius:12px;padding:10px 16px;border:1px solid #e4dccb;font-size:16px;color:#5f6b70;margin-top:14px}
+</style></head><body><div class="wrap">
+<header class="top" style="border-radius:16px"><div class="row"><span>سلطنة عُمان<br>وزارة التعليم</span><span></span></div>
+<h1>بنك الامتحانات التفاعلية</h1><div class="sub">الرياضيات – الصف الخامس – الفصل الدراسي الأول</div></header>
+<div class="hint">📝 امتحانات السنوات السابقة الرسمية بنماذج إجاباتها، محوّلة إلى اختبارات إلكترونية تفاعلية: يجيب الطالب ثم يضغط «تسليم» لتظهر درجته في كل سؤال ونموذج الإجابة الرسمي.</div>
+<div id="list"></div>
+<div class="hint">المصدر: دمج امتحانات الصف الخامس – تجميع أ. عمر العزري.</div>
+</div>
+<script src="data/list.js?v=1"></script>
+<script>
+const L=document.getElementById("list");let y="";
+LIST.forEach(e=>{if(e.y!==y){y=e.y;L.insertAdjacentHTML("beforeend",`<div class="yr">امتحانات ${y}</div>`);}
+L.insertAdjacentHTML("beforeend",`<a class="c" href="exam.html?id=${e.id}"><span>📝</span>${e.t}</a>`);});
+</script></body></html>

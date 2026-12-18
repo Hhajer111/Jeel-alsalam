@@ -1,0 +1,73 @@
+:root{--g:#0f6b4f;--g2:#14876a;--gold:#b8892d;--ink:#1f2a2e;--muted:#5f6b70;--line:#e4dccb;--ok:#1e8c4e;--bad:#c0392b;--part:#c98a1b}
+*{box-sizing:border-box}
+body{margin:0;background:#eef3f0;color:var(--ink);font-family:"Times New Roman",Times,serif;font-size:19px;line-height:1.9}
+.wrap{max-width:920px;margin:0 auto;padding:16px}
+.paper{background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(15,107,79,.12);overflow:hidden}
+header.top{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;padding:18px 24px}
+header.top .row{display:flex;justify-content:space-between;font-weight:bold;font-size:16px;line-height:1.7}
+header.top h1{margin:6px 0 0;font-size:24px;text-align:center}
+header.top .sub{text-align:center;font-size:17px}
+.meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:0 14px;border-radius:30px;font-size:15px}
+.meta span:empty{display:none}
+.student{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 24px;background:#fbf7ee;border-bottom:2px solid var(--line)}
+.student label{font-weight:bold;font-size:15px;color:var(--g)}
+.student input{width:100%;font:inherit;font-size:17px;padding:4px 10px;border:1.5px solid var(--line);border-radius:8px}
+.instructions{padding:10px 24px;font-size:16px;color:var(--muted);border-bottom:1px dashed var(--line)}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;padding:6px 22px;font-size:16px}
+.bar .back{color:var(--g);text-decoration:none;font-weight:bold}
+section.q{padding:4px 24px 14px;border-bottom:2px solid var(--line)}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin:14px 0 4px;gap:10px}
+.qhead h2{margin:0;font-size:21px;color:var(--g)}
+.qhead .mk{background:var(--gold);color:#fff;border-radius:30px;padding:0 14px;font-weight:bold;font-size:15px;white-space:nowrap}
+.qdesc{color:var(--muted);font-size:16px}
+.item{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+.item.answered{border-color:#b9d8c8}
+.ihead{font-weight:bold;color:#8a6d1f;margin-bottom:2px}
+.stem{font-weight:bold}
+.num{display:inline-block;min-width:28px;text-align:center;background:var(--g);color:#fff;border-radius:14px;padding:0 6px;font-size:15px;margin-left:8px}
+.num:empty{display:none}
+.mm{font-weight:normal;color:var(--muted);font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 12px;margin-top:6px}
+.opt{display:flex;align-items:center;gap:8px;padding:2px 10px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+.opt input{accent-color:var(--g);width:18px;height:18px}
+.tf{display:flex;gap:16px}
+.fixrow{font-size:17px;color:var(--muted)}
+input.txt{font:inherit;font-size:18px;width:min(420px,100%);padding:2px 10px;border:1.5px solid var(--gold);border-radius:8px;background:#fffdf6;margin-top:4px}
+textarea{width:100%;font:inherit;font-size:18px;padding:6px 10px;border:1.5px solid var(--gold);border-radius:10px;background:#fffdf6;margin-top:6px;resize:vertical}
+.ord div{margin:3px 0}
+select{font:inherit;font-size:17px;padding:2px 8px;border:1.5px solid var(--gold);border-radius:8px;background:#fffdf6;max-width:100%}
+.q-ayah{font-family:"Amiri","Traditional Arabic","Times New Roman",serif;color:#7a1f1f;font-size:1.15em}
+u{text-decoration-thickness:2px}
+.actions{padding:20px;text-align:center}
+button{font:inherit;font-size:19px;font-weight:bold;border:none;border-radius:12px;padding:8px 30px;cursor:pointer}
+.submit{background:var(--g);color:#fff}.ghost{background:#fff;color:var(--g);border:2px solid var(--g)}
+.tbtn{background:#fff;color:#8a6d1f;border:2px solid var(--gold);font-size:16px;padding:4px 16px}
+.result-card{margin:18px 24px;border-radius:16px;padding:18px;background:linear-gradient(135deg,#fff8e6,#fff);border:2px solid var(--gold);text-align:center}
+.result-card .big{font-size:44px;font-weight:bold;color:var(--g);line-height:1.2}
+.result-card .grade{font-size:21px;font-weight:bold}
+.sectab{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}.sectab td,.sectab th{border:1px solid var(--line);padding:3px 8px}.sectab th{background:#fbf7ee}
+.fb{margin-top:8px;padding:8px 12px;border-radius:10px;font-size:17px}
+.fb.ok{background:#e8f6ee;border:1px solid #bfe3cd}.fb.bad{background:#fdeceb;border:1px solid #f3c6c1}.fb.part{background:#fff6e0;border:1px solid #f0d9a6}
+.badge{float:left;font-weight:bold;border-radius:20px;padding:0 12px;font-size:15px;color:#fff;background:var(--g)}
+.fb.bad .badge{background:var(--bad)}.fb.part .badge{background:var(--part)}
+.model{margin-top:2px}.note{color:#40514f}.pg{color:#1d4f91;font-size:15px}.ess{font-size:14px;color:#8a6d1f}
+.tadj{margin-top:4px;font-size:16px}
+.item.ok{border-color:#9fd6b5}.item.bad{border-color:#efb1aa}.item.part{border-color:#f0d9a6}
+.opt.correct{background:#e8f6ee;border-color:#9fd6b5}.opt.wrong{background:#fdeceb;border-color:#efb1aa}
+.hidden{display:none!important}
+@media(max-width:640px){.student{grid-template-columns:1fr}.opts{grid-template-columns:1fr}}
+@media print{.bar,.actions,.noprint{display:none!important}body{background:#fff}.item{break-inside:avoid}}
+/* إضافات الرياضيات */
+:root{--g:#1d5fa8;--g2:#2a7cc4;--gold:#d08a1e}
+body{background:#eef2f8}
+.pimg{display:block;margin:8px 0;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.pimg img{display:block;width:100%;height:auto}
+.zoomhint{font-size:14px;color:var(--muted);text-align:center;margin-top:-4px}
+.part{margin:6px 0}.pl{display:block;font-weight:bold;color:#3c4b55;font-size:17px}
+.opts.one{grid-template-columns:1fr}
+.unit{font-weight:bold;color:var(--muted)}
+.selfnote{font-size:16px;color:#8a5a10;background:#fff6e0;border-radius:8px;padding:2px 10px;margin-top:4px}
+input.txt{width:min(260px,100%)}
+input.okin{border-color:var(--ok);background:#e8f6ee}input.badin{border-color:var(--bad);background:#fdeceb}
+.corr{color:var(--ok);font-weight:bold;font-size:17px}
