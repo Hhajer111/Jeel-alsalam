@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الرياضيات بالصور – ملخص مصوّر – الصف الخامس – الفصل الأول</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#8d8478;font-family:"Times New Roman",Times,FreeSerif,serif;color:#1d2b36;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar{position:sticky;top:0;z-index:9;background:#2f3a44;color:#fff;text-align:center;padding:8px;font-size:18px}
+.bar button{font:inherit;font-weight:bold;background:#f2b33d;color:#1d2b36;border:none;border-radius:10px;padding:4px 18px;margin:0 6px;cursor:pointer}
+.page{width:210mm;height:297mm;margin:12px auto;position:relative;overflow:hidden;background-color:#f4ecdc;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+ box-shadow:0 4px 18px rgba(0,0,0,.35);break-after:page;page-break-after:always}
+.spiral{position:absolute;top:0;bottom:0;right:0;width:15mm}
+.spiral svg{width:100%;height:100%}
+.inner{position:absolute;top:10mm;bottom:15mm;right:17mm;left:11mm}
+.fit{transform-origin:top right}
+.foot{position:absolute;bottom:5mm;left:11mm;right:17mm;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#6d6258}
+.pn{width:30px;height:30px;border-radius:50%;color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center;font-size:15px}
+/* رأس الصفحة */
+.hd{text-align:center;position:relative;margin-bottom:4px}
+.pill{display:inline-block;color:#fff;border-radius:30px;padding:1px 16px;font-size:14px;font-weight:bold}
+.ttl{font-size:36px;font-weight:bold;margin:2px 0 0;line-height:1.25;text-shadow:2px 0 #fff,-2px 0 #fff,0 2px #fff,0 -2px #fff,1.5px 1.5px #fff,-1.5px -1.5px #fff,1.5px -1.5px #fff,-1.5px 1.5px #fff,0 4px 6px rgba(0,0,0,.18)}
+.lno{display:inline-block;border-radius:12px;color:#fff;padding:0 10px;font-size:20px;margin-left:8px;vertical-align:middle;text-shadow:none}
+.credit{font-size:13px;color:#5e554c}
+.doodle{position:absolute;top:2px;left:20px}
+.doodle2{position:absolute;top:10px;right:6px}
+/* البطاقات */
+.card{background:#fff;border-radius:24px;padding:9px 18px 10px;margin:9px 0;box-shadow:0 3px 0 rgba(90,70,40,.08),0 1px 6px rgba(90,70,40,.08);position:relative;font-size:19px;line-height:1.85}
+.ch{display:flex;align-items:center;gap:8px;font-weight:bold;font-size:20px;margin-bottom:2px}
+.ch svg{flex:none}
+.ch span{background:linear-gradient(transparent 58%,var(--hl) 58%);padding:0 4px}
+.card ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.card ol li{position:relative;padding-right:34px;margin:1px 0}
+.card ol li::before{counter-increment:s;content:counter(s,arabic-indic);position:absolute;right:0;top:4px;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-size:15px;font-weight:bold;display:flex;align-items:center;justify-content:center;line-height:1}
+.row{display:flex;gap:14px;align-items:stretch}
+.row>*{flex:1;min-width:0}
+.note{background:#fff4a3;border-radius:6px 6px 22px 6px;padding:14px 16px 10px;margin:12px 0 9px;position:relative;transform:rotate(-1deg);font-size:18px;line-height:1.8;box-shadow:0 4px 8px rgba(90,70,40,.15)}
+.note::before,.note::after{content:"";position:absolute;width:70px;height:22px;background:rgba(222,203,160,.75);top:-11px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.note::before{right:14px;transform:rotate(-8deg)}
+.note::after{left:14px;transform:rotate(7deg)}
+.try{border:2.5px dashed var(--c);background:#fffdf8}
+.ansbox{margin-top:6px;border-top:1.5px dotted #b9ada0;padding-top:4px;font-size:15px;color:#6d6258;display:flex;align-items:center;gap:8px}
+.ansbox b{display:inline-block;transform:rotate(180deg);color:#3c2a7a;font-size:16px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 2px;font-size:.88em}
+.fr i{font-style:normal;padding:0 3px}.fr i:first-child{border-bottom:1.5px solid currentColor}
+.m{white-space:nowrap}
+.fg{margin:4px auto 0;text-align:center}
+.fg svg{display:block;margin:0 auto;height:auto}
+.fg figcaption{font-size:14px;color:#6d6258;margin-top:0;line-height:1.5}
+.note .fg svg{background:rgba(255,255,255,.55);border-radius:10px}
+/* الغلاف والفهرس */
+.cover .fit{display:flex;flex-direction:column;align-items:center;text-align:center;height:100%}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8mm;padding:0 6mm}.chips span{color:#fff;border-radius:20px;padding:3px 14px;font-size:16px;font-weight:bold}
+.min{font-size:17px;font-weight:bold;line-height:1.6;color:#3d342c;margin-top:6mm}
+.big{font-size:84px;font-weight:bold;line-height:1.15;margin:10mm 0 0}
+.big .a{color:#d0602e}.big .b{color:#2f80c3}
+.sub{font-size:24px;margin-top:4mm;font-weight:bold;color:#3d342c}
+.tag{margin-top:6mm;background:#fff;border-radius:30px;padding:6px 22px;font-size:18px;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.who{margin-top:auto;margin-bottom:8mm;font-size:22px;font-weight:bold;color:#3d342c;background:#fff4a3;padding:8px 26px;border-radius:10px;transform:rotate(-1.5deg);box-shadow:0 3px 6px rgba(0,0,0,.12)}
+.ix{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.ixu{background:#fff;border-radius:18px;padding:8px 14px;font-size:15.5px;line-height:1.65;box-shadow:0 2px 6px rgba(90,70,40,.1)}
+.ixu h3{margin:0 0 4px;font-size:16.5px;color:#fff;border-radius:10px;padding:2px 10px}
+.ixu div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dotted #d8cfc4}
+.ixu div span:last-child{font-weight:bold}
+.legend{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:6px 0 2px;font-size:16px}
+.legend span{background:#fff;border-radius:20px;padding:2px 12px;display:flex;align-items:center;gap:6px}
+body.m #book{zoom:var(--z)}
+@media print{body.m #book{zoom:1}}
+@media print{.page{background-image:none}.card,.note,.ixu,.tag,.who{box-shadow:none!important}.card{border:1px solid #e6dccb}body{background:none}.bar{display:none}.page{margin:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="bar">الرياضيات بالصور – الصف الخامس &nbsp; <button onclick="window.print()">طباعة / حفظ PDF</button></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ahb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f80c3"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e9b4f"/></marker><marker id="aho" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d99a1e"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d04545"/></marker><marker id="ahp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7b5cc4"/></marker><marker id="ahk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d2b36"/></marker><marker id="aht" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0e9c94"/></marker><marker id="ahm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a8791"/></marker></defs></svg>
+<div id="book"></div>
+<script>
+const ar=s=>String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const F=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+const M=s=>`<span class="m">${s}</span>`;
+const UNITS=[
+{t:"الأعداد: القيمة المكانية والترتيب والمتتاليات",c:"#1a8fb0",L:[
+ {n:"١-١",t:"القيمة المكانية",
+  idea:"قيمة الرقم تعتمد على منزلته في العدد. كل منزلة أكبر بـ ١٠ مرات من المنزلة التي على يمينها: ١٠٬٠٠٠ = ١٠ × ١٠٠٠ ، ١٠٠٬٠٠٠ = ١٠٠ × ١٠٠٠",
+  steps:["اكتب العدد في لوحة المنازل: مئات الألوف، عشرات الألوف، الألوف، المئات، العشرات، الآحاد.","قيمة الرقم = الرقم × قيمة منزلته.","الصيغة التحليلية: نكتب العدد مجموعًا لقيم أرقامه."],
+  ex:`في العدد ${M("٩٥٠٬٣٠٢")}: قيمة الرقم ٩ = ${M("٩٠٠٬٠٠٠")} وقيمة الرقم ٥ = ${M("٥٠٬٠٠٠")} &nbsp;|&nbsp; ${M("٨٠٦٬٤١٧ = ٨٠٠٬٠٠٠ + ٦٬٠٠٠ + ٤٠٠ + ١٠ + ٧")}`,
+  tip:"الصفر يحجز المنزلة الفارغة: مائة وخمسة آلاف وخمسون = ١٠٥٬٠٥٠",
+  q:"ما قيمة الرقم ٤ في العدد ٧٤٢٬٧٩٣؟", a:"٤٠٬٠٠٠ (أربعون ألفًا)"},
+ {n:"٢-١",t:"الترتيب والتقريب",
+  idea:"لمقارنة الأعداد نبدأ من المنزلة الأكبر. وللتقريب ننظر إلى الرقم الذي يلي المنزلة المطلوبة: ٥ فأكثر نقرّب للأعلى، وأقل من ٥ نقرّب للأسفل.",
+  steps:["رتّب الأعداد تحت بعضها حسب المنازل وقارن من اليسار (المنزلة الأكبر).","استخدم الرمزين < و > : الطرف المفتوح نحو العدد الأكبر.","للتقريب: حدّد المنزلة، وانظر إلى الرقم الذي يليها."],
+  ex:`${M("٥٬٢٠٦")} لأقرب ١٠٠ = ${M("٥٬٢٠٠")} ، ولأقرب ١٠ = ${M("٥٬٢١٠")} &nbsp;|&nbsp; ${M("٢٬٥٠٥")} لأقرب ١٠٠٠ = ${M("٣٬٠٠٠")}`,
+  tip:"العدد الذي يقع في المنتصف تمامًا مثل ٢٬٥٠٠ يُقرَّب للأعلى ← ٣٬٠٠٠",
+  q:"ضع < أو > : ٣٬٦٠٦ ☐ ٣٬٦٦٠", a:"٣٬٦٠٦ < ٣٬٦٦٠ (العشرات: ٠ < ٦)"},
+ {n:"٣-١",t:"المتتاليات (١)",
+  idea:"المتتالية أعداد تسير وفق قاعدة ثابتة، مثل الزيادة بـ ٣ كل مرة: ٣، ٦، ٩، ١٢ ... وهي مضاعفات ٣.",
+  steps:["احسب الفرق بين كل عددين متتاليين.","اكتب القاعدة: (+٤) أو (−٧٠) ...","طبّق القاعدة لإيجاد الأعداد المفقودة للأمام أو للخلف."],
+  ex:`${M("٤٩، ٥٣، ٥٧، ٦١")} ← القاعدة +٤ &nbsp;|&nbsp; ${M("٤٠٠، ٣٣٠، ٢٦٠ ...")} ← القاعدة −٧٠`,
+  tip:"للرجوع إلى الخلف في المتتالية نعكس العملية: إذا كانت القاعدة +٤ نطرح ٤.",
+  q:"أكمل: ٩٨، ١٠٧، ؟، ١٢٥، ١٣٤", a:"١١٦ (القاعدة +٩)"}
+]},
+{t:"الأعداد: الجمع والطرح",c:"#7b4bb7",L:[
+ {n:"١-٢",t:"الجمع والطرح (١)",
+  idea:"نجمع ونطرح ذهنيًّا بتجزئة العدد إلى مئات وعشرات وآحاد، ونضيف أو نطرح كل جزء على مراحل.",
+  steps:["جزّئ العدد الثاني: ٢٦٧ = ٢٠٠ + ٦٠ + ٧","أضف أو اطرح كل جزء على مراحل.","تحقق بالعملية العكسية."],
+  ex:`${M("٥٧٨ + ٢٦٧ = ٥٧٨ + ٢٠٠ + ٦٠ + ٧ = ٨٤٥")}`,
+  tip:"الجمع والطرح عمليتان عكسيتان: إذا كان ٩٧٢ − ٥٣٣ = ٤٣٩ فإن ٤٣٩ + ٥٣٣ = ٩٧٢",
+  q:"احسب ذهنيًّا: ٥٧٨ − ٣٩٣", a:"٥٧٨ − ٣٠٠ = ٢٧٨ ← − ٩٠ = ١٨٨ ← − ٣ = ١٨٥"},
+ {n:"٢-٢",t:"جمع المزيد من الأعداد",
+  idea:"عند جمع عدة أعداد نرتّبها عموديًّا حسب المنازل، أو نبحث عن أعداد تكمل بعضها لتسهيل الجمع.",
+  steps:["رتّب الأعداد عموديًّا: آحاد تحت آحاد، وعشرات تحت عشرات.","اجمع الآحاد ثم العشرات ثم المئات، واحمل إلى المنزلة التالية.","قدّر الناتج قبل الحل لتتحقق."],
+  ex:`${M("٤٥٦ + ٣٦٢ + ٥٨١ = ١٬٣٩٩")}`,
+  tip:"لا تنسَ الرقم المحمول إلى المنزلة التالية: ٥ + ٦ + ٨ = ١٩ عشرة ← نكتب ٩ ونحمل ١ إلى المئات.",
+  q:"اجمع: ٣٧ + ٢٧ + ٢٦ + ٤٠", a:"(٣٧ + ٢٦ = ٦٣) + (٢٧ + ٤٠ = ٦٧) = ١٣٠"}
+]},
+{t:"الأعداد: الضرب والقسمة",c:"#c0721a",L:[
+ {n:"١-٣",t:"حقائق الضرب والقسمة",
+  idea:"الضرب والقسمة عمليتان عكسيتان. من حقيقة ضرب واحدة نكتب أربع حقائق (عائلة الحقائق).",
+  steps:["احفظ جداول الضرب حتى ١٠ × ١٠","استخدم الحقيقة المعروفة: ٧ × ٨ = ٥٦ إذن ٥٦ ÷ ٨ = ٧","الضرب تبديلي: ٤ × ٦ = ٦ × ٤ ، أما القسمة فليست تبديلية."],
+  ex:`${M("٧ × ٨ = ٥٦")} ، ${M("٨ × ٧ = ٥٦")} ، ${M("٥٦ ÷ ٧ = ٨")} ، ${M("٥٦ ÷ ٨ = ٧")}`,
+  tip:"قارن النواتج لا الأرقام: ٨ × ٣ = ٢٤ و ٥ × ٥ = ٢٥ ← ٨ × ٣ < ٥ × ٥",
+  q:"ضع < أو > أو = : ٨ × ٧ ☐ ٩ × ٦", a:"٥٦ > ٥٤ ← ٨ × ٧ > ٩ × ٦"},
+ {n:"٢-٣",t:"الطرق الكتابية للضرب",
+  idea:"نضرب عددًا من ثلاثة أرقام في رقم واحد بتجزئته إلى مئات وعشرات وآحاد (طريقة الشبكة).",
+  steps:["جزّئ العدد: ٢٣٦ = ٢٠٠ + ٣٠ + ٦","اضرب كل جزء في الرقم داخل الشبكة.","اجمع النواتج."],
+  ex:`${M("٢٣٦ × ٧ = ١٬٤٠٠ + ٢١٠ + ٤٢ = ١٬٦٥٢")}`,
+  tip:"قدّر أولًا: ٢٣٦ × ٧ ≈ ٢٠٠ × ٧ = ١٬٤٠٠ ، فالناتج يجب أن يكون أكبر من ١٬٤٠٠ بقليل.",
+  q:"احسب: ١٢١ × ٣", a:"٣٠٠ + ٦٠ + ٣ = ٣٦٣"},
+ {n:"٣-٣",t:"تدريبات ضرب إضافية",
+  idea:"لضرب عددين من رقمين نجزّئ كلًّا منهما إلى عشرات وآحاد، ونستخدم الشبكة.",
+  steps:["جزّئ: ٣٩ = ٣٠ + ٩ و ١٥ = ١٠ + ٥","اضرب لإكمال الخانات الأربع في الشبكة.","اجمع النواتج الأربعة."],
+  ex:`${M("٣٩ × ١٥ = ٣٠٠ + ٩٠ + ١٥٠ + ٤٥ = ٥٨٥")}`,
+  tip:"تحقق بالتقدير: ٤٠ × ١٥ = ٦٠٠ ، والناتج ٥٨٥ قريب منه ✔",
+  q:"احسب: ٢٤ × ١٣", a:"٢٠٠ + ٦٠ + ٤٠ + ١٢ = ٣١٢"},
+ {n:"٤-٣",t:"الطرق الكتابية للقسمة",
+  idea:"نقسم بطرح مضاعفات المقسوم عليه بشكل متكرر، وقد يبقى باقٍ أصغر من المقسوم عليه.",
+  steps:["اطرح مضاعفًا كبيرًا سهلًا: ٥ × ٢٠ = ١٠٠","استمر بطرح المضاعفات حتى يصبح الباقي أصغر من المقسوم عليه.","اجمع عدد المرات: ٢٠ + ٤ = ٢٤ والباقي ٤"],
+  ex:`${M("١٢٤ ÷ ٥ = ٢٤")} والباقي ٤`,
+  tip:"الباقي يجب أن يكون دائمًا أصغر من المقسوم عليه.",
+  q:"احسب: ١٨٤ ÷ ٦", a:"٦ × ٣٠ = ١٨٠ ← ٣٠ والباقي ٤"}
+]},
+{t:"الأعداد: المضاعفات والعوامل",c:"#2e9b4f",L:[
+ {n:"١-٤",t:"المضاعفات والأعداد المربعة",
+  idea:"المضاعف: ناتج ضرب العدد في ١، ٢، ٣، ... والعدد المربع: ناتج ضرب عدد في نفسه، مثل ٤ × ٤ = ١٦",
+  steps:["لإيجاد مضاعفات العدد: عُدّ بالقفز بمقدار العدد بدءًا من الصفر.","الأعداد المربعة: ١، ٤، ٩، ١٦، ٢٥، ٣٦، ٤٩، ٦٤، ٨١، ١٠٠","يكون العدد من مضاعفات ٤ إذا قُسم على ٤ دون باقٍ."],
+  ex:"مضاعفات ٤: ٤، ٨، ١٢، ١٦، ٢٠ ... — العدد ١١٤ ليس من مضاعفاته لأن ١١٤ ÷ ٤ = ٢٨ والباقي ٢",
+  tip:"العدد ١٦ مربع لأنه يُرتّب على شكل مربع ٤ × ٤ ، أما ١٢ فيُرتّب مستطيلًا فقط.",
+  q:"أوجد عددين مربعين مجموعهما ١٠", a:"١ + ٩ = ١٠"},
+ {n:"٢-٤",t:"اختبارات قابلية القسمة",
+  idea:"نعرف إن كان العدد يقبل القسمة على ٢ أو ٥ أو ١٠ بالنظر إلى رقم الآحاد فقط.",
+  steps:["يقبل القسمة على ٢ إذا كان آحاده ٠ أو ٢ أو ٤ أو ٦ أو ٨ (زوجي).","يقبل القسمة على ٥ إذا كان آحاده ٠ أو ٥","يقبل القسمة على ١٠ إذا كان آحاده ٠ (ويقبل القسمة على ٢ و٥ معًا)."],
+  ex:"٧٥ ← على ٥ فقط &nbsp;|&nbsp; ٩٠ ← على ٢ و٥ و١٠ &nbsp;|&nbsp; ٤٤ ← على ٢ فقط &nbsp;|&nbsp; ٤٣ ← لا يقبل القسمة على أيّ منها",
+  tip:"كل عدد يقبل القسمة على ١٠ يقبلها على ٢ و٥، والعكس ليس صحيحًا دائمًا: ١٥ يقبل القسمة على ٥ لكن لا يقبلها على ١٠",
+  q:"اكتب عددًا يقبل القسمة على ٥ ولا يقبل القسمة على ٢", a:"عدد آحاده ٥ ، مثل ٣٥ أو ١٠٥"},
+ {n:"٣-٤",t:"العوامل",
+  idea:"العامل: عدد يقسم عددًا آخر دون باقٍ. العوامل تأتي في أزواج حاصل ضربها يساوي العدد.",
+  steps:["ابدأ بالعدد ١ واختبر الأعداد بالترتيب.","لكل عامل شريك: ١ × ٢٤ ، ٢ × ١٢ ، ...","توقف عندما تبدأ الأزواج بالتكرار."],
+  ex:"عوامل ٢٤: ١، ٢، ٣، ٤، ٦، ٨، ١٢، ٢٤",
+  tip:"في العدد المربع مثل ١٦ يتكرر عامل مع نفسه (٤ × ٤)، لذلك عدد عوامله فردي: ١، ٢، ٤، ٨، ١٦",
+  q:"اكتب عاملين للعدد ٢٤ مجموعهما ١١", a:"٣ و ٨ (٣ × ٨ = ٢٤ و ٣ + ٨ = ١١)"}
+]},
+{t:"الهندسة: الخطوط والأشكال",c:"#d0602e",L:[
+ {n:"١-٥",t:"الخطوط المتوازية والمتعامدة",
+  idea:"الخطان المتوازيان لا يتقاطعان أبدًا والمسافة بينهما ثابتة. الخطان المتعامدان يتقاطعان بزاوية قائمة (٩٠°).",
+  steps:["للتوازي: تأكد أن المسافة بين الخطين متساوية في كل مكان.","للتعامد: ضع زاوية ورقة أو مسطرة مثلثة عند نقطة التقاطع.","نرسم مربعًا صغيرًا عند الزاوية القائمة."],
+  ex:"في الحرف H: الخطان الرأسيان متوازيان، والخط الأفقي عمودي عليهما. وفي الحرف L خطان متعامدان.",
+  tip:"الخطان المتعامدان ليسا دائمًا أفقيًّا ورأسيًّا؛ قد يكونان مائلين.",
+  q:"هل في الحرف E خطوط متوازية؟ وخطوط متعامدة؟", a:"نعم: الخطوط الأفقية الثلاثة متوازية، وكلٌّ منها عمودي على الخط الرأسي."},
+ {n:"٢-٥",t:"المثلثات",
+  idea:"متطابق الأضلاع: ٣ أضلاع متساوية و٣ زوايا متساوية. متطابق الضلعين: ضلعان متساويان وزاويتان متساويتان. مختلف الأضلاع: لا أضلاع متساوية.",
+  steps:["قِس أطوال الأضلاع بالمسطرة.","ضع علامة صغيرة على الأضلاع المتساوية.","سمِّ المثلث حسب عدد الأضلاع المتساوية."],
+  ex:"مثلث متطابق الأضلاع طول ضلعه ٤ سم ← طول الخيط اللازم = ٤ + ٤ + ٤ = ١٢ سم",
+  tip:"في المثلث متطابق الضلعين قد يكون الضلع الثالث أطول أو أقصر من الضلعين المتساويين.",
+  q:"مثلث أطوال أضلاعه ٥ سم و٥ سم و٨ سم. ما نوعه؟", a:"متطابق الضلعين"},
+ {n:"٣-٥",t:"المكعب ومتوازي المستطيلات",
+  idea:"متوازي المستطيلات مجسم له ٦ أوجه مستطيلة و١٢ حرفًا و٨ رؤوس. المكعب حالة خاصة أوجهه ٦ مربعات متطابقة.",
+  steps:["الشبكة شكل ثنائي الأبعاد يُطوى ليكوّن المجسم.","شبكة المكعب: ٦ مربعات متصلة تُطوى دون تداخل.","في متوازي المستطيلات كل وجهين متقابلين متطابقان."],
+  ex:"شبكة على شكل صليب (٤ مربعات في صف، ومربع فوقها ومربع تحتها) تُطوى لتكوّن مكعبًا.",
+  tip:"ليست كل ٦ مربعات متصلة شبكة لمكعب: ٦ مربعات في صف واحد لا تُكوّن مكعبًا.",
+  q:"كم وجهًا وحرفًا ورأسًا للمكعب؟", a:"٦ أوجه، ١٢ حرفًا، ٨ رؤوس"},
+ {n:"١-٦",t:"الإحداثيات",
+  idea:"نحدد موقع النقطة على الشبكة بزوج من الأعداد (الإحداثيات): العدد الأول على المحور الأفقي والثاني على المحور الرأسي.",
+  steps:["ابدأ من نقطة الأصل (٠ ، ٠).","تحرّك أفقيًّا بمقدار العدد الأول.","ثم تحرّك رأسيًّا بمقدار العدد الثاني."],
+  ex:"النقطة (٤ ، ٢): نتحرك ٤ وحدات أفقيًّا ثم ٢ رأسيًّا.",
+  tip:"الترتيب مهم: النقطة (٤ ، ٢) تختلف عن النقطة (٢ ، ٤).",
+  q:"حدّد النقطة (١ ، ٣) على شبكة الإحداثيات.", a:"١ أفقيًّا ثم ٣ رأسيًّا"},
+ {n:"٢-٦",t:"الانسحاب والانعكاس",
+  idea:"الانسحاب: تحريك الشكل في خط مستقيم دون تدوير أو قلب. الانعكاس: صورة الشكل في المرآة على الجهة الأخرى من خط المرآة.",
+  steps:["للانسحاب: حرّك كل رأس العدد نفسه من المربعات وفي الاتجاه نفسه.","للانعكاس: عُدّ بُعد كل رأس عن خط المرآة، وارسمه بالبعد نفسه في الجهة المقابلة.","صل الرؤوس الجديدة: الشكل يبقى بالحجم نفسه."],
+  ex:"انسحاب المثلث ٥ مربعات إلى اليسار — وانعكاس الشكل حول خط رأسي.",
+  tip:"في الانعكاس يُقلب الشكل (اليمين يصبح يسارًا)، أما في الانسحاب فلا يتغير اتجاهه.",
+  q:"ارسم في دفترك انعكاس الشكل حول خط المرآة.", a:"كل رأس يبعد عن خط المرآة البعد نفسه في الجهة الأخرى."}
+]},
+{t:"القياس: الكتلة والوقت والمساحة والمحيط",c:"#2b8a6e",L:[
+ {n:"١-٧",t:"الكتلة",
+  idea:"نقيس الكتلة بالغرام (غم) والكيلوغرام (كغم): ١ كغم = ١٬٠٠٠ غم",
+  steps:["من كغم إلى غم: اضرب في ١٬٠٠٠","من غم إلى كغم: اقسم على ١٬٠٠٠","عند قراءة الميزان حدّد قيمة كل تدريجة أولًا."],
+  ex:`${M("٤.٨ كغم = ٤٬٨٠٠ غم")} &nbsp;|&nbsp; ${M("١٬٥٠٠ غم = ١.٥ كغم")} &nbsp;|&nbsp; ${M("٢ كغم − ٧٥٠ غم = ١٬٢٥٠ غم")}`,
+  tip:"٠.٥ كغم = ٥٠٠ غم (نصف كيلوغرام) وليست ٥ غم.",
+  q:"حوّل ٣.٢ كغم إلى غرامات", a:"٣٬٢٠٠ غم"},
+ {n:"١-٨",t:"قراءة الوقت",
+  idea:"نظام ١٢ ساعة يقسم اليوم إلى صباحًا ومساءً، ونظام ٢٤ ساعة يعدّ الساعات من ٠٠:٠٠ إلى ٢٣:٥٩",
+  steps:["بعد الظهر أضف ١٢ إلى الساعة: ٣:١٥ مساءً = ١٥:١٥","قبل الظهر تبقى الساعة كما هي: ٩:٣٠ صباحًا = ٠٩:٣٠","منتصف الليل = ٠٠:٠٠ ، والظهر = ١٢:٠٠"],
+  ex:`${M("٤:٢٠ مساءً = ١٦:٢٠")} &nbsp;|&nbsp; ${M("٢٢:٤٥ = ١٠:٤٥ مساءً")}`,
+  tip:"في نظام ٢٤ ساعة نكتب الساعة والدقائق دائمًا برقمين: ٠٧:٠٥ وليس ٧:٥",
+  q:"اكتب ٨:٤٠ مساءً بنظام ٢٤ ساعة", a:"٢٠:٤٠"},
+ {n:"٢-٨",t:"الجداول الزمنية",
+  idea:"الجدول الزمني يبيّن أوقات المغادرة والوصول. نحسب المدة بالعدّ من وقت البداية إلى وقت النهاية على خط زمني.",
+  steps:["حدّد وقت البداية ووقت النهاية من الجدول.","عُدّ إلى الساعة الكاملة التالية، ثم الساعات، ثم الدقائق الباقية.","اجمع الأجزاء: ٧٥ دقيقة = ساعة و١٥ دقيقة."],
+  ex:"حافلة تغادر مسقط ١٢:٤٥ وتصل إزكي ١٤:٠٠ ← ١٥ دقيقة + ساعة = ساعة و١٥ دقيقة",
+  tip:"الساعة ٦٠ دقيقة وليست ١٠٠: ١٢:٤٥ + ٣٠ دقيقة = ١٣:١٥ وليس ١٢:٧٥",
+  q:"رحلة تبدأ ٠٩:٥٠ وتنتهي ١١:١٠ ، كم مدتها؟", a:"١٠ دقائق + ساعة + ١٠ دقائق = ساعة و٢٠ دقيقة"},
+ {n:"١-٩",t:"المساحة (١)",
+  idea:"المساحة: عدد المربعات التي تغطي السطح، وتُقاس بالسنتيمتر المربع (سم²).",
+  steps:["عُدّ المربعات داخل الشكل.","للمستطيل: المساحة = عدد الصفوف × عدد المربعات في كل صف (الطول × العرض).","اكتب الوحدة: سم²"],
+  ex:`مستطيل ٨ سم × ٥ سم ← المساحة = ${M("٨ × ٥ = ٤٠ سم²")}`,
+  tip:"مستطيلات مختلفة قد تكون لها المساحة نفسها: ٤٠ = ٨ × ٥ = ١٠ × ٤ = ٢٠ × ٢",
+  q:"مستطيل مساحته ٢٤ سم² وطوله ٦ سم. كم عرضه؟", a:"٢٤ ÷ ٦ = ٤ سم"},
+ {n:"٢-٩",t:"المحيط (١)",
+  idea:"المحيط: طول الحدود حول الشكل. في المضلع المنتظم: المحيط = طول الضلع × عدد الأضلاع.",
+  steps:["اجمع أطوال جميع الأضلاع.","للمضلع المنتظم: اضرب طول الضلع في عدد الأضلاع.","للمستطيل: ٢ × (الطول + العرض)."],
+  ex:`خماسي منتظم طول ضلعه ٦ سم ← المحيط = ${M("٥ × ٦ = ٣٠ سم")} &nbsp;|&nbsp; مربع ضلعه ٦ سم ← ${M("٢٤ سم")}`,
+  tip:"لا تخلط بين المحيط (يُقاس بالسنتيمتر سم) والمساحة (تُقاس بالسنتيمتر المربع سم²).",
+  q:"شكل منتظم طول ضلعه ١٢ سم ومحيطه ٦٠ سم. ما الشكل؟", a:"٦٠ ÷ ١٢ = ٥ أضلاع ← خماسي منتظم"}
+]},
+{t:"الأعداد: المتتاليات والعبارات والأعداد السالبة",c:"#b5486e",L:[
+ {n:"١-١٠",t:"المتتاليات (٢)",
+  idea:"قد تكون المتتالية أعدادًا أو أشكالًا تنمو وفق قاعدة. نلاحظ ما يتغير من حدّ إلى الحدّ الذي يليه.",
+  steps:["اكتب أو ارسم الحدود الأولى.","اكتشف التغير بين كل حدّين (مثلًا +٣).","استخدم القاعدة لإيجاد حدود أبعد دون رسمها كلها."],
+  ex:"عيدان المربعات: ٤، ٧، ١٠، ١٣ ... القاعدة +٣ ← الشكل الخامس يحتاج ١٦ عودًا.",
+  tip:"اتبع القاعدة خطوة بخطوة؛ الحدّ العاشر ليس دائمًا ١٠ × الحدّ الأول.",
+  q:"أكمل: ٢، ٤، ٦، ٨، ؟، ؟", a:"١٠، ١٢ (القاعدة +٢)"},
+ {n:"٢-١٠",t:"العبارات العامة",
+  idea:"العبارة العامة صحيحة دائمًا، مثل: مجموع عددين زوجيين عدد زوجي. نتحقق منها بأمثلة كثيرة.",
+  steps:["اختبر العبارة بعدة أمثلة.","إذا وجدت مثالًا واحدًا لا تتحقق فيه فالعبارة خاطئة.","زوجي + زوجي = زوجي ، فردي + فردي = زوجي ، زوجي + فردي = فردي"],
+  ex:"قال جميل: «جمعت ثلاثة أعداد فردية فكان الناتج ٥٠» ← خطأ! لأن مجموع ثلاثة أعداد فردية فردي دائمًا، و٥٠ زوجي.",
+  tip:"مثال واحد صحيح لا يُثبت العبارة العامة، لكن مثالًا واحدًا خاطئًا يكفي لنفيها.",
+  q:"هل مجموع عددين فرديين زوجي دائمًا؟ اختبر ٣ + ٧", a:"نعم: ٣ + ٧ = ١٠ زوجي"},
+ {n:"٣-١٠",t:"الأعداد الموجبة والأعداد السالبة",
+  idea:"العدد الموجب أكبر من الصفر، والعدد السالب أصغر من الصفر ويُكتب بإشارة (−) مثل −٥. نراها في درجات الحرارة.",
+  steps:["استعن بخط الأعداد أو مقياس الحرارة.","الانخفاض: تحرّك للأسفل، والارتفاع: تحرّك للأعلى.","الفرق بين درجتين = عدد الدرجات بينهما على المقياس."],
+  ex:"درجة الحرارة ٨° وانخفضت ٩° ← تصبح −١° &nbsp;|&nbsp; الفرق بين ٥° و −٣° = ٨°",
+  tip:"−٧ أصغر من −٢ لأن −٧ أبعد عن الصفر في الاتجاه السالب.",
+  q:"درجة الحرارة في إنجلترا ١١° وفي أيسلندا أقل منها بـ ١٥°. كم درجة الحرارة في أيسلندا؟", a:"١١ − ١٥ = −٤°"}
+]},
+{t:"الأعداد العشرية",c:"#5d9a2c",L:[
+ {n:"١-١١",t:"النظام العشري",
+  idea:"الجزء من عشرة (٠.١) جزء واحد من ١٠ أجزاء، والجزء من مائة (٠.٠١) جزء واحد من ١٠٠ جزء.",
+  steps:["اكتب العدد في لوحة المنازل: آحاد . أجزاء من عشرة ، أجزاء من مائة.","لمقارنة عددين عشريين قارن الأجزاء من عشرة أولًا.","أضف صفرًا لتتساوى المنازل: ٠.٤ = ٠.٤٠"],
+  ex:"رتّب: ٠.٠٨ ، ٠.١٣ ، ٠.٤ ، ٠.٦٧ ، ٠.٧ — الأكبر من ٠.٥ هما ٠.٦٧ و ٠.٧",
+  tip:"٠.٤ أكبر من ٠.١٣ لأن ٠.٤ = ٠.٤٠ و ٤٠ جزءًا من مائة أكثر من ١٣ جزءًا.",
+  q:"أيهما أكبر: ٠.٠٨ أم ٠.٢؟", a:"٠.٢ لأن ٠.٢٠ > ٠.٠٨"},
+ {n:"١-١٢",t:"حقائق الأعداد العشرية",
+  idea:"أزواج أعشار مجموعها ١ مثل ٠.٣ + ٠.٧ = ١ ، وأزواج مجموعها ١٠ مثل ٣.٩ + ٦.١ = ١٠",
+  steps:["تذكّر أزواج العدد ١٠: ٣ + ٧ = ١٠ ← ٠.٣ + ٠.٧ = ١","لإكمال ١٠: أكمل الأجزاء من عشرة إلى العدد الكامل التالي، ثم أكمل إلى ١٠","تحقق بالجمع."],
+  ex:"٥.٣ + ؟ = ١٠ ← ٥.٣ + ٠.٧ = ٦ ، ثم ٦ + ٤ = ١٠ ← ؟ = ٤.٧",
+  tip:"٠.٣ + ٠.٧ = ١ وليست ٠.١٠",
+  q:"أكمل: ١٠ − ؟ = ٣.٩", a:"٦.١"}
+]},
+{t:"الحساب: الضرب والجمع والطرح",c:"#3f6fb5",L:[
+ {n:"٢-١٢",t:"استراتيجيات عمليات الضرب",
+  idea:"نستخدم حقائق نعرفها لحل مسائل أصعب: الضرب في مضاعفات ١٠، والمضاعفة المتكررة، والعوامل.",
+  steps:["٩ × ٤٠٠: احسب ٩ × ٤ = ٣٦ ثم أضف صفرين ← ٣٬٦٠٠","× ٤ = ضاعف مرتين ، × ٨ = ضاعف ثلاث مرات.","استخدم العوامل: ٦ × ١٨ = ٦ × ٦ × ٣ = ٣٦ × ٣ = ١٠٨"],
+  ex:`${M("٧ × ٣٠٠ = ٢٬١٠٠")} &nbsp;|&nbsp; ${M("٦ × ٩٠ = ٥٤٠")} &nbsp;|&nbsp; ${M("١٤ × ٨ = ١١٢")} (ضاعفنا ١٤ ثلاث مرات)`,
+  tip:"عند الضرب في ٣٠٠ لا تنسَ الصفرين: ٧ × ٣٠٠ = ٢٬١٠٠ وليس ٢١٠",
+  q:"احسب: ٨ × ٦٠", a:"٨ × ٦ = ٤٨ ← ٤٨٠"},
+ {n:"٣-١٢",t:"المضاعفة والتنصيف",
+  idea:"المضاعفة = الضرب في ٢ ، والتنصيف = القسمة على ٢. نجزّئ العدد لنضاعفه أو ننصّفه بسهولة.",
+  steps:["جزّئ العدد: ٣٦ = ٣٠ + ٦","ضاعف (أو نصّف) كل جزء.","اجمع النتيجتين."],
+  ex:`ضعف ٣٦ = ٦٠ + ١٢ = ٧٢ &nbsp;|&nbsp; نصف ٩.٦ = ٤.٥ + ٠.٣ = ٤.٨`,
+  tip:"يمكن تسهيل الضرب بالمضاعفة والتنصيف: ١٦ × ٥ = ٨ × ١٠ = ٨٠",
+  q:"أوجد ضعف ٤٧ ونصف ٧٨", a:"٩٤ ، ٣٩"},
+ {n:"١-١٣",t:"الطرح",
+  idea:"نختار طريقة الطرح حسب الأعداد: العدّ التصاعدي (إيجاد الفرق) عندما يكون العددان متقاربين، أو الطرح العمودي.",
+  steps:["إذا كان العددان متقاربين (٨٬٠٠٤ − ٧٬٩٨٧) عُدّ تصاعديًّا من الأصغر إلى الأكبر.","وإلا فاطرح عموديًّا مع الاستلاف عند الحاجة.","قدّر الناتج أولًا بتقريب الأعداد."],
+  ex:"٨٬٠٠٤ − ٧٬٩٨٧: من ٧٬٩٨٧ إلى ٨٬٠٠٠ = ١٣ ، ومن ٨٬٠٠٠ إلى ٨٬٠٠٤ = ٤ ← الفرق ١٧",
+  tip:"في ٥٢ − ٢٧ لا نطرح ٧ − ٢ بالعكس! نستلف عشرة: ١٢ − ٧ = ٥ ، ثم ٤ − ٢ = ٢ ← ٢٥",
+  q:"احسب: ١٬٠٢٠ − ٩٩٣", a:"عدّ تصاعدي: ٧ + ٢٠ = ٢٧"},
+ {n:"٢-١٣",t:"الجمع",
+  idea:"نجمع الأعداد الكبيرة والعشرية بالطريقة العمودية: نرتّب المنازل والفواصل العشرية فوق بعضها.",
+  steps:["رتّب الأعداد حسب المنازل (الفاصلة تحت الفاصلة).","اجمع من اليمين واحمل إلى المنزلة التالية.","قدّر الناتج وتحقق."],
+  ex:`${M("٢٣.٥ + ١٨.٧ = ٤٢.٢")}`,
+  tip:"عند جمع عددين عشريين مختلفين في عدد المنازل نضيف صفرًا: ٢٣.٥ + ٤.٢٦ = ٢٣.٥٠ + ٤.٢٦ = ٢٧.٧٦",
+  q:"احسب: ٤٥.٧ + ٣٦.٨", a:"٨٢.٥"},
+ {n:"٣-١٣",t:"جمع وطرح المبالغ المالية",
+  idea:"الريال = ١٬٠٠٠ بيسة. نكتب المبالغ بثلاث منازل عشرية: ٣.٥٠٠ ريال = ٣ ريالات و٥٠٠ بيسة.",
+  steps:["اكتب المبالغ بالصيغة نفسها (ثلاث منازل عشرية).","رتّب الفواصل فوق بعضها ثم اجمع أو اطرح.","لحساب الباقي من مبلغ مدفوع: اطرح، أو عُدّ تصاعديًّا."],
+  ex:`تذكرة ${M("٤٣.٧٠٠")} + رسوم ${M("٣.٨٦٠")} = ${M("٤٧.٥٦٠")} ريالًا &nbsp;|&nbsp; الباقي من ٥٠ ريالًا: ${M("٥٠ − ٤٧.٥٦٠ = ٢.٤٤٠")} ريال`,
+  tip:"٣.٥ ريال = ٣.٥٠٠ ريال = ٣ ريالات و٥٠٠ بيسة، وليست ٣ ريالات و٥ بيسات.",
+  q:"اشترت مريم كتابًا بـ ٢.٧٥٠ ريال ودفترًا بـ ٠.٦٠٠ ريال. كم دفعت؟", a:"٣.٣٥٠ ريال"},
+ {n:"١-١٤",t:"الضرب والقسمة",
+  idea:"نضرب عددين من رقمين بطريقة الشبكة، ونقسم بالطرح المتكرر، ونفسّر الباقي حسب المسألة.",
+  steps:["للضرب: جزّئ كل عدد وأكمل الشبكة ثم اجمع.","للقسمة: اطرح مضاعفات المقسوم عليه.","في المسائل الحياتية قرّب الناتج للأعلى أو للأسفل حسب السؤال."],
+  ex:`${M("٦٣ × ٥٨ = ٣٬٠٠٠ + ٤٨٠ + ١٥٠ + ٢٤ = ٣٬٦٥٤")}`,
+  tip:"١٩٣ طالبًا وكل معلم يشرف على ٥٣: ١٩٣ ÷ ٥٣ = ٣ والباقي ٣٤ ← الطلاب الباقون يحتاجون معلمًا رابعًا (نقرّب للأعلى).",
+  q:"احسب: ٤٥ × ٢٣", a:"٨٠٠ + ١٢٠ + ١٠٠ + ١٥ = ١٬٠٣٥"}
+]}
+];
+
+/* ===== مكتبة الرسوم التوضيحية (SVG) ===== */
+const NN=v=>{const s=String(+Math.abs(v).toFixed(4)).replace('.',',');return (v<0?'⁻':'')+ar(s)};
+const C={b:"#2f80c3",g:"#2e9b4f",o:"#d99a1e",r:"#d04545",p:"#7b5cc4",k:"#1d2b36",t:"#0e9c94",m:"#7a8791"};
+const LT={b:"#d6e8fb",g:"#d8f3df",o:"#fdecc3",r:"#fbdcdc",p:"#e7e0fa",t:"#d2f1ee",k:"#eef2f5"};
+const DA=' stroke-dasharray="6 4"';
+const MK=c=>` marker-end="url(#ah${c})"`;
+function S(w,h,c,cap){return `<figure class="fg"><svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:${w}px" font-family="Times New Roman, serif">${c}</svg>${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`}
+function T(x,y,s,o={}){return `<text x="${x}" y="${y}" font-size="${o.f||17}" fill="${o.c?(C[o.c]||o.c):C.k}" text-anchor="${({start:'end',end:'start'})[o.a]||'middle'}"${o.b?' font-weight="bold"':''}${o.x||''}>${s}</text>`}
+function Ln(x1,y1,x2,y2,c='k',w=2,x=''){return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${C[c]||c}" stroke-width="${w}" stroke-linecap="round"${x}/>`}
+function R(x,y,w,h,f='none',s='k',sw=2,x2=''){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${LT[f]||C[f]&&f.length==1&&C[f]||f}" stroke="${C[s]||s}" stroke-width="${sw}"${x2}/>`}
+function Ci(x,y,r,f='none',s='k',sw=2,x2=''){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${LT[f]||f}" stroke="${C[s]||s}" stroke-width="${sw}"${x2}/>`}
+function P(d,f='none',s='k',sw=2,x=''){return `<path d="${d}" fill="${LT[f]||f}" stroke="${C[s]||s}" stroke-width="${sw}" stroke-linejoin="round"${x}/>`}
+function Ar(x1,y1,x2,y2,c='k',w=2){return Ln(x1,y1,x2,y2,c,w,MK(c))}
+function Cv(x1,y1,x2,y2,h,c='k'){return P(`M${x1} ${y1} Q${(x1+x2)/2} ${y1-h} ${x2} ${y2}`,'none',c,2.2,MK(c))}
+function Sup(b,e){return `${b}<tspan baseline-shift="super" font-size="68%">${e}</tspan>`}
+function Card(x,y,w,h,f,s,txt,o={}){return R(x,y,w,h,f,s,2,' rx="10"')+T(x+w/2,y+h/2+(o.dy||6),txt,o)}
+function OK(x,y){return T(x,y,'✔',{c:'g',f:24,b:1})}
+function NO(x,y){return T(x,y,'✘',{c:'r',f:24,b:1})}
+/* خط الأعداد */
+function NL(o){
+  const w=o.w||640,x0=o.x0||35,x1=o.x1||w-(o.x0||35),y=o.y||70,st=o.step||1,ev=o.every||1,lab=o.lab||NN;
+  const X=v=>x0+(v-o.min)*(x1-x0)/(o.max-o.min);
+  let s=Ln(x0-18,y,x1+18,y,'k',2,MK('k'))+Ln(x1+18,y,x0-18,y,'k',2,MK('k'));
+  const n=Math.round((o.max-o.min)/st);
+  for(let i=0;i<=n;i++){const v=o.min+i*st,x=X(v),big=i%ev==0;
+    s+=Ln(x,y-(big?8:5),x,y+(big?8:5),'k',big?2:1.3);
+    if(big&&!(o.hide||[]).some(h=>Math.abs(h-v)<1e-9))s+=T(x,y+27,lab(v),{f:o.f||15,c:v==0&&o.zero?'k':'k',b:v==0&&o.zero});}
+  (o.zone||[]).forEach(z=>{s+=Ln(X(z[0]),y,X(z[1]),y,z[2],6,' stroke-opacity=".35"');});
+  (o.jumps||[]).forEach(j=>{const a=X(j[0]),b=X(j[1]),h=j[4]||Math.min(70,Math.abs(b-a)*.55+18);s+=Cv(a,y-6,b,y-6,h,j[2]);if(j[3])s+=T((a+b)/2,y-6-h/2-6,j[3],{c:j[2],f:15,b:1});});
+  (o.pts||[]).forEach(p=>{const x=X(p[0]);s+=Ci(x,y,7,C[p[1]],'#fff',2);if(p[2])s+=T(x,p[3]=='d'?y+48:y-16,p[2],{c:p[1],f:16,b:1});});
+  return s;
+}
+/* شريط كسور: يُظلّل من اليمين */
+function FB(x,y,w,h,n,k,c='b',lab,o={}){let s='';const cw=w/n;
+  for(let i=0;i<n;i++){const xi=x+w-(i+1)*cw;s+=R(xi,y,cw,h,i<k?C[c]:'#fff','k',1.5,i<k?' fill-opacity=".55"':'');if(o.each)s+=T(xi+cw/2,y+h/2+6,o.each,{f:14});}
+  s+=R(x,y,w,h,'none','k',2.2);if(lab)s+=T(x-12,y+h/2+7,lab,{a:'end',f:18,b:1,c});return s}
+/* شبكة */
+function G(x,y,cols,rows,cell,fn,sw=1){let s='';for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const f=fn?fn(i,j):null;s+=R(x+i*cell,y+j*cell,cell,cell,f||'#fff','#9aa7b1',sw);}return s+R(x,y,cols*cell,rows*cell,'none','k',2)}
+/* زوايا */
+const PT=(cx,cy,r,d)=>[+(cx+r*Math.cos(d*Math.PI/180)).toFixed(1),+(cy-r*Math.sin(d*Math.PI/180)).toFixed(1)];
+function ARC(cx,cy,r,a1,a2,c='r',f='none'){const p=PT(cx,cy,r,a1),q=PT(cx,cy,r,a2),lg=(a2-a1)>180?1:0;
+  return P(`M${cx} ${cy} L${p[0]} ${p[1]} A${r} ${r} 0 ${lg} 0 ${q[0]} ${q[1]} Z`,f=='none'?'none':f,'none',0,f=='none'?'':' fill-opacity=".45"')+P(`M${p[0]} ${p[1]} A${r} ${r} 0 ${lg} 0 ${q[0]} ${q[1]}`,'none',c,2.2)}
+function RAY(cx,cy,r,d,c='k',w=3){const p=PT(cx,cy,r,d);return Ln(cx,cy,p[0],p[1],c,w)}
+function RA(cx,cy,s,a){/* علامة الزاوية القائمة */const p=PT(cx,cy,s,a),q=PT(cx,cy,s,a+90),m=[p[0]+q[0]-cx,p[1]+q[1]-cy];return P(`M${p[0]} ${p[1]} L${m[0]} ${m[1]} L${q[0]} ${q[1]}`,'none','k',1.8)}
+/* ميزان */
+function BAL(cx,y,lt,rt,w=230){const l=cx-w/2,r=cx+w/2,BW=Math.min(116,w/2-8);
+  return P(`M${cx-28} ${y+92} L${cx} ${y+8} L${cx+28} ${y+92} Z`,'#cfd8df','k',2)+Ln(l,y+8,r,y+8,'k',5)+Ci(cx,y+8,6,'#fff')+
+   Ln(l+10,y+8,l-5,y+50,'m',1.5)+Ln(l+10,y+8,l+70,y+50,'m',1.5)+Ln(r-10,y+8,r+5,y+50,'m',1.5)+Ln(r-10,y+8,r-70,y+50,'m',1.5)+
+   P(`M${l-15} ${y+50} L${l+80} ${y+50} Q${l+32} ${y+72} ${l-15} ${y+50}Z`,'o','k',2)+P(`M${r-80} ${y+50} L${r+15} ${y+50} Q${r-32} ${y+72} ${r-80} ${y+50}Z`,'o','k',2)+
+   R(r-32-BW/2,y+14,BW,32,'#fff','k',1.5,' rx="8"')+T(r-32,y+36,lt,{f:18,b:1})+R(l+32-BW/2,y+14,BW,32,'#fff','k',1.5,' rx="8"')+T(l+32,y+36,rt,{f:18,b:1})}
+/* كيس (متغير) */
+function BAG(x,y,lab,c='p',s=1){return `<g transform="translate(${x} ${y}) scale(${s})">`+P('M-14 -20 L14 -20 L8 -12 Q26 0 22 18 Q0 28 -22 18 Q-26 0 -8 -12 Z',c,'k',2)+Ln(-10,-12,10,-12,'k',2)+T(0,12,lab,{f:17,b:1})+'</g>'}
+function DOT(x,y,c='o',r=8){return Ci(x,y,r,C[c],'k',1.5)}
+/* قسمة قصيرة: أرقام المقسوم في أعمدة */
+function DIV(x,y,dv,dd,qq,carry={},col={}){const cw=28,x0=x+62;let s=T(x+24,y,dv,{f:24,b:1});
+  s+=P(`M${x+46} ${y+10} Q${x+56} ${y-10} ${x+48} ${y-28} L${x0+dd.length*cw} ${y-28}`,'none','k',2.4);
+  dd.forEach((d,i)=>{s+=T(x0+i*cw+cw/2,y,d,{f:24,b:1,c:col[i]||'k'});if(carry[i])s+=T(x0+i*cw+5,y-12,carry[i],{f:14,c:'r',b:1});});
+  qq.forEach((d,i)=>{if(d!==' ')s+=T(x0+i*cw+cw/2,y-38,d,{f:24,b:1,c:'b'});});return s}
+/* عمليات عمودية مرتبة حسب الفاصلة */
+function COL(x,y,rows,op,res,ci){const cw=24;let s='';const n=rows[0].length;
+  rows.forEach((r,j)=>[...r].forEach((ch,i)=>{s+=T(x+i*cw,y+j*34,ch,{f:24,b:1,c:(ci&&ci[j]&&ci[j].includes(i))?'g':'k'})}));
+  s+=T(x-26,y+(rows.length-1)*34,op,{f:24,b:1});const yl=y+(rows.length-1)*34+12;s+=Ln(x-36,yl,x+(n-1)*cw+14,yl,'k',2.4);
+  [...res].forEach((ch,i)=>{s+=T(x+i*cw,yl+30,ch,{f:24,b:1,c:'b'})});
+  const cp=Math.max(rows[0].indexOf(','),rows[0].indexOf('.'));if(cp>=0)s+=Ln(x+cp*cw,y-26,x+cp*cw,yl+38,'r',1.6,DA);return s}
+
+function PVT(x,y,heads,rows,cw=92,rh=46,cm=2,colr){let s='';heads.forEach((h,i)=>{s+=R(x+i*cw,y,cw,38,'k','#9aa7b1',1)+T(x+i*cw+cw/2,y+25,h,{f:14,b:1})});
+  rows.forEach((r,j)=>r.forEach((ch,i)=>{const yy=y+38+j*rh;s+=R(x+i*cw,yy,cw,rh,'#fff','#c5cfd6',1);if(ch)s+=T(x+i*cw+cw/2,yy+31,ch,{f:24,b:1,c:(colr&&colr[j]&&colr[j][i])||'k'})}));
+  s+=R(x,y,heads.length*cw,38+rows.length*rh,'none','k',2);const cx=x+(cm+1)*cw;s+=Ln(cx,y,cx,y+38+rows.length*rh,'r',3);return s}
+function STAIR(x0,y0,arr,lab,c){let s='';arr.forEach((u,i)=>{const x=x0-i*135,y=y0+i*42;s+=Card(x,y,120,36,c,c,u,{f:20,b:1,dy:7});
+  if(i<arr.length-1){s+=P(`M${x-2} ${y+18} Q${x-30} ${y+22} ${x-45} ${y+40}`,'none','o',2.2,MK('o'))+T(x-40,y+14,'× '+lab[i],{f:14,b:1,c:'o',a:'end'});}});return s}
+function ANG(cx,cy,r,a1,a2,c,lab,lr){const m=(a1+a2)/2,p=PT(cx,cy,(lr||r)+22,m);return RAY(cx,cy,r+40,a1)+RAY(cx,cy,r+40,a2)+(Math.abs(a2-a1-90)<.1?RA(cx,cy,18,a1)+'':ARC(cx,cy,r,a1,a2,c,c))+(lab?T(p[0],p[1]+6,lab,{f:16,b:1,c}):'')}
+function PROT(cx,cy,r,hl){let s=P(`M${cx-r} ${cy} A${r} ${r} 0 0 1 ${cx+r} ${cy} Z`,'#eef6fb','b',2);
+  for(let d=0;d<=180;d+=10){const a=PT(cx,cy,r,d),b=PT(cx,cy,r-(d%30?8:14),d);s+=Ln(a[0],a[1],b[0],b[1],'b',1.4);
+   if(d%30==0){const o=PT(cx,cy,r-26,d),n=PT(cx,cy,r-48,d);s+=T(o[0],o[1]+5,ar(d),{f:12,c:'k'})+T(n[0],n[1]+5,ar(180-d),{f:11,c:'r'});}}
+  return s+Ci(cx,cy,4,C.k,'none',0)}
+function FR(x,y,a,b,c='k',f=18){return T(x,y-5,a,{f,b:1,c})+Ln(x-f*.7,y+1,x+f*.7,y+1,c,2)+T(x,y+f+2,b,{f,b:1,c})}
+function FBc(x,y,w,h,cols,thick){let s='';const n=cols.length,cw=w/n;cols.forEach((c,i)=>{const xi=x+w-(i+1)*cw;s+=R(xi,y,cw,h,c?C[c]:'#fff','k',1.2,c?' fill-opacity=".55"':'')});
+  (thick||[]).forEach(k=>{s+=Ln(x+w-k*cw,y,x+w-k*cw,y+h,'k',3.5)});return s+R(x,y,w,h,'none','k',2.4)}
+function PIE(cx,cy,r,n,k,c='b'){let s=Ci(cx,cy,r,'#fff','k',2);for(let i=0;i<n;i++){const a1=90-i*360/n,a2=90-(i+1)*360/n,p=PT(cx,cy,r,a1),q=PT(cx,cy,r,a2);
+  s+=P(`M${cx} ${cy} L${p[0]} ${p[1]} A${r} ${r} 0 0 1 ${q[0]} ${q[1]}Z`,i<k?C[c]:'#fff','k',1.5,i<k?' fill-opacity=".55"':'')}return s}
+const rep=(c,n)=>Array(n).fill(c);
+function CAR(x,y,k){let s=P(`M${x} ${y+40} L${x} ${y+15} Q${x} ${y} ${x+15} ${y} L${x+75} ${y} Q${x+90} ${y} ${x+90} ${y+15} L${x+90} ${y+40}Z`,'b','b',2)+Ci(x+20,y+42,9,C.k,'none',0)+Ci(x+70,y+42,9,C.k,'none',0);
+  for(let i=0;i<4;i++)s+=Ci(x+15+i*20,y+20,7,i<k?C.o:'#fff',i<k?'o':'m',1.5,i<k?'':DA);return s}
+
+/* ===== رسوم الصف الخامس ===== */
+const NG=v=>v<0?'−'+ar(-v):ar(v);
+const SP=n=>ar(String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'٬'));
+function GM(x,y,top,left,cells,cw=110,ch=46,col='o'){let s=R(x,y,cw*.7,ch,'k','#9aa7b1',1.5)+T(x+cw*.35,y+ch/2+8,'×',{f:22,b:1});
+  top.forEach((t,i)=>{s+=R(x+cw*.7+i*cw,y,cw,ch,'k','#9aa7b1',1.5)+T(x+cw*.7+i*cw+cw/2,y+ch/2+8,t,{f:20,b:1,c:'b'})});
+  left.forEach((t,j)=>{s+=R(x,y+(j+1)*ch,cw*.7,ch,'k','#9aa7b1',1.5)+T(x+cw*.35,y+(j+1)*ch+ch/2+8,t,{f:20,b:1,c:'r'});
+   cells[j].forEach((v,i)=>{s+=R(x+cw*.7+i*cw,y+(j+1)*ch,cw,ch,col,'#9aa7b1',1.5)+T(x+cw*.7+i*cw+cw/2,y+(j+1)*ch+ch/2+8,v,{f:20,b:1})})});
+  return s+R(x,y,cw*.7+top.length*cw,(left.length+1)*ch,'none','k',2.2)}
+function CLK(cx,cy,r,h,m,o={}){let s=Ci(cx,cy,r,'#fff','k',3);for(let i=0;i<60;i++){const a=i*6*Math.PI/180,l=i%5?5:10;s+=Ln(cx+(r-l)*Math.sin(a),cy-(r-l)*Math.cos(a),cx+(r-2)*Math.sin(a),cy-(r-2)*Math.cos(a),'k',i%5?1:2)}
+  for(let k=1;k<=12;k++){const a=k*30*Math.PI/180;s+=T(cx+(r-22)*Math.sin(a),cy-(r-22)*Math.cos(a)+6,ar(k),{f:r>70?17:14,b:1});
+   if(o.ring)s+=T(cx+(r+16)*Math.sin(a),cy-(r+16)*Math.cos(a)+5,ar(k+12),{f:13,b:1,c:'r'})}
+  const ha=((h%12)+m/60)*30*Math.PI/180,ma=m*6*Math.PI/180;
+  return s+Ln(cx,cy,cx+r*.5*Math.sin(ha),cy-r*.5*Math.cos(ha),'k',6)+Ln(cx,cy,cx+r*.78*Math.sin(ma),cy-r*.78*Math.cos(ma),'b',4)+Ci(cx,cy,5,C.k,'none',0)}
+function DIGI(x,y,w,txt,c='#2be07a'){return R(x,y,w,54,'#1d2b36','k',2,' rx="10"')+`<text x="${x+w/2}" y="${y+38}" font-size="30" fill="${c}" text-anchor="middle" font-weight="bold" direction="ltr">${txt}</text>`}
+function XY(x0,y0,n,c,pts=[],o={}){let s='';for(let i=0;i<=n;i++){s+=Ln(x0+i*c,y0,x0+i*c,y0-n*c,'#c9d3da',1)+Ln(x0,y0-i*c,x0+n*c,y0-i*c,'#c9d3da',1)+T(x0+i*c,y0+20,ar(i),{f:14})+(i?T(x0-12,y0-i*c+5,ar(i),{f:14}):'')}
+  s+=Ln(x0,y0,x0+n*c+14,y0,'k',2.5,MK('k'))+Ln(x0,y0,x0,y0-n*c-14,'k',2.5,MK('k'));
+  pts.forEach(p=>{const X=x0+p[0]*c,Y=y0-p[1]*c;if(p[3])s+=Ln(x0,y0-1,X,y0-1,p[2],4,MK(p[2]))+Ln(X,y0,X,Y+7,p[2],4,MK(p[2]));s+=Ci(X,Y,7,C[p[2]],'#fff',2)+(p[4]?T(X+10,Y-10,p[4],{f:16,b:1,c:p[2],a:'start'}):'')});return s}
+function THM(x,y,lo,hi,k,mk=[]){const Y=v=>y+(hi-v)*k;let s=R(x-12,Y(hi)-10,24,(hi-lo)*k+20,'#fff','k',2,' rx="12"')+Ci(x,Y(lo)+26,18,'#e05a5a','k',2);
+  for(let v=lo;v<=hi;v++){s+=Ln(x+12,Y(v),x+(v%5?20:28),Y(v),'k',v%5?1:2);if(v%5==0||v==lo||v==hi)s+=T(x+34,Y(v)+5,NG(v)+'°',{f:14,b:v==0,a:'start'})}
+  s+=R(x-5,Y(mk.fill??lo),10,Y(lo)+18-Y(mk.fill??lo),'#e05a5a','none',0);return {s,Y}}
+function CUB(x,y,w,h,d,f1='b',f2='#cfe3f8',f3='#a9cbef'){return P(`M${x} ${y} l${d} ${-d} l${w} 0 l${-d} ${d}Z`,f2,'k',2)+P(`M${x+w} ${y} l${d} ${-d} l0 ${h} l${-d} ${d}Z`,f3,'k',2)+R(x,y,w,h,f1,'k',2)}
+function BUG(cx,cy,n,pairs,c='g'){let s=P(`M${cx} ${cy-70} C ${cx-60} ${cy-70}, ${cx-60} ${cy+90}, ${cx} ${cy+90} C ${cx+60} ${cy+90}, ${cx+60} ${cy-70}, ${cx} ${cy-70}Z`,c,c,3)+Ci(cx,cy-92,22,c,c,3)+T(cx,cy+10,n,{f:30,b:1,c})+Ln(cx-8,cy-112,cx-18,cy-132,c,2.5)+Ln(cx+8,cy-112,cx+18,cy-132,c,2.5);
+  pairs.forEach((p,i)=>{const yy=cy-45+i*42;if(p.length==1){s+=Ln(cx-30,yy,cx-120,yy,'k',2.5)+Ln(cx+30,yy,cx+120,yy,'k',2.5,DA)+Ci(cx-145,yy,22,'#fff',c,2.5)+T(cx-145,yy+7,p[0],{f:18,b:1})+T(cx+150,yy+7,'نفسه',{f:14,c:'m'});return}
+   s+=Ln(cx-30,yy,cx-120,yy,'k',2.5)+Ln(cx+30,yy,cx+120,yy,'k',2.5)+Ci(cx-145,yy,22,'#fff',c,2.5)+Ci(cx+145,yy,22,'#fff',c,2.5)+T(cx-145,yy+7,p[0],{f:18,b:1})+T(cx+145,yy+7,p[1],{f:18,b:1})});return s}
+function DOTS(x,y,cols,rows,r,c,gap){let s='';for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)s+=Ci(x+i*gap,y+j*gap,r,C[c]||c,'none',0);return s}
+function CHAIN(x0,y,vals,ops,c='b',dx=140,qi=-1){let s='';vals.forEach((v,i)=>{const x=x0-i*dx;s+=Card(x-48,y-26,96,52,i===qi?'#fff':c,c,v,{f:22,b:1,c:i===qi?'r':'k',dy:8});if(i<vals.length-1)s+=Ar(x-52,y,x-dx+52,y,'o',2.5)+T(x-dx/2,y-34,ops[i],{f:16,b:1,c:'o'})});return s}
+const FIG={};
+/* ١-١ */
+FIG["١-١"]={
+idea:S(660,200,PVT(30,20,['مئات الألوف','عشرات الألوف','الألوف','المئات','العشرات','الآحاد'],[['٩','٥','٠','٣','٠','٢']],100,54,99,[{0:'r',1:'b'}])+
+  [0,1,2,3,4].map(i=>P(`M${30+i*100+80} 150 Q${30+i*100+100} 175 ${30+i*100+120} 150`,'none','o',2,' marker-start="url(#aho)"')+T(30+i*100+100,190,'×١٠',{f:13,b:1,c:'o'})).join(''),
+  'كل منزلة = ١٠ أضعاف المنزلة التي على يمينها'),
+ex:S(640,230,(()=>{const v=[['٨٠٠٬٠٠٠','b',230],['٦٬٠٠٠','g',170],['٤٠٠','o',130],['١٠','p',100],['٧','r',70]];let s='';v.forEach((r,i)=>{const y=12+i*38;s+=R(600-r[2],y,r[2],32,r[1],r[1],2,' rx="6"')+T(600-r[2]/2,y+23,r[0],{f:18,b:1});if(i)s+=T(600-r[2]-14,y+23,'+',{f:20,b:1,a:'end'})});
+  return s+Ar(340,100,240,100,'k',3)+Card(40,72,190,56,'#fff','k','٨٠٦٬٤١٧',{f:26,b:1,dy:9})})(),'الصيغة التحليلية: العدد = مجموع قيم أرقامه'),
+tip:S(560,120,PVT(40,8,['مئات الألوف','عشرات الألوف','الألوف','المئات','العشرات','الآحاد'],[['١','٠','٥','٠','٥','٠']],80,44,99,[{1:'r',3:'r',5:'r'}])+T(280,112,'الأصفار الحمراء تحجز المنازل الفارغة',{f:15,b:1,c:'r'}),'')
+};
+/* ٢-١ */
+FIG["٢-١"]={
+idea:S(640,150,NL({min:2000,max:3000,step:100,every:5,w:640,y:90,lab:v=>SP(v),pts:[[2505,'o','٢٬٥٠٥'],[3000,'g','٣٬٠٠٠','d']],hide:[3000],jumps:[[2505,3000,'g','',40]]})+
+  Ln(320,60,320,110,'m',1.5,DA)+T(320,50,'المنتصف ٢٬٥٠٠',{f:14,c:'m'}),'٢٬٥٠٥ بعد المنتصف ← يُقرَّب إلى ٣٬٠٠٠'),
+ex:S(640,140,NL({min:5200,max:5300,step:10,every:5,w:640,y:80,lab:v=>SP(v),pts:[[5206,'o','٥٬٢٠٦'],[5200,'g','٥٬٢٠٠','d']],hide:[5200],jumps:[[5206,5200,'g','',30]]}),'٥٬٢٠٦ أقرب إلى ٥٬٢٠٠ منه إلى ٥٬٣٠٠'),
+tip:S(620,130,[...Array(10)].map((_,d)=>{const x=560-d*56,c=d<5?'g':'o';return R(x-25,15,50,50,c,c,2,' rx="8"')+T(x,48,ar(d),{f:24,b:1,c})}).join('')+
+  T(450,100,'٠ – ٤ ← نقرّب للأسفل',{f:16,b:1,c:'g'})+T(170,100,'٥ – ٩ ← نقرّب للأعلى',{f:16,b:1,c:'o'}),'ننظر إلى الرقم الذي يلي المنزلة المطلوبة')
+};
+/* ٣-١ */
+FIG["٣-١"]={
+idea:S(640,120,NL({min:0,max:18,w:640,y:85,lab:v=>ar(v),every:3,jumps:[0,3,6,9,12,15].map(a=>[a,a+3,'b','+٣',38]),pts:[3,6,9,12,15,18].map(v=>[v,'b'])}),'مضاعفات ٣: نقفز ٣ خطوات في كل مرة'),
+ex:S(640,110,CHAIN(560,60,['٤٩','٥٣','٥٧','٦١'],['+٤','+٤','+٤'],'b',150),'القاعدة: نضيف ٤ كل مرة'),
+q:S(660,110,CHAIN(590,60,['٩٨','١٠٧','؟','١٢٥','١٣٤'],['؟','؟','؟','؟'],'b',130,2),'احسب الفرق بين العددين المعلومين أولًا')
+};
+/* ١-٢ */
+FIG["١-٢"]={
+idea:S(660,130,NL({min:560,max:860,step:20,every:100,w:660,y:95,lab:v=>ar(v),hide:[600,700,800],pts:[[578,'r','٥٧٨'],[778,'b','٧٧٨','d'],[838,'b','٨٣٨','d'],[845,'g','٨٤٥']],jumps:[[578,778,'o','+٢٠٠',50],[778,838,'p','+٦٠',30],[838,845,'g','+٧',22]]}),'خط الأعداد المفتوح: نقفز بالمئات ثم العشرات ثم الآحاد'),
+ex:S(640,110,CHAIN(560,60,['٥٧٨','٧٧٨','٨٣٨','٨٤٥'],['+٢٠٠','+٦٠','+٧'],'b',150),'نضيف كل جزء على مرحلة'),
+tip:S(460,190,P('M230 20 L400 170 L60 170Z','p','p',3)+Ci(230,55,32,'#fff','p',2)+T(230,62,'٩٧٢',{f:20,b:1})+Ci(110,145,32,'#fff','p',2)+T(110,152,'٥٣٣',{f:20,b:1})+Ci(350,145,32,'#fff','p',2)+T(350,152,'٤٣٩',{f:20,b:1})+
+  T(230,135,'+ / −',{f:20,b:1,c:'p'}),'عائلة الحقائق: ٥٣٣ + ٤٣٩ = ٩٧٢ ، ٩٧٢ − ٥٣٣ = ٤٣٩')
+};
+/* ٢-٢ */
+FIG["٢-٢"]={
+idea:S(640,150,R(60,30,520,46,'#fff','k',2)+R(60+520*0.672,30,520*0.328,46,'b','b',2)+R(60+520*0.413,30,520*0.259,46,'o','o',2)+R(60,30,520*0.413,46,'g','g',2)+
+  T(60+520*0.836,60,'٤٥٦',{f:20,b:1})+T(60+520*0.543,60,'٣٦٢',{f:20,b:1})+T(60+520*0.206,60,'٥٨١',{f:20,b:1})+
+  P('M60 90 Q60 105 75 105 L305 105 Q320 105 320 120 Q320 105 335 105 L565 105 Q580 105 580 90','none','k',2)+T(320,142,'المجموع = ؟',{f:18,b:1,c:'p'}),'نموذج الشريط: الكل = مجموع الأجزاء'),
+ex:S(420,190,COL(180,40,[' ٤٥٦',' ٣٦٢',' ٥٨١'],'+','١٣٩٩')+T(204,16,'١',{f:15,b:1,c:'r'})+T(330,70,'٥+٦+٨ = ١٩',{f:14,c:'r',a:'start'})+T(330,92,'نحمل ١',{f:14,c:'r',a:'start'}),'الرقم الأحمر محمول من العشرات إلى المئات')
+};
+/* ١-٣ */
+FIG["١-٣"]={
+idea:S(560,210,DOTS(250,25,8,7,8,'o',24)+T(335,200,'٨',{f:18,b:1,c:'b'})+T(225,105,'٧',{f:18,b:1,c:'r'})+T(110,90,'٧ × ٨ = ٥٦',{f:20,b:1})+T(110,125,'٥٦ ÷ ٨ = ٧',{f:20,b:1,c:'p'}),'المصفوفة: ٧ صفوف في كل صف ٨'),
+ex:S(560,200,P('M280 20 L450 180 L110 180Z','o','o',3)+Ci(280,58,32,'#fff','o',2)+T(280,66,'٥٦',{f:22,b:1})+Ci(160,150,30,'#fff','o',2)+T(160,157,'٧',{f:22,b:1})+Ci(400,150,30,'#fff','o',2)+T(400,157,'٨',{f:22,b:1})+T(280,140,'× / ÷',{f:20,b:1,c:'o'}),'مثلث عائلة الحقائق: نغطي عددًا ونجده من الآخرين')
+};
+/* ٢-٣ */
+FIG["٢-٣"]={
+ex:S(560,170,GM(40,15,['٢٠٠','٣٠','٦'],['٧'],[['١٬٤٠٠','٢١٠','٤٢']],120,50)+T(260,150,'١٬٤٠٠ + ٢١٠ + ٤٢ = ١٬٦٥٢',{f:20,b:1,c:'g'}),'طريقة الشبكة'),
+idea:S(620,170,R(40,40,380,90,'o','o',2)+R(420,40,90,90,'g','g',2)+R(510,40,40,90,'b','b',2)+T(230,30,'٢٠٠',{f:17,b:1})+T(465,30,'٣٠',{f:17,b:1})+T(530,30,'٦',{f:17,b:1})+T(30,92,'٧',{f:20,b:1,a:'end'})+
+  T(230,92,'١٬٤٠٠',{f:20,b:1})+T(465,92,'٢١٠',{f:17,b:1})+T(530,92,'٤٢',{f:15,b:1})+T(300,160,'٢٣٦ = ٢٠٠ + ٣٠ + ٦',{f:16,c:'m'}),'نموذج المساحة: نضرب كل جزء في ٧')
+};
+/* ٣-٣ */
+FIG["٣-٣"]={
+idea:S(560,230,R(80,40,300,100,'o','o',2)+R(380,40,90,100,'g','g',2)+R(80,140,300,50,'b','b',2)+R(380,140,90,50,'p','p',2)+
+  T(230,30,'٣٠',{f:18,b:1})+T(425,30,'٩',{f:18,b:1})+T(70,95,'١٠',{f:18,b:1,a:'end'})+T(70,172,'٥',{f:18,b:1,a:'end'})+
+  T(230,97,'٣٠٠',{f:22,b:1})+T(425,97,'٩٠',{f:20,b:1})+T(230,172,'١٥٠',{f:20,b:1})+T(425,172,'٤٥',{f:18,b:1})+T(280,222,'٣٩ × ١٥ = ٥٨٥',{f:18,b:1,c:'g'}),'نموذج المساحة لعددين من رقمين'),
+ex:S(560,200,GM(70,10,['٣٠','٩'],['١٠','٥'],[['٣٠٠','٩٠'],['١٥٠','٤٥']],130,48)+T(270,185,'٣٠٠ + ٩٠ + ١٥٠ + ٤٥ = ٥٨٥',{f:19,b:1,c:'g'}),'نجمع النواتج الأربعة')
+};
+/* ٤-٣ */
+FIG["٤-٣"]={
+idea:S(640,150,R(40,40,560,50,'#fff','k',2)+R(600-452,40,452,50,'o','o',2)+R(600-452-90,40,90,50,'b','b',2)+R(40,40,18,50,'r','r',2)+
+  T(600-226,72,'١٠٠ = ٥ × ٢٠',{f:18,b:1})+T(600-452-45,72,'٢٠',{f:15,b:1})+T(49,110,'٤',{f:16,b:1,c:'r'})+T(320,25,'١٢٤',{f:18,b:1})+T(320,135,'٢٠ مرة + ٤ مرات = ٢٤ والباقي ٤',{f:16,b:1,c:'p'}),'نقتطع من ١٢٤ مضاعفات للعدد ٥'),
+ex:S(560,220,(()=>{const r=[['١٢٤','',''],['− ١٠٠','٥ × ٢٠','o'],['٢٤','',''],['− ٢٠','٥ × ٤','b'],['٤','الباقي','r']];let s='';
+  r.forEach((x,i)=>{const y=30+i*38;s+=T(360,y,x[0],{f:22,b:1,c:x[2]||'k',a:'end'});if(x[1])s+=T(390,y,x[1],{f:17,b:1,c:x[2],a:'start'});if(i==1||i==3)s+=Ln(260,y+12,370,y+12,'k',2)});
+  return s+T(140,110,'٢٠ + ٤ = ٢٤',{f:20,b:1,c:'g'})+T(140,140,'والباقي ٤',{f:18,b:1,c:'r'})})(),'الطرح المتكرر لمضاعفات ٥')
+};
+/* ١-٤ */
+FIG["١-٤"]={
+idea:S(620,170,[1,2,3,4].map((n,i)=>{const x=520-i*150;return DOTS(x-(n-1)*11,30,n,n,8,'g',22)+T(x,150,ar(n)+' × '+ar(n)+' = '+ar(n*n),{f:16,b:1,c:'g'})}).join(''),'الأعداد المربعة: ١ ، ٤ ، ٩ ، ١٦'),
+ex:S(640,120,NL({min:0,max:24,w:640,y:85,every:4,lab:v=>ar(v),jumps:[0,4,8,12,16,20].map(a=>[a,a+4,'g','+٤',34]),pts:[4,8,12,16,20,24].map(v=>[v,'g'])}),'مضاعفات ٤ على خط الأعداد'),
+tip:S(560,170,DOTS(380,25,4,4,10,'g',30)+T(425,160,'١٦ = ٤ × ٤ مربع ✔',{f:16,b:1,c:'g'})+DOTS(80,40,4,3,10,'o',30)+T(125,160,'١٢ = ٣ × ٤ مستطيل',{f:16,b:1,c:'o'}),'')
+};
+/* ٢-٤ */
+FIG["٢-٤"]={
+idea:S(640,150,[['÷ ٢','٠ ٢ ٤ ٦ ٨','b'],['÷ ٥','٠ أو ٥','o'],['÷ ١٠','٠','g']].map((r,i)=>{const x=440-i*205;return R(x,15,180,120,r[2],r[2],2,' rx="14"')+T(x+90,55,r[0],{f:26,b:1,c:r[2]})+T(x+90,85,'رقم الآحاد:',{f:15})+T(x+90,115,r[1],{f:20,b:1})}).join(''),'ننظر إلى رقم الآحاد فقط'),
+ex:S(560,240,Ci(210,120,105,'b','b',2,' fill-opacity=".6"')+Ci(350,120,105,'o','o',2,' fill-opacity=".6"')+T(150,20,'تقبل القسمة على ٢',{f:15,b:1,c:'b'})+T(410,20,'تقبل القسمة على ٥',{f:15,b:1,c:'o'})+
+  T(150,100,'٤٤',{f:19})+T(170,150,'٦٢',{f:19})+T(410,100,'٧٥',{f:19})+T(395,150,'١٠٥',{f:19})+T(280,90,'٩٠',{f:19,b:1,c:'g'})+T(280,130,'٧٠',{f:19,b:1,c:'g'})+T(280,170,'٣٠',{f:19,b:1,c:'g'})+
+  T(510,215,'٤٣ ، ١٧',{f:17,c:'m'})+T(280,232,'في الوسط تقبل القسمة على ١٠',{f:15,b:1,c:'g'}),'شكل فن لقابلية القسمة')
+};
+/* ٣-٤ */
+FIG["٣-٤"]={
+idea:S(640,160,DOTS(470,30,12,1,8,'b',12).replace(/^/,'')+T(536,70,'١ × ١٢',{f:15,b:1,c:'b'})+DOTS(300,30,6,2,8,'g',20)+T(350,90,'٢ × ٦',{f:15,b:1,c:'g'})+DOTS(140,30,4,3,8,'o',22)+T(173,110,'٣ × ٤',{f:15,b:1,c:'o'})+
+  T(320,145,'عوامل ١٢: ١ ، ٢ ، ٣ ، ٤ ، ٦ ، ١٢',{f:16,b:1}),'كل مصفوفة تعطي زوجًا من العوامل'),
+ex:S(480,260,BUG(240,140,'٢٤',[['١','٢٤'],['٢','١٢'],['٣','٨'],['٤','٦']]),'حشرة العوامل: كل زوج من الأرجل حاصل ضربه ٢٤'),
+tip:S(480,230,BUG(240,130,'١٦',[['١','١٦'],['٢','٨'],['٤']],'p'),'في العدد المربع يكون أحد العوامل مكرّرًا مع نفسه')
+};
+/* ١-٥ */
+FIG["١-٥"]={
+idea:S(640,170,Ln(360,40,620,40,'b',4)+Ln(360,110,620,110,'b',4)+Ar(430,46,430,104,'m',1.5)+Ar(430,104,430,46,'m',1.5)+Ar(550,46,550,104,'m',1.5)+Ar(550,104,550,46,'m',1.5)+T(490,150,'متوازيان: المسافة ثابتة',{f:16,b:1,c:'b'})+
+  Ln(40,110,280,110,'o',4)+Ln(160,15,160,130,'o',4)+R(160,90,20,20,'none','r',2)+T(160,155,'متعامدان: زاوية قائمة',{f:16,b:1,c:'o'}),''),
+ex:S(560,170,Ln(380,20,380,140,'b',10)+Ln(480,20,480,140,'b',10)+Ln(380,80,480,80,'o',10)+T(430,165,'H',{f:18,b:1})+
+  Ln(120,20,120,140,'g',10)+Ln(120,140,220,140,'g',10)+R(120,118,22,22,'none','r',2)+T(160,165,'L',{f:18,b:1}),'الأزرق متوازيان، والبرتقالي عمودي عليهما'),
+tip:S(400,180,Ln(80,150,300,30,'o',4)+Ln(130,40,250,150,'o',4)+(()=>{const a=Math.atan2(-120,220),b=Math.atan2(110,120);const cx=196.5,cy=93.6,s=16;
+  const p=[cx+s*Math.cos(a),cy+s*Math.sin(a)],q=[cx+s*Math.cos(b),cy+s*Math.sin(b)];return P(`M${p[0]} ${p[1]} L${p[0]+q[0]-cx} ${p[1]+q[1]-cy} L${q[0]} ${q[1]}`,'none','r',2)})(),'متعامدان رغم أنهما مائلان')
+};
+/* ٢-٥ */
+function TICK(x1,y1,x2,y2,n=1){const mx=(x1+x2)/2,my=(y1+y2)/2,a=Math.atan2(y2-y1,x2-x1)+Math.PI/2;let s='';for(let k=0;k<n;k++){const o=(k-(n-1)/2)*7,cx=mx+o*Math.cos(a-Math.PI/2),cy=my+o*Math.sin(a-Math.PI/2);s+=Ln(cx-8*Math.cos(a),cy-8*Math.sin(a),cx+8*Math.cos(a),cy+8*Math.sin(a),'r',2.5)}return s}
+FIG["٢-٥"]={
+idea:S(660,190,P('M480 150 L620 150 L550 29Z','b','b',3)+TICK(480,150,620,150)+TICK(620,150,550,29)+TICK(550,29,480,150)+T(550,180,'متطابق الأضلاع',{f:16,b:1,c:'b'})+
+  P('M270 150 L390 150 L330 20Z','g','g',3)+TICK(390,150,330,20,2)+TICK(330,20,270,150,2)+T(330,180,'متطابق الضلعين',{f:16,b:1,c:'g'})+
+  P('M40 150 L210 150 L90 50Z','o','o',3)+T(120,180,'مختلف الأضلاع',{f:16,b:1,c:'o'}),'العلامات الحمراء تدل على الأضلاع المتساوية'),
+ex:S(460,200,P('M120 170 L340 170 L230 -20Z'.replace('-20','0'),'b','b',3)+T(230,192,'٤ سم',{f:17,b:1})+T(150,85,'٤ سم',{f:17,b:1,a:'end'})+T(310,85,'٤ سم',{f:17,b:1,a:'start'})+TICK(120,170,340,170)+TICK(340,170,230,0)+TICK(230,0,120,170),'٤ + ٤ + ٤ = ١٢ سم'),
+tip:S(560,180,P('M380 160 L470 160 L425 10Z','g','g',3)+TICK(470,160,425,10,2)+TICK(425,10,380,160,2)+T(425,175,'الضلع الثالث أقصر',{f:14,b:1,c:'g'})+
+  P('M60 160 L280 160 L170 100Z','g','g',3)+TICK(280,160,170,100,2)+TICK(170,100,60,160,2)+T(170,178,'الضلع الثالث أطول',{f:14,b:1,c:'g'}),'')
+};
+/* ٣-٥ */
+FIG["٣-٥"]={
+idea:S(560,210,CUB(200,70,200,110,60,'o','#fde7b8','#f6c87a')+Ci(200,70,7,C.r,'none',0)+T(170,62,'رأس',{f:16,b:1,c:'r',a:'end'})+Ln(400,180,400,70,'b',5)+T(415,130,'حرف',{f:16,b:1,c:'b',a:'start'})+T(300,130,'وجه',{f:18,b:1})+
+  T(90,180,'٦ أوجه ، ١٢ حرفًا ، ٨ رؤوس',{f:15,b:1,c:'m'}),'متوازي المستطيلات'),
+ex:S(560,230,(()=>{const c=50,x0=80,y0=70;let s='';[[0,1],[1,1],[2,1],[3,1],[1,0],[1,2]].forEach(([i,j],k)=>{s+=R(x0+i*c,y0+(j-1)*c+c,c,c,k==1?'o':'b','k',2)});
+  return s+Ar(310,120,370,120,'k',3)+CUB(410,110,80,80,40,'b','#cfe3f8','#a9cbef')})(),'شبكة المكعب تُطوى لتكوّن مكعبًا'),
+tip:S(560,170,(()=>{let s='';for(let i=0;i<6;i++)s+=R(30+i*38,50,38,38,'r','k',2);s+=NO(130,120);const c=34,x0=340,y0=20;[[0,1],[1,1],[2,1],[3,1],[1,0],[1,2]].forEach(([i,j])=>{s+=R(x0+i*c,y0+j*c,c,c,'g','k',2)});return s+OK(410,155)})(),'')
+};
+/* ١-٦ */
+FIG["١-٦"]={
+idea:S(420,300,XY(60,260,6,38,[[4,2,'r',1,'(٤ ، ٢)']])+T(330,290,'المحور الأفقي',{f:14,b:1,c:'m'})+T(40,20,'المحور الرأسي',{f:14,b:1,c:'m'}),'٤ أفقيًّا ثم ٢ رأسيًّا'),
+tip:S(340,250,XY(50,215,6,30,[[4,2,'b',0,'(٤ ، ٢)'],[2,4,'o',0,'(٢ ، ٤)']]),'نقطتان مختلفتان!'),
+q:S(340,250,XY(50,215,6,30,[]),'')
+};
+/* ٢-٦ */
+FIG["٢-٦"]={
+idea:S(620,220,G(20,20,14,5,40,null,0.6)+P('M500 180 L580 180 L500 100Z','b','b',3)+P('M300 180 L380 180 L300 100Z','b','b',3,DA)+Ar(490,150,395,150,'r',3)+T(440,140,'٥ مربعات',{f:15,b:1,c:'r'}),'الانسحاب: الشكل نفسه بالاتجاه نفسه'),
+ex:S(620,240,G(20,20,14,5,40,null,0.6)+Ln(300,10,300,230,'r',3,DA)+P('M340 60 L420 60 L420 100 L380 100 L380 180 L340 180Z','g','g',3)+P('M260 60 L180 60 L180 100 L220 100 L220 180 L260 180Z','g','g',3,' fill-opacity=".5"')+T(300,236,'خط المرآة',{f:14,b:1,c:'r'}),'الانعكاس: كل نقطة تقابلها نقطة بالبعد نفسه'),
+q:S(620,240,G(20,20,14,5,40,null,0.6)+Ln(300,10,300,230,'r',3,DA)+P('M340 60 L460 60 L340 140Z','o','o',3)+T(300,236,'خط المرآة',{f:14,b:1,c:'r'}),'')
+};
+/* ١-٧ */
+FIG["١-٧"]={
+idea:S(440,140,BAL(220,15,'١ كغم','١٬٠٠٠ غم',300),'١ كغم = ١٬٠٠٠ غم'),
+ex:S(560,210,(()=>{const cx=280,cy=110,r=90;let s=Ci(cx,cy,r+8,'#fff','k',3);for(let i=0;i<=20;i++){const a=(-135+i*13.5)*Math.PI/180;s+=Ln(cx+(r-(i%5?8:16))*Math.sin(a),cy-(r-(i%5?8:16))*Math.cos(a),cx+r*Math.sin(a),cy-r*Math.cos(a),'k',i%5?1.2:2.5);
+   if(i%5==0)s+=T(cx+(r-32)*Math.sin(a),cy-(r-32)*Math.cos(a)+5,['٠','٥٠٠','١٬٠٠٠','١٬٥٠٠','٢٬٠٠٠'][i/5],{f:13,b:1})}
+  const a=(-135+15*13.5)*Math.PI/180;return s+Ln(cx,cy,cx+(r-10)*Math.sin(a),cy-(r-10)*Math.cos(a),'r',4)+Ci(cx,cy,6,C.k,'none',0)+T(cx,cy+60,'غم',{f:14})+T(470,100,'١٬٥٠٠ غم',{f:20,b:1,c:'r'})+T(470,130,'= ١.٥ كغم',{f:20,b:1,c:'g'})})(),'كل تدريجة صغيرة = ١٠٠ غم'),
+tip:S(560,120,R(60,20,440,32,'g','g',2)+T(530,42,'١ كغم',{f:15,b:1,a:'start'})+R(280,70,220,32,'o','o',2)+T(530,92,'٠.٥ كغم',{f:15,b:1,a:'start'})+T(170,92,'= ٥٠٠ غم',{f:18,b:1,c:'o'}),'نصف الكيلوغرام = ٥٠٠ غم')
+};
+/* ١-٨ */
+FIG["١-٨"]={
+idea:S(420,260,CLK(210,130,100,3,0,{ring:1}),'الأرقام الحمراء: ساعات بعد الظهر بنظام ٢٤ ساعة'),
+ex:S(560,210,CLK(420,105,90,4,20)+T(420,207,'٤:٢٠ مساءً',{f:16,b:1})+Ar(310,105,230,105,'k',3)+DIGI(40,78,170,'١٦:٢٠'),'٤ + ١٢ = ١٦'),
+tip:S(560,110,DIGI(320,20,180,'٠٧:٠٥')+OK(300,55)+DIGI(60,20,180,'٧:٥','#e05a5a')+NO(40,55),'')
+};
+/* ٢-٨ */
+FIG["٢-٨"]={
+idea:S(600,220,(()=>{const rows=[['المحطة','الحافلة (أ)','الحافلة (ب)'],['مسقط','١٢:٤٥','١٥:٢٠'],['إزكي','١٤:٠٠','١٦:٣٥'],['نزوى','١٤:٤٠','١٧:١٥']];let s='';
+  rows.forEach((r,j)=>r.forEach((v,i)=>{const x=420-i*170,y=15+j*48;s+=R(x,y,170,48,j==0?'t':(j%2?'#fff':'k'),'#9aa7b1',1.5)+T(x+85,y+31,v,{f:j==0||i==0?17:20,b:1,c:j==0?'k':(i==0?'k':'b'),x:i&&j?' direction="ltr"':''})}));return s+R(80,15,510,192,'none','k',2)})(),'جدول زمني للحافلات'),
+ex:S(640,150,(()=>{let s=Ln(40,80,600,80,'k',3);const X=[560,470,110];['١٢:٤٥','١٣:٠٠','١٤:٠٠'].forEach((t,i)=>{s+=Ln(X[i],70,X[i],90,'k',3)+T(X[i],115,t,{f:17,b:1,x:' direction="ltr"'})});
+  return s+Cv(560,72,470,72,40,'o')+T(515,38,'١٥ دقيقة',{f:15,b:1,c:'o'})+Cv(470,72,110,72,70,'b')+T(290,22,'ساعة واحدة',{f:15,b:1,c:'b'})+T(320,145,'المدة = ساعة و١٥ دقيقة',{f:18,b:1,c:'g'})})(),'خط زمني: نعدّ إلى الساعة الكاملة ثم الساعات'),
+q:S(640,130,(()=>{let s=Ln(40,80,600,80,'k',3);[[560,'٠٩:٥٠'],[420,'١٠:٠٠'],[110,'١١:١٠']].forEach(([x,t])=>{s+=Ln(x,70,x,90,'k',3)+T(x,115,t,{f:17,b:1,x:' direction="ltr"'})});return s+Cv(560,72,420,72,40,'o')+T(490,30,'؟',{f:18,b:1,c:'o'})+Cv(420,72,110,72,60,'b')+T(265,30,'؟',{f:18,b:1,c:'b'})})(),'استخدم الخط الزمني')
+};
+/* ١-٩ */
+FIG["١-٩"]={
+idea:S(560,210,G(280,20,4,4,40,(i,j)=>(i<2||j>=2)?LT.t:null,0.8)+T(140,90,'١٢ مربعًا ملونًا ← ١٢ سم²',{f:17,b:1})+T(140,125,'كل مربع = ١ سم²',{f:16,c:'t',b:1}),'المساحة = عدد المربعات'),
+ex:S(560,240,G(200,20,8,5,36,()=>LT.t,0.8)+T(344,215,'٨ سم',{f:17,b:1})+T(190,115,'٥ سم',{f:17,b:1,a:'end'})+T(90,110,'٨ × ٥',{f:20,b:1})+T(90,145,'= ٤٠ سم²',{f:22,b:1,c:'t'}),'٥ صفوف في كل صف ٨ مربعات'),
+tip:S(640,190,G(470,20,8,5,18,()=>LT.b,0.6)+T(542,130,'٨ × ٥',{f:15,b:1})+G(250,20,10,4,18,()=>LT.o,0.6)+T(340,112,'١٠ × ٤',{f:15,b:1})+G(20,40,20,2,10.5,()=>LT.g,0.5)+T(125,100,'٢٠ × ٢',{f:15,b:1})+T(320,170,'كلها مساحتها ٤٠ سم²',{f:17,b:1,c:'p'}),''),
+q:S(460,170,R(120,30,240,100,'t','t',3)+T(240,22,'٦ سم',{f:18,b:1})+T(110,88,'؟',{f:24,b:1,c:'r',a:'end'})+T(240,88,'المساحة = ٢٤ سم²',{f:18,b:1}),'')
+};
+/* ٢-٩ */
+function POLY(cx,cy,r,n,c,lab){let pts=[];for(let k=0;k<n;k++){const a=(k*360/n-90+(n%2?0:180/n))*Math.PI/180;pts.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}
+  let s=P('M'+pts.map(p=>p.join(' ')).join(' L')+'Z',c,c,3);if(lab)pts.forEach((p,k)=>{const q=pts[(k+1)%n],mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;s+=T(cx+(mx-cx)*1.32,cy+(my-cy)*1.32+5,lab,{f:13,b:1})});return s}
+FIG["٢-٩"]={
+idea:S(640,190,POLY(530,85,60,4,'b','٥')+T(530,180,'مربع: ٤ × ٥ = ٢٠',{f:15,b:1,c:'b'})+POLY(320,85,62,5,'g','٤')+T(320,180,'خماسي: ٥ × ٤ = ٢٠',{f:15,b:1,c:'g'})+POLY(110,85,60,6,'o','٣')+T(110,180,'سداسي: ٦ × ٣ = ١٨',{f:15,b:1,c:'o'}),'المضلع المنتظم: كل أضلاعه متساوية'),
+ex:S(460,210,POLY(230,105,80,5,'g','٦ سم')+T(230,110,'٥ × ٦ = ٣٠ سم',{f:18,b:1}),'محيط الخماسي المنتظم'),
+tip:S(560,180,G(330,30,5,3,36,()=>LT.b,0.8)+R(330,30,180,108,'none','o',6)+T(420,165,'المحيط (الإطار) = ١٦ سم',{f:14,b:1,c:'o'})+T(160,75,'المساحة (داخل)',{f:16,b:1,c:'b'})+T(160,105,'= ١٥ سم²',{f:18,b:1,c:'b'}),'')
+};
+/* ١-١٠ */
+FIG["١-١٠"]={
+ex:S(660,160,(()=>{let s='';const u=30;[1,2,3,4].forEach((n,k)=>{const x0=620-[0,80,190,330][k]-n*u;for(let i=0;i<n;i++)s+=R(x0+i*u,40,u,u,'#fff','o',4);s+=T(x0+n*u/2,110,ar(3*n+1)+' عيدان',{f:15,b:1,c:'o'})});
+  return s+T(330,150,'٤ ، ٧ ، ١٠ ، ١٣ ← القاعدة +٣',{f:17,b:1,c:'p'})})(),'كل مربع جديد يحتاج ٣ عيدان'),
+q:S(640,110,CHAIN(580,60,['٢','٤','٦','٨','؟'],['+٢','+٢','+٢','؟'],'p',130,4),'')
+};
+/* ٢-١٠ */
+function PAIRS(x,y,n,c){let s='';for(let k=0;k<n;k++){const col=Math.floor(k/2),row=k%2;s+=Ci(x-col*22,y+row*22,8,C[c],'none',0)}return s}
+FIG["٢-١٠"]={
+idea:S(620,180,PAIRS(560,30,6,'b')+T(530,100,'٦ زوجي: كل نقطة لها زوج',{f:14,b:1,c:'b'})+PAIRS(330,30,7,'o')+T(300,100,'٧ فردي: نقطة وحيدة',{f:14,b:1,c:'o'})+
+  T(310,150,'فردي + فردي: النقطتان الوحيدتان تكوّنان زوجًا ← زوجي',{f:15,b:1,c:'g'}),'الزوجي والفردي بالنقاط'),
+ex:S(620,150,PAIRS(560,30,5,'o')+T(570,95,'٥',{f:16,b:1})+T(470,50,'+',{f:22,b:1})+PAIRS(420,30,7,'o')+T(410,95,'٧',{f:16,b:1})+T(300,50,'+',{f:22,b:1})+PAIRS(250,30,3,'o')+T(240,95,'٣',{f:16,b:1})+
+  T(110,50,'= ١٥',{f:22,b:1,c:'r'})+T(110,80,'فردي',{f:16,b:1,c:'r'})+T(320,135,'ثلاثة أعداد فردية: تبقى نقطة وحيدة دائمًا',{f:15,b:1,c:'p'}),'')
+};
+/* ٣-١٠ */
+FIG["٣-١٠"]={
+idea:S(420,300,(()=>{const t=THM(210,30,-10,10,11,{fill:3});return t.s+T(330,t.Y(0)+5,'صفر',{f:15,b:1,a:'start'})+T(80,t.Y(6),'أعداد موجبة',{f:16,b:1,c:'r'})+T(80,t.Y(-6),'أعداد سالبة',{f:16,b:1,c:'b'})+Ln(140,t.Y(0),280,t.Y(0),'k',1.5,DA)})(),'مقياس الحرارة كخط أعداد رأسي'),
+ex:S(420,300,(()=>{const t=THM(170,30,-10,10,11,{fill:-1});return t.s+Ci(170,t.Y(8),7,C.o,'none',0)+Ci(170,t.Y(-1),7,C.b,'none',0)+P(`M110 ${t.Y(8)} Q60 ${(t.Y(8)+t.Y(-1))/2} 110 ${t.Y(-1)}`,'none','b',2.5,MK('b'))+
+  T(55,(t.Y(8)+t.Y(-1))/2,'−٩°',{f:18,b:1,c:'b',a:'end'})+T(270,t.Y(8)+5,'٨°',{f:18,b:1,c:'o',a:'start'})+T(270,t.Y(-1)+5,'−١°',{f:18,b:1,c:'b',a:'start'})})(),'انخفاض ٩ درجات من ٨° يوصلنا إلى −١°'),
+tip:S(620,120,NL({min:-8,max:2,w:620,y:75,lab:NG,pts:[[-7,'b','−٧'],[-2,'o','−٢']]})+T(310,20,'−٧ على يسار −٢ ← −٧ أصغر',{f:16,b:1,c:'p'}),'')
+};
+/* ١-١١ */
+FIG["١-١١"]={
+idea:S(620,230,G(380,15,10,10,19,(i,j)=>i==9?'#9fc7ee':(i==8&&j==9?'#f6c87a':null),0.6)+T(475,222,'المربع كاملًا = ١',{f:14,b:1})+
+  T(200,70,'العمود الأزرق = ٠.١',{f:18,b:1,c:'b'})+T(200,100,'جزء من عشرة',{f:15,c:'b'})+T(200,150,'المربع البرتقالي = ٠.٠١',{f:18,b:1,c:'o'})+T(200,180,'جزء من مائة',{f:15,c:'o'}),'الواحد مقسوم إلى ١٠ أعمدة و١٠٠ مربع'),
+ex:S(640,130,NL({min:0,max:1,step:0.05,every:2,w:640,y:80,lab:v=>ar(String(+v.toFixed(2))),pts:[[0.08,'r','٠.٠٨'],[0.13,'o','٠.١٣','d'],[0.4,'b','٠.٤'],[0.67,'g','٠.٦٧','d'],[0.7,'g','٠.٧']],hide:[0.4,0.7]})+Ln(337,55,337,105,'m',1.5,DA),'الأعداد مرتبة من الأصغر (يسارًا) إلى الأكبر'),
+tip:S(520,190,G(330,10,10,10,13,(i,j)=>i>=6?'#9fc7ee':null,0.6)+T(395,165,'٠.٤ = ٤٠ مربعًا',{f:16,b:1,c:'b'})+G(60,10,10,10,13,(i,j)=>(j*10+(9-i))<13?'#f6c87a':null,0.6)+T(125,165,'٠.١٣ = ١٣ مربعًا',{f:16,b:1,c:'o'})+T(260,75,'>',{f:40,b:1,c:'g'}),'')
+};
+/* ١-١٢ */
+FIG["١-١٢"]={
+idea:S(620,130,FBc(60,30,500,48,[...rep('b',3),...rep('o',7)],[])+T(560-75,62,'٠.٣',{f:18,b:1})+T(60+175,62,'٠.٧',{f:18,b:1})+T(310,115,'٠.٣ + ٠.٧ = ١ (عشرة أعشار)',{f:17,b:1,c:'g'}),'أزواج الأعشار التي مجموعها ١'),
+ex:S(640,130,NL({min:5,max:10,step:0.5,every:2,w:640,y:90,lab:v=>ar(String(v)),pts:[[5.3,'r','٥.٣'],[10,'g','١٠','d']],hide:[10],jumps:[[5.3,6,'o','+٠.٧',35],[6,10,'b','+٤',55]]}),'٠.٧ + ٤ = ٤.٧')
+};
+/* ٢-١٢ */
+FIG["٢-١٢"]={
+idea:S(640,110,CHAIN(570,60,['١٤','٢٨','٥٦','١١٢'],['×٢','×٢','×٢'],'b',160),'الضرب في ٨ = المضاعفة ثلاث مرات'),
+ex:S(560,170,Card(380,20,150,50,'#fff','k','٧ × ٣ = ٢١',{f:20,b:1})+Ar(455,74,455,100,'o',3)+Card(380,105,150,50,'o','o','٧ × ٣٠٠ = ٢٬١٠٠',{f:18,b:1})+T(220,60,'نحسب الحقيقة الأساسية',{f:16,b:1})+T(220,135,'ثم نضيف الصفرين',{f:16,b:1,c:'o'}),'')
+};
+/* ٣-١٢ */
+FIG["٣-١٢"]={
+idea:S(560,200,Ci(280,30,26,'#fff','b',2.5)+T(280,37,'٣٦',{f:20,b:1})+Ln(262,50,190,85)+Ln(298,50,370,85)+Ci(370,100,22,'#fff','b',2)+T(370,107,'٣٠',{f:18,b:1})+Ci(190,100,22,'#fff','b',2)+T(190,107,'٦',{f:18,b:1})+
+  Ar(370,124,370,145,'o',2.5)+Ar(190,124,190,145,'o',2.5)+Card(330,150,80,40,'o','o','٦٠',{f:18,b:1})+Card(150,150,80,40,'o','o','١٢',{f:18,b:1})+T(280,177,'+',{f:22,b:1})+T(70,177,'= ٧٢',{f:22,b:1,c:'g'}),'نضاعف كل جزء ثم نجمع'),
+tip:S(560,170,DOTS(380,25,5,4,6,'p',16)+T(425,110,'١٦ × ٥',{f:15,b:1})+T(425,130,'(٤ صفوف من ٤ × ٥)',{f:12,c:'m'})+Ar(330,60,240,60,'k',3)+T(285,50,'نصف ١٦ ، ضعف ٥',{f:13,b:1})+DOTS(40,40,10,8,5,'g',14).replace(/^/,'')+T(105,160,'٨ × ١٠ = ٨٠',{f:15,b:1,c:'g'}),'')
+};
+/* ١-١٣ */
+FIG["١-١٣"]={
+ex:S(640,140,NL({min:7980,max:8010,step:1,every:5,w:640,y:95,lab:v=>SP(v),pts:[[7987,'r','٧٬٩٨٧'],[8004,'g','٨٬٠٠٤']],jumps:[[7987,8000,'o','+١٣',45],[8000,8004,'b','+٤',30]]}),'العدّ التصاعدي: ١٣ + ٤ = ١٧'),
+tip:S(460,170,COL(230,40,['٥٢','٢٧'],'−','٢٥')+T(230,14,'٤',{f:15,b:1,c:'r'})+Ln(222,32,238,24,'r',2)+T(258,14,'١٢',{f:15,b:1,c:'r'})+T(370,70,'نستلف عشرة',{f:15,b:1,c:'r',a:'start'}),'')
+};
+/* ٢-١٣ */
+FIG["٢-١٣"]={
+ex:S(420,170,COL(170,40,['٢٣.٥','١٨.٧'],'+','٤٢.٢')+T(218,14,'١',{f:15,b:1,c:'r'})+T(194,14,'١',{f:15,b:1,c:'r'}),'الفاصلة تحت الفاصلة'),
+tip:S(420,170,COL(170,40,['٢٣.٥٠',' ٤.٢٦'],'+','٢٧.٧٦',[[4]]),'الصفر الأخضر يساوي المنازل')
+};
+/* ٣-١٣ */
+function NOTE(x,y,w,h,c,txt){return R(x,y,w,h,c,'k',2,' rx="6"')+Ci(x+w/2,y+h/2,h/3,'#fff','k',1.5,' fill-opacity=".6"')+T(x+w/2,y+h/2+6,txt,{f:15,b:1})}
+FIG["٣-١٣"]={
+idea:S(620,170,NOTE(420,30,170,80,'#a8dcb5','١ ريال')+T(505,140,'= ١٬٠٠٠ بيسة',{f:16,b:1,c:'g'})+
+  [[300,'٥٠٠'],[210,'١٠٠'],[130,'٥٠'],[60,'١٠']].map(([x,v],i)=>Ci(x,70,[34,30,26,22][i],'#e8d18a','#9a7b20',2.5)+T(x,76,v,{f:14,b:1})).join('')+T(190,140,'عملات معدنية بالبيسة',{f:15,b:1,c:'o'}),'٣.٥٠٠ ريال = ٣ ريالات و٥٠٠ بيسة'),
+ex:S(460,180,COL(180,40,['٤٣.٧٠٠',' ٣.٨٦٠'],'+','٤٧.٥٦٠')+T(390,60,'ريال',{f:16,c:'m',a:'start'}),'نرتّب الفواصل ثم نجمع')
+};
+/* ١-١٤ */
+FIG["١-١٤"]={
+ex:S(600,200,GM(80,10,['٦٠','٣'],['٥٠','٨'],[['٣٬٠٠٠','١٥٠'],['٤٨٠','٢٤']],140,48)+T(300,185,'٣٬٠٠٠ + ١٥٠ + ٤٨٠ + ٢٤ = ٣٬٦٥٤',{f:18,b:1,c:'g'}),'٦٣ × ٥٨ بطريقة الشبكة'),
+tip:S(640,150,[0,1,2,3].map(i=>{const x=470-i*150;return R(x,20,130,80,i<3?'b':'o',i<3?'b':'o',2,' rx="12"')+T(x+65,55,i<3?'٥٣ طالبًا':'٣٤ طالبًا',{f:17,b:1})+T(x+65,85,'معلم '+['١','٢','٣','٤'][i],{f:15,c:'m'})}).join('')+T(320,135,'الباقي ٣٤ طالبًا يحتاجون معلمًا رابعًا',{f:16,b:1,c:'o'}),'')
+};
+
+/* ===== أيقونات ===== */
+const IC={
+ idea:c=>`<svg width="30" height="30" viewBox="0 0 30 30"><path d="M15 3a9 9 0 0 0-5 16.5V23h10v-3.5A9 9 0 0 0 15 3z" fill="#ffd54a" stroke="#6b5a1e" stroke-width="1.6"/><rect x="10.5" y="23" width="9" height="4" rx="1.5" fill="#9aa7b1"/><path d="M15 9v6M12.5 12.5h5" stroke="#6b5a1e" stroke-width="1.4"/><path d="M3 9l-2-1M27 9l2-1M15 0v1" stroke="#f2b33d" stroke-width="2"/></svg>`,
+ steps:c=>`<svg width="30" height="30" viewBox="0 0 30 30"><rect x="4" y="3" width="22" height="25" rx="4" fill="#fff" stroke="${c}" stroke-width="2"/><rect x="10" y="1" width="10" height="5" rx="2" fill="${c}"/><path d="M9 12h12M9 17h12M9 22h8" stroke="${c}" stroke-width="2" stroke-linecap="round"/></svg>`,
+ ex:c=>`<svg width="30" height="30" viewBox="0 0 30 30"><path d="M5 25l3-8L21 4l5 5L13 22z" fill="#f6c453" stroke="#7a5a12" stroke-width="1.6"/><path d="M5 25l3-8 5 5z" fill="#f3d9b0" stroke="#7a5a12" stroke-width="1.4"/><path d="M21 4l5 5" stroke="#e46a6a" stroke-width="3"/></svg>`,
+ tip:c=>`<svg width="30" height="30" viewBox="0 0 30 30"><path d="M15 3L28 26H2z" fill="#ffcf3f" stroke="#a33" stroke-width="2" stroke-linejoin="round"/><path d="M15 11v8" stroke="#a33" stroke-width="3" stroke-linecap="round"/><circle cx="15" cy="22.5" r="1.8" fill="#a33"/></svg>`,
+ try:c=>`<svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="#fff" stroke="${c}" stroke-width="2.4"/><circle cx="15" cy="15" r="7.5" fill="none" stroke="${c}" stroke-width="2.4"/><circle cx="15" cy="15" r="3" fill="${c}"/><path d="M15 15l11-11" stroke="#1d2b36" stroke-width="2"/></svg>`};
+const ARW=`<svg class="doodle" width="90" height="60" viewBox="0 0 90 60"><path d="M85 10 C 60 0, 30 10, 25 40" fill="none" stroke="#8a7f74" stroke-width="2" stroke-dasharray="4 5"/><path d="M18 34l7 10 6-11" fill="none" stroke="#8a7f74" stroke-width="2"/></svg>`;
+const STAR=c=>`<svg class="doodle2" width="46" height="46" viewBox="0 0 46 46"><path d="M23 3l5.5 13 14 1-10.5 9 3.3 14L23 32.5 10.7 40 14 26 3.5 17l14-1z" fill="${c}" fill-opacity=".25" stroke="${c}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const SPI=`<svg viewBox="0 0 56 1123" preserveAspectRatio="none">`+[...Array(33)].map((_,i)=>{const y=20+i*33.5;return `<circle cx="36" cy="${y}" r="5" fill="#574e44"/><path d="M36 ${y} C 20 ${y-13}, 6 ${y-9}, 6 ${y}" fill="none" stroke="#777" stroke-width="4" stroke-linecap="round"/><path d="M36 ${y} C 20 ${y-13}, 6 ${y-9}, 6 ${y}" fill="none" stroke="#cfcfcf" stroke-width="1.5" stroke-linecap="round"/>`}).join('')+`</svg>`;
+const CREDIT="تنفيذ المعلمة: هاجر البلوشية";
+let pages=[],pn=0;
+const PAGE=(cls,html,c)=>{pn++;pages.push(`<section class="page ${cls}" style="--c:${c||'#0e6e8c'};--hl:${c||'#0e6e8c'}33"><div class="spiral">${SPI}</div><div class="inner"><div class="fit">${html}</div></div>`+(cls=='cover'?'':`<div class="foot"><div class="pn" style="background:${c||'#0e6e8c'}">${ar(pn)}</div><div>${CREDIT}</div><div>الرياضيات بالصور – الصف الخامس</div></div>`)+`</section>`)};
+/* الغلاف */
+const COVERART=S(640,300,CLK(110,150,85,10,10)+T(110,285,'الوقت',{f:18,b:1,c:'b'})+
+  CUB(230,150,140,90,50,'o','#fde7b8','#f6c87a')+T(325,285,'الهندسة',{f:18,b:1,c:'o'})+
+  XY(470,240,4,34,[[3,2,'r',1,'']])+T(540,285,'الإحداثيات',{f:18,b:1,c:'r'})+
+  NL({min:0,max:20,w:640,y:30,x0:150,x1:560,every:5,lab:v=>ar(v),jumps:[[5,10,'p','+٥',30],[10,15,'p','+٥',30]]})+T(60,37,'الأعداد',{f:18,b:1,c:'p'}));
+PAGE('cover',`<div class="min">سلطنة عُمان<br>وزارة التعليم</div>
+ <div class="big"><span class="a">الرياضيات</span><br><span class="b">بالصور</span></div>
+ <div class="sub">ملخص مصوّر لجميع دروس الصف الخامس – الفصل الدراسي الأول</div>
+ <div class="tag">الفكرة • طريقة الحل • مثال محلول • انتبه • جرّب بنفسك</div>
+ <div style="width:100%;margin-top:8mm">${COVERART}</div>
+ <div class="chips">${UNITS.map(u=>`<span style="background:${u.c}">${u.t.split(': ')[1]||u.t}</span>`).join('')}</div>
+ <div class="who">${CREDIT}</div>`);
+/* الفهرس */
+let start=3,idx='';UNITS.forEach(u=>{idx+=`<div class="ixu"><h3 style="background:${u.c}">${u.t}</h3>`+u.L.map(l=>`<div><span><b style="color:${u.c}">${l.n}</b> ${l.t}</span><span>${ar(start++)}</span></div>`).join('')+`</div>`});
+PAGE('',`<div class="hd"><div class="ttl" style="color:#0e6e8c">فهرس الدروس</div><div class="credit">كل درس في صفحة واحدة</div></div>
+ <div class="legend"><span>${IC.idea()} الفكرة</span><span>${IC.steps('#2e9b4f')} طريقة الحل</span><span>${IC.ex()} مثال</span><span>${IC.tip()} انتبه</span><span>${IC.try('#7b5cc4')} جرّب بنفسك</span></div>
+ <div class="ix">${idx}</div>`);
+/* صفحات الدروس */
+const fgx=(n,k)=>(FIG[n]&&FIG[n][k])||'';
+UNITS.forEach(u=>u.L.forEach(l=>{const c=u.c;
+ const tipC=`<div class="note"><div class="ch">${IC.tip()}<span style="--hl:#ffb02e66">انتبه</span></div>${l.tip}${fgx(l.n,'tip')}</div>`;
+ const tryC=`<div class="card try"><div class="ch">${IC.try(c)}<span style="color:${c}">جرّب بنفسك</span></div>${l.q}${fgx(l.n,'q')}<div class="ansbox">الحل (اقلب الورقة): <b>${l.a}</b></div></div>`;
+ const bottom=`<div class="row"><div>${tipC}</div><div>${tryC}</div></div>`;
+ PAGE('',`<div class="hd">${ARW}${STAR(c)}<span class="pill" style="background:${c}">${u.t}</span>
+   <div class="ttl" style="color:${c}"><span class="lno" style="background:${c}">${l.n}</span>${l.t}</div><div class="credit">${CREDIT}</div></div>
+  <div class="card"><div class="ch">${IC.idea()}<span style="color:${c}">الفكرة الأساسية</span></div>${l.idea}${fgx(l.n,'idea')}</div>
+  <div class="card"><div class="ch">${IC.steps(c)}<span style="color:${c}">طريقة الحل</span></div><ol>${l.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+  <div class="card"><div class="ch">${IC.ex()}<span style="color:${c}">مثال محلول</span></div>${l.ex}${fgx(l.n,'ex')}</div>
+  ${bottom}`,c);
+}));
+document.getElementById('book').innerHTML=pages.join('');
+/* ملاءمة كل صفحة لمساحتها */
+function fitAll(){document.querySelectorAll('.page').forEach(p=>{const box=p.querySelector('.inner'),f=p.querySelector('.fit');f.style.transform='';f.style.zoom='';f.style.width='';
+  const H=box.clientHeight,W=box.clientWidth;let k=1;
+  for(let i=0;i<12;i++){f.style.width=(W/k)+'px';const h=f.scrollHeight;if(h*k<=H+1&&i>0)break;k=Math.min(1,H/h)}
+  f.style.width=(W/k)+'px';const h=f.scrollHeight;if(h*k>H)k=H/h;
+  if(k<1){f.style.zoom=k;p.dataset.k=k.toFixed(2)}else f.style.width='';});}
+function go(){document.body.classList.remove('m');fitAll();const z=Math.min(1,(innerWidth-8)/800);if(z<1){document.body.style.setProperty('--z',z);document.body.classList.add('m');}}
+go();window.addEventListener('load',go);let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(go,200)});
+window.addEventListener('beforeprint',()=>{document.body.classList.remove('m');fitAll()});
+</script>
+</body>
+</html>
