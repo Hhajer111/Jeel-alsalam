@@ -85,6 +85,13 @@ textarea{width:100%;min-height:170px;font-family:inherit;font-size:15px;line-hei
 .mans{display:none;font-size:12.5px;color:#0b6b3a;font-weight:bold}.marked .mans{display:block}
 .infobox{border:1.5px solid #000;max-width:440px;margin:10px auto;text-align:center;font-size:14px}
 .infobox div{padding:6px;border-top:1px solid #000}.infobox div:first-child{border-top:0;font-weight:bold;font-size:15px;background:#f2f2f2}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.vc{border:2px solid #cfdbe7;border-radius:14px;padding:10px;text-align:center;cursor:pointer;background:#fff}
+.vc:active{transform:scale(.97)}.ve{font-size:44px}.vw{font-weight:bold;font-size:16px;color:#0b4f8a;margin-top:4px}
+.va{direction:rtl;font-family:Tahoma,Arial;font-size:13px;color:#0b6b3a;margin-top:4px;visibility:hidden}.vc.open .va{visibility:visible}.vc.open{border-color:#1a9b4b}
+.vopts{display:grid;grid-template-columns:1fr;gap:8px;max-width:420px;margin:8px auto}.vopts.pic4{grid-template-columns:1fr 1fr}
+.vo{border:2px solid #cfdbe7;background:#fff;border-radius:12px;padding:12px;font-size:17px;font-family:inherit;cursor:pointer}
+.vo.ok{background:#e7f7ec;border-color:#1a9b4b}.vo.bad{background:#fdeceb;border-color:#d93025}
 </style></head>
 <body>
 <div id="app"></div>
@@ -301,6 +308,15 @@ w2:{sit:"You are going on a holiday next month.",task:"Write an email to your fr
  m:"Dear Salim,\n\nHow are you? I hope you are well. Guess what! I'm going on holiday to Salalah next month, and I can't wait!\n\nWe are leaving on the tenth of July. We are travelling by plane, and our flight takes off at eight in the morning and lands at half past nine. I'm going to pack my suitcase the night before. I need my charger, my toothbrush, my camera and a raincoat because it might rain.\n\nIn Salalah, we are going to visit the mountains and the waterfalls. If the weather is good, we will go on a boat trip. I'll send you some photos!\n\nWrite soon.\nBest wishes,\nRashid"}}
 ];
 
+var VOC=[
+{t:"Unit 1 • Entertainment jobs",w:[["comedian","🎤😂","ممثل كوميدي"],["animator","✏️🎞️","رسّام رسوم متحركة"],["writer","✍️📖","كاتب"],["camera operator","🎥","مصوّر تلفزيوني"],["presenter","🎙️📺","مقدّم برامج"],["clown","🤡","مهرّج"],["sound editor","🎧🎚️","محرّر الصوت"],["performer","🤹","مؤدٍّ / فنان استعراض"],["puppeteer","🧸🎭","محرّك الدمى"],["stunt performer","🏍️💥","مؤدي المشاهد الخطرة"],["costume designer","👗✂️","مصمّم الأزياء"],["make-up artist","💄","فنان المكياج"]]},
+{t:"Unit 1 • Places of entertainment",w:[["bowling alley","🎳","صالة البولينج"],["aquarium","🐠🦈","حوض الأحياء المائية"],["soft play centre","🛝🧸","مركز ألعاب الأطفال"],["science museum","🦴🔬","متحف العلوم"],["3D cinema","🍿🕶️","سينما ثلاثية الأبعاد"],["art gallery","🖼️","معرض فني"],["ice rink","⛸️","حلبة التزلج"],["safari park","🦓🚙","حديقة السفاري"],["theme park","🎢","مدينة الألعاب"],["circus","🎪","السيرك"],["planetarium","🪐✨","القبة الفلكية"],["adventure playground","🧗🌳","ملعب المغامرات"]]},
+{t:"Unit 2 • Animal body parts",w:[["claws","🦅","مخالب"],["whiskers","🐱","شوارب"],["beak","🦆","منقار"],["scales","🐟","حراشف / قشور"],["spines","🦔","أشواك"],["antennae","🦗","قرون الاستشعار"],["paws","🐾","كفوف"],["flippers","🐢🌊","زعانف السباحة (للسلحفاة والدولفين)"],["hump","🐫","سنام"],["tongue","👅🦎","لسان"],["horns","🐐","قرون"],["fin","🦈","زعنفة"]]},
+{t:"Unit 2 • What animals do",w:[["curl up","🦔🌀","يلتفّ على نفسه"],["bite","🐱🦷","يعضّ"],["sting","🐝","يلسع"],["dig","🐇⛏️","يحفر"],["die","🐟🥀","يموت"],["roar","🦁","يزأر"],["hide","🙈","يختبئ"],["lay eggs","🐢🥚","يضع البيض"],["dive","🦈🤿","يغوص"],["fight","🦌⚔️","يتقاتل"],["run away","🦌💨","يهرب ركضًا"],["fly away","🕊️💨","يطير بعيدًا"]]},
+{t:"Unit 3 • Things to pack",w:[["suitcase","🧳","حقيبة سفر"],["passport","🛂","جواز السفر"],["guidebook","📘🗺️","دليل سياحي"],["flip-flops","🩴","نعال / شبشب"],["raincoat","🧥🌧️","معطف المطر"],["toothbrush","🪥","فرشاة أسنان"],["washbag","👝🧴","حقيبة أدوات الاستحمام"],["charger","🔌","شاحن"],["soap","🧼","صابون"],["pillow","🛏️","وسادة"],["umbrella","☂️","مظلة"],["medicine","💊","دواء"]]},
+{t:"Unit 3 • Travel verbs",w:[["get on","🚌⬆️","يركب"],["get off","🚌⬇️","ينزل"],["catch a bus","🏃🚌","يلحق بالحافلة"],["go on a journey","🚗🛣️","يذهب في رحلة"],["take off","🛫","تُقلع (الطائرة)"],["arrive","🧳🏁","يصل"],["land","🛬","تهبط (الطائرة)"],["explore","🏰🔍","يستكشف"],["take a seat","💺","يجلس / يأخذ مقعدًا"],["pack your suitcase","🧳👕","احزم حقيبتك"],["travel by train","🚆","يسافر بالقطار"],["leave","🚗👋","يغادر"]]}
+];
+
 </script>
 <script>
 var L="ABCDEF",S=null,AUD={},AEL=null,playing=null,VO=[];
@@ -336,6 +352,8 @@ function home(){
  stopAll();var b=best(),h='<div class="top"><div style="font-size:30px">🌊📚🌊</div><h1>ضفاف الإنجليزي للصف السابع</h1><p>Grade 7 English – Final Exam Revision (Semester One)</p><p class="ar" style="font-size:13px">نماذج مراجعة بنفس تنسيق الاختبار النهائي: ٤ أقسام × ١٠ درجات = ٤٠ درجة</p></div><div class="wrap">';
  h+='<div class="card"><div class="tests">';
  TESTS.forEach(function(t,i){h+='<div class="tbtn" onclick="openTest('+i+')"><b>📝 '+t.name+'</b><small>'+t.sub+'</small><small>Listening • Grammar/Vocabulary • Reading • Writing</small>'+(b[i]!=null?'<div class="best">Best score: '+b[i]+' / 40</div>':'')+'</div>'});
+ h+='</div></div><div class="card"><h3 style="margin:0 0 4px;color:#0b4f8a">📚 Vocabulary Bank – بنك المفردات</h3><div class="ar" style="font-size:13px;color:#555;margin-bottom:10px">أهم كلمات كل وحدة بالصور والنطق، مع اختبار صور واختبار استماع.</div><div class="tests">';
+ VOC.forEach(function(s,i){var vb=vbest()[i];h+='<div class="tbtn" onclick="openVoc('+i+')"><b>'+s.w[0][1]+' '+s.t+'</b><small>12 words • Cards • Quiz • Listen</small>'+(vb!=null?'<div class="best">Best: '+vb+' / 12</div>':'')+'</div>'});
  h+='</div></div><div class="card ar"><details><summary>📋 مواصفات الاختبار النهائي للصف السابع</summary><ul class="guide">'+
  '<li>مدة الاختبار <b>ساعتان</b>، والدرجة الكلية <b>٤٠</b>: استماع ١٠، قواعد ومفردات ١٠، قراءة ١٠، كتابة ١٠.</li>'+
  '<li>🎧 <b>Listening 1:</b> خمسة أشخاص يتكلمون، ولكل سؤال ثلاث صور، ظلّل الصورة الصحيحة. انتبه: المتكلم يذكر الخيارات الخاطئة أيضًا!</li>'+
@@ -416,6 +434,32 @@ function mark(){
  $("#mk").textContent="🔄 Try again";
  document.querySelectorAll(".model").forEach(function(m){m.style.display="block"});
  $("#res").scrollIntoView({behavior:"smooth"});
+}
+
+function vbest(){try{return JSON.parse(localStorage.getItem("eng7voc")||"{}")}catch(e){return{}}}
+function vsave(i,v){try{var b=vbest();if(!(b[i]>=v)){b[i]=v;localStorage.setItem("eng7voc",JSON.stringify(b))}}catch(e){}}
+var V=null;
+function say(si,wi){stopAll();var a=new Audio("audio/v_"+si+"_"+wi+".mp3");AEL=a;a.onerror=function(){if(window.speechSynthesis){var u=new SpeechSynthesisUtterance(VOC[si].w[wi][0]);u.lang="en-GB";u.rate=.85;speechSynthesis.speak(u)}};a.play().catch(function(){})}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function openVoc(si,mode){stopAll();mode=mode||"cards";V={si:si,mode:mode,q:0,score:0,order:shuf([0,1,2,3,4,5,6,7,8,9,10,11]),done:false};var s=VOC[si];
+ var H='<div class="top" style="padding:12px"><b>📚 '+s.t+'</b></div><div class="wrap"><div class="card" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">'+
+ [["cards","🃏 Cards"],["quiz","🖼️ Picture quiz"],["listen","🎧 Listen & choose"]].map(function(m){return '<button class="btn '+(m[0]==mode?'p':'s')+'" style="padding:8px 14px" onclick="openVoc('+si+',\''+m[0]+'\')">'+m[1]+'</button>'}).join('')+'</div><div id="vz"></div></div><div class="bar"><button class="btn s" onclick="home()">🏠 Home</button></div>';
+ $("#app").innerHTML=H;window.scrollTo(0,0);
+ if(mode=="cards"){var c='<div class="card"><div class="arh" style="margin-top:0">اضغط على البطاقة لسماع الكلمة ومعرفة معناها.</div><div class="vgrid">';
+  s.w.forEach(function(w,i){c+='<div class="vc" onclick="say('+si+','+i+');this.classList.add(\'open\')"><div class="ve">'+w[1]+'</div><div class="vw">'+esc(w[0])+'</div><div class="va">'+w[2]+'</div></div>'});
+  $("#vz").innerHTML=c+'</div></div>'}else vq();
+}
+function vq(){var s=VOC[V.si];if(V.q>=12){vsave(V.si,V.score);$("#vz").innerHTML='<div class="card result"><h2>'+V.score+' / 12</h2><div class="ar">'+(V.score>=11?"ممتاز! 🌟":V.score>=8?"جيد جدًا 👏":"راجع البطاقات ثم حاول مرة أخرى 💪")+'</div><button class="btn p" style="margin-top:10px" onclick="openVoc('+V.si+',\''+V.mode+'\')">🔄 Try again</button></div>';return}
+ var wi=V.order[V.q],others=shuf([0,1,2,3,4,5,6,7,8,9,10,11].filter(function(x){return x!=wi})).slice(0,V.mode=="quiz"?2:3),opts=shuf(others.concat([wi]));V.cur=wi;V.locked=false;
+ var c='<div class="card" style="text-align:center"><div style="font-size:13px;color:#666">Question '+(V.q+1)+' / 12 • Score '+V.score+'</div>';
+ if(V.mode=="quiz"){c+='<div style="font-size:70px;margin:14px 0">'+s.w[wi][1]+'</div><div class="instr" style="font-style:italic">Choose the correct word.</div><div class="vopts">'+opts.map(function(o){return '<button class="vo" data-o="'+o+'" onclick="vans(this)">'+esc(s.w[o][0])+'</button>'}).join('')+'</div>'}
+ else{c+='<button class="play" style="font-size:17px;padding:12px 22px;margin:16px 0" data-l="🔊 Listen again" onclick="say('+V.si+','+wi+')">🔊 Listen again</button><div class="instr">Listen and choose the correct picture.</div><div class="vopts pic4">'+opts.map(function(o){return '<button class="vo" data-o="'+o+'" onclick="vans(this)" style="font-size:42px">'+s.w[o][1]+'</button>'}).join('')+'</div>';setTimeout(function(){say(V.si,wi)},300)}
+ $("#vz").innerHTML=c+'<div id="vfb" style="min-height:44px;margin-top:10px"></div></div>';
+}
+function vans(b){if(V.locked)return;V.locked=true;var s=VOC[V.si],o=+b.dataset.o,ok=o==V.cur;if(ok)V.score++;
+ document.querySelectorAll(".vo").forEach(function(x){if(+x.dataset.o==V.cur)x.classList.add("ok");else if(x===b)x.classList.add("bad")});
+ if(V.mode=="quiz")say(V.si,V.cur);
+ $("#vfb").innerHTML='<div class="'+(ok?'':'')+'" style="font-weight:bold;color:'+(ok?'#1a7f37':'#c0392b')+'">'+(ok?'✔ Correct!':'✘ '+esc(s.w[V.cur][0]))+' <span class="ar" style="color:#555;font-weight:normal">– '+s.w[V.cur][2]+'</span></div><button class="btn p" style="margin-top:8px;padding:8px 18px" onclick="V.q++;vq()">Next ➜</button>';
 }
 home();
 </script>
