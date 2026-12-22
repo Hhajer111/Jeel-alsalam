@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grade 7 English – Final Exam Revision</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e9eef3;font-family:Verdana,Tahoma,Arial,sans-serif;color:#111;font-size:15px}
+.ar{direction:rtl;font-family:Tahoma,Arial,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:12px}
+.top{background:linear-gradient(120deg,#0b4f8a,#1d7fc4);color:#fff;border-radius:0 0 22px 22px;padding:18px 16px 22px;text-align:center}
+.top h1{margin:4px 0;font-size:22px}.top p{margin:4px 0;opacity:.95}
+.card{background:#fff;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.tests{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.tbtn{background:#fff;border:2px solid #cfdbe7;border-radius:14px;padding:14px;cursor:pointer;text-align:left}
+.tbtn:hover{border-color:#1d7fc4}.tbtn b{font-size:17px;color:#0b4f8a}.tbtn small{display:block;color:#555;margin-top:4px}
+.tbtn .best{margin-top:8px;font-size:13px;color:#1a7f37;font-weight:bold}
+details summary{cursor:pointer;font-weight:bold;color:#0b4f8a}
+.guide li{margin:6px 0;line-height:1.7}
+/* exam paper */
+.paper{background:#fff;border:1px solid #bbb;padding:18px 18px 26px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.phead{display:flex;justify-content:space-between;font-size:10px;font-weight:bold;border-bottom:3px solid #000;padding-bottom:3px;margin-bottom:12px}
+.stitle{display:flex;justify-content:space-between;font-weight:bold;font-size:14px;margin-bottom:8px}
+.instr{font-style:italic;font-size:13px;line-height:1.6;margin:6px 0 4px}
+.arh{direction:rtl;font-size:12.5px;color:#0b6b3a;background:#eefaf2;border-radius:8px;padding:5px 9px;margin:4px 0 10px;font-family:Tahoma,Arial}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.pic{border:1.5px solid #000;position:relative;min-height:92px;display:flex;align-items:center;justify-content:center;font-size:44px;background:#fff}
+.pic .lt{position:absolute;top:0;left:0;font-size:12px;font-weight:bold;border-right:1.5px solid #000;border-bottom:1.5px solid #000;padding:1px 6px;background:#fff}
+.grid{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+.grid th{font-weight:bold;padding:5px 2px}.grid td{text-align:center;padding:7px 2px}
+.grid td:first-child,.grid th:first-child{text-align:left;font-weight:bold;width:52px}
+.bub{display:inline-block;width:24px;height:16px;border:2px solid #000;border-radius:50%;cursor:pointer;vertical-align:middle;background:#fff}
+.bub.on{background:#111}
+.bub.ok{background:#1a9b4b;border-color:#1a9b4b}.bub.bad{background:#d93025;border-color:#d93025}.bub.should{box-shadow:0 0 0 3px #1a9b4b}
+.q{margin:12px 0}.q .qt{display:flex;gap:6px}.q .num{font-weight:bold;min-width:26px}
+.opts{display:flex;flex-wrap:wrap;gap:6px 26px;margin:8px 0 0 30px}
+.opt{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px}
+.gr{margin:14px 0;line-height:2.1}.gr .ib{display:inline-flex;align-items:center;gap:4px;font-weight:bold;margin:0 3px;cursor:pointer}
+.play{background:#0b4f8a;color:#fff;border:0;border-radius:20px;padding:7px 14px;font-size:13px;cursor:pointer;margin:3px 4px 3px 0;font-family:inherit}
+.play.stop{background:#777}
+.plays{margin:8px 0}
+.text{border:1px solid #000;padding:8px;font-size:13px;line-height:1.55}
+.r1t td{border:1px solid #000;vertical-align:middle}.r1t .bub{width:19px;height:14px}
+.r1t td{padding:6px 1px}.r1t td.tx{text-align:left;font-size:12.5px;line-height:1.5;padding:6px}
+.passage{border:1.5px solid #000;padding:10px 12px;font-size:13.5px;line-height:1.75;margin:8px 0}
+.tf td{border:1px solid #000;padding:7px 4px}.grid.tf th:first-child{width:auto}.grid.tf td.st{text-align:left;font-size:13px;width:auto;font-weight:normal}.tf td:not(.st){width:62px}
+.wbox{border:1.5px solid #000;padding:10px 12px;margin:8px 0;font-size:14px}
+.wbox ul{margin:6px 0 0;padding-left:22px}
+textarea{width:100%;min-height:170px;font-family:inherit;font-size:15px;line-height:30px;border:1px solid #999;padding:6px 8px;background:repeating-linear-gradient(#fff,#fff 29px,#cfd8e3 30px);resize:vertical}
+.wc{font-size:13px;font-weight:bold;margin:4px 0}.wc.ok{color:#1a7f37}.wc.no{color:#c0392b}
+.chk{direction:rtl;font-family:Tahoma,Arial;font-size:13.5px;background:#f6f8fb;border-radius:10px;padding:8px 12px;margin-top:8px}
+.chk label{display:block;margin:5px 0}
+.model{display:none;background:#fff8e1;border:1px dashed #e0a800;border-radius:10px;padding:10px 12px;margin-top:8px;white-space:pre-wrap;line-height:1.7;font-size:14px}
+.score{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:12px;font-weight:bold;font-size:12px}
+.sbox{border:1.5px solid #000;width:58px;text-align:center}.sbox div{height:30px;line-height:30px;font-size:16px}.sbox div+div{border-top:1.5px solid #000}
+.bar{position:sticky;bottom:0;background:#fff;border-top:1px solid #ccd;padding:10px;display:flex;gap:8px;justify-content:center;z-index:5}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-size:15px;font-weight:bold;cursor:pointer;font-family:inherit}
+.btn.p{background:#1a9b4b;color:#fff}.btn.s{background:#e3e9f0;color:#0b4f8a}
+.result{text-align:center}.result h2{margin:6px 0;color:#0b4f8a}
+.rt{border-collapse:collapse;margin:10px auto;font-size:14px}.rt td{border:1.5px solid #000;padding:8px 14px}.rt td:last-child{text-align:center;font-weight:bold;min-width:70px}
+.hint{display:none;direction:rtl;font-family:Tahoma,Arial;font-size:12.5px;color:#7a4b00;background:#fff4dc;border-radius:8px;padding:3px 8px;margin:4px 0 0 30px}
+.marked .hint{display:inline-block}
+.trans{display:none;margin-top:8px;font-size:13px;line-height:1.7;background:#f3f7ff;border-radius:10px;padding:8px 12px}
+.marked .trans{display:block}
+.trans b{color:#0b4f8a}
+.foot{text-align:center;color:#666;font-size:12px;margin:20px 0}
+@media(max-width:520px){.pic{font-size:34px;min-height:74px}.opts{margin-left:6px;gap:6px 16px}.paper{padding:12px 10px 20px}.grid td{padding:6px 0}.bub{width:21px;height:15px}}
+</style>
+<style>
+.l1q{margin:14px 0 18px}.l1q .qt{font-weight:normal;margin-bottom:6px}
+.l1o{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-left:24px}
+.l1o .po{display:flex;align-items:center;gap:6px;cursor:pointer}
+.l1o .pb{flex:1;border:1.5px solid #000;min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;line-height:1.1}
+.l1o .pb small{font-size:11.5px;margin-top:4px}
+.cloze{border:1.5px solid #000;padding:10px 12px;font-size:14px;line-height:2;margin:8px 0}
+.cloze .bl{display:inline-block;min-width:70px;border-bottom:1.5px solid #000;text-align:center;font-weight:bold;color:#0b4f8a}
+.gg{width:100%;border-collapse:collapse;font-size:14px}.gg td{padding:7px 4px}.gg td:first-child{width:30px;font-weight:bold}
+.gg .opt{display:inline-flex}
+.r1w{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.r1w .it{border:1px solid #000;padding:7px 9px;font-size:13px;line-height:1.5;margin-bottom:6px}
+@media(max-width:600px){.r1w{grid-template-columns:1fr}.l1o{margin-left:0}.l1o .pb{font-size:28px;min-height:66px}}
+.sa{width:100%;font-size:15px;padding:6px 8px;border:none;border-bottom:1.5px dotted #000;font-family:inherit;margin:4px 0 2px}
+.sa.ok{background:#e7f7ec}.sa.bad{background:#fdeceb}
+.mans{display:none;font-size:12.5px;color:#0b6b3a;font-weight:bold}.marked .mans{display:block}
+.infobox{border:1.5px solid #000;max-width:440px;margin:10px auto;text-align:center;font-size:14px}
+.infobox div{padding:6px;border-top:1px solid #000}.infobox div:first-child{border-top:0;font-weight:bold;font-size:15px;background:#f2f2f2}
+</style></head>
+<body>
+<div id="app"></div>
+<script>
+var TESTS=[
+/* ================= TEST 1 : real 2025/2026 morning ================= */
+{name:"Practice Test 1",sub:"Based on the 2025/2026 morning-schools exam",
+l1:{topic:"animals",q:[
+ {q:"Where do bears usually live?",o:[["🏜️🌵","desert"],["🌲🌲","forest"],["🌊","sea"]],a:1,v:"M",s:"Many people think bears live in the desert, but that's not true. Bears usually live in forests. There are lots of trees there, and they can find fruit, fish and honey."},
+ {q:"Which one is the kiwi bird?",o:[["🐦","small bird, short beak"],["🕊️","flying bird"],["🥝🐤","round bird, long thin beak"]],a:2,v:"F",s:"The kiwi is a very strange bird from New Zealand. It can't fly. It has a round brown body, short legs and a very long, thin beak."},
+ {q:"How many legs does a bee have?",o:[["🐝","4"],["🐝","6"],["🐝","8"]],a:1,v:"M",s:"Bees are insects, and all insects have six legs. Spiders have eight legs, but bees only have six. They also have two antennae and four wings."},
+ {q:"How long can turtles grow?",o:[["🐢","45 cm"],["🐢","54 cm"],["🐢","55 cm"]],a:0,v:"F",s:"We have a small turtle in our garden. My dad says this kind of turtle can grow to forty-five centimetres long. My brother thought it was fifty-five, but he was wrong."},
+ {q:"What do giraffes eat?",o:[["🦒🐟","fish"],["🦒🥩","meat"],["🦒🌿","leaves"]],a:2,v:"M",s:"Giraffes have very long necks, so they can reach the tops of trees. They don't eat meat or fish. They eat leaves all day."}]},
+l2:{intro:"a dialogue between <b><i>Majeed and Layla</i></b>",s:[
+ ["F","Hi Majeed! Where were you yesterday evening?"],
+ ["M","Hi Layla. I went to the circus with my family. It was amazing!"],
+ ["F","Really? What did you see?"],
+ ["M","First, a performer did a game with five balls. He threw them in the air and caught them all."],
+ ["F","Wow! What else?"],
+ ["M","Then a stunt performer jumped very high on the stage. Everyone was shouting!"],
+ ["F","Were there any clowns?"],
+ ["M","Yes, there were three clowns. They had big red noses and funny clothes."],
+ ["F","Ha ha! I love clowns. And what about the music?"],
+ ["M","At the start the music was quiet, but at the end it was really loud."],
+ ["F","It sounds great. Can we meet next week? I want to hear more about it."],
+ ["M","Sure! See you next week, Layla."]],
+ st:[["Majeed saw a performer do a game with balls.",true],["A stunt performer jumped high on the stage.",true],["The clowns had blue noses and funny clothes.",false],["The music was loud at the end.",true],["Layla wants to see Majeed next month.",false]]},
+gr:{t:"Sara (1) _______ for Nature for Children (2) ________. She writes stories about (3) _______ such as lions, cats, dogs and (4) ______. Now, Sara is (5) _______ to the mountains with three scientists. She says, “It (6) ______ be very cold today!” Next month, she wants to go to India, a (7) _________ in Asia. “If the weather (8) ______ better, we can travel,” she says. She always packs (9) ________ bag with everything she needs before every (10) __________ .",
+ o:[["works","work","working"],["train","magazine","shop"],["plants","animals","people"],["pencils","rivers","camels"],["go","going","went"],["has","had","might"],["city","town","country"],["is","were","are"],["his","her","your"],["trip","map","museum"]],
+ a:[0,1,1,2,1,2,2,0,1,0],
+ h:["She (مفرد) + فعل مضارع بسيط ينتهي بـ s","تكتب سارة لمجلة (magazine)","أسود وقطط وكلاب = حيوانات","نكمل قائمة الحيوانات: camels","is + فعل ينتهي بـ ing (مضارع مستمر)","الاستنتاج/الاحتمال: might + be","الهند دولة (country) في آسيا","بعد If نستخدم المضارع البسيط: the weather is","Sara أنثى ← her","قبل كل رحلة: trip"]},
+r1:{l:["Ahlam loves acting and wants to join her school’s entertainment club. She has performed in two shows already, but she would like to try something new this year.","Omar and his friends enjoy watching shows. They have tickets for a performance tonight, but they aren’t sure what time it starts.","Fatma is interested in technology. She has used a camera for two years and now she wants to film her school’s next talent show.","Hamed enjoys making people laugh. He has told jokes since he was eight years old and now his friends think he is funny.","Aysha and her cousin want to learn more about different entertainment jobs. So, they visited some websites to find information about them."],
+ r:["We are going to be the presenters at the next show. We like talking to the audience and introducing the actors before the show starts.","They also read books about clowns, sound editors, and stunt performers. They hope to meet some of them one day.","He thinks he should be a comedian. He is planning to join the talent show at school next month.","She wants to record the whole show and put the video online so everyone in her class can watch it.","They need to check the tickets because the show might start at 7 p.m. or 8 p.m.","She wants to play the guitar and sing a song on stage this semester."],
+ a:[5,4,3,2,1]},
+r2:{t:"Last weekend, my family and I went on a trip to the desert. We left our home in the morning because we wanted to start our trip while the sky was clear and beautiful. We drove for two hours before we found a good place to camp on the soft sand near some tall sand dunes. The weather was cool and the sky looked bright and blue. My father helped us put up the tent and my mother made breakfast for the family. After breakfast, my brother and I walked on the sand, took photos and watched the camels walking across the desert.\n\nLater in the evening, we played football with new friends and laughed together. When the sun went down, we made a small fire near the tent and cooked our dinner. We ate meat, potatoes and drank hot tea. The smell of the food was amazing. After dinner, we sat looking at the stars, told stories and watched the moon in the sky.\n\nThe next morning, we packed our bags, cleaned the place and left the camp. We felt happy when we returned home. It was my first camping trip in the desert and I hope my family will camp there again soon.",
+ q:[{q:"Where did the family go for their trip?",a:[["desert"]],m:"(To) the desert"},{q:"Which animals were walking across the desert?",a:[["camel"]],m:"Camels"},{q:"Who did they play football with?",a:[["new","friend"]],m:"New friends"},{q:"What did they drink when the sun went down?",a:[["tea"]],m:"Hot tea"},{q:"How did the family feel when they returned home?",a:[["happy"]],m:"Happy"}]},
+w1:{task:"Write a paragraph about a famous park called <b>Al Qurum Park</b>. Use ALL the information in the box. Your writing should be correct and well organized.",title:"Al Qurum Park",box:["Muscat, Oman","large lake / green grass / playing area","activities / walking / picnics","visit / morning / evening","like / beautiful / views","shops / near     good for / family"],
+ m:"Al Qurum Park is a famous park in Muscat, Oman. It has a large lake, a lot of green grass and a big playing area for children. People can do many activities there, such as walking and having picnics with their friends. You can visit the park in the morning or in the evening when the weather is cool. I really like Al Qurum Park because it has beautiful views. There are also some shops near the park. It is a great place and it is very good for the whole family."},
+w2:{sit:"You have just returned from a special day at your school. There were fun activities, shows, and entertainment for students.",task:"Write an email to your friend telling him/her what activities you did, when the activities happened, what shows or games you watched, how you felt and why you enjoyed the day.",
+ m:"Dear Ali,\n\nHow are you? I hope you are well. I'm writing to tell you about the special day we had at school yesterday.\n\nThe activities started at nine o'clock in the morning. First, we played football and did a science quiz. Then we watched a funny show with two clowns and a puppeteer. After lunch, there was a talent show. My friend Salim told jokes and everyone laughed a lot. I also played a computer game and I won a prize!\n\nI felt really happy and excited all day. I enjoyed it because I had fun with my friends and learned new things.\n\nWrite back soon.\nBest wishes,\nRashid"}},
+
+/* ================= TEST 2 : real 2025/2026 evening ================= */
+{name:"Practice Test 2",sub:"Based on the 2025/2026 evening-schools exam",
+l1:{topic:"travel",q:[
+ {q:"When is Sara going to visit her aunt?",o:[["🗓️","February"],["🗓️","May"],["🗓️","August"]],a:2,v:"F",s:"My sister Sara can't visit our aunt in February because she has exams, and May is too busy. She's going to visit her in August, in the summer holiday."},
+ {q:"How is the speaker going to travel?",o:[["🚌","bus"],["🚗","car"],["✈️","plane"]],a:0,v:"M",s:"My dad's car is at the garage, and plane tickets are too expensive. So I'm going to travel to Sur by bus. It leaves at eight o'clock."},
+ {q:"What did the speaker forget to take with him?",o:[["🧥","raincoat"],["👟","trainers"],["☂️","umbrella"]],a:1,v:"M",s:"I packed my raincoat and my umbrella, but when I arrived at the hotel, I saw that I forgot my trainers. I couldn't go running!"},
+ {q:"Where does the person like to go on holiday?",o:[["🏙️","city"],["⛰️","mountains"],["🏖️","beach"]],a:2,v:"F",s:"Some people like going to big cities or to the mountains, but I like to go to the beach on holiday. I love swimming in the sea."},
+ {q:"What did the speaker buy for the plane?",o:[["🍬🍭","sweets"],["📖","book"],["📷","camera"]],a:0,v:"F",s:"I already have a book, and my camera is in my bag. So for the plane, I bought some sweets. I'll eat them when the plane takes off."}]},
+l2:{intro:"a dialogue between <b><i>Nasser and Laila</i></b>",s:[
+ ["M","Hi Laila. You look excited!"],
+ ["F","I am! We're travelling to Salalah tomorrow morning."],
+ ["M","Great! How long are you going to stay there?"],
+ ["F","For five nights. We're coming back next Wednesday."],
+ ["M","What are you taking with you?"],
+ ["F","My passport, of course, and a guidebook about Dhofar."],
+ ["M","Where are you going to stay?"],
+ ["F","In a hotel near the beach. I can see the sea from my room!"],
+ ["M","What time does your flight leave?"],
+ ["F","It leaves at eight, so we're leaving the house at six a.m."],
+ ["M","That's early! Have a great trip."],
+ ["F","Thanks, Nasser!"]],
+ st:[["Laila is travelling to Salalah tomorrow morning.",true],["The family will stay for three nights in Salalah.",false],["She is taking her passport and guidebook with her.",true],["Laila is staying in a hotel near the beach.",true],["Laila and her family leave the house at 7 am.",false]]},
+gr:{t:"My friend Huda loves working on TV shows. She is a good (1) ________ and she has (2) ________ many interviews since last year. Next week, she (3) ________ meeting a famous (4) ________ in Muscat to talk about his new comedy show. She has worked in entertainment (5) ________ two years. This comedy show is very popular with young people. It (6) ________ at the city’s new (7) ________. Huda’s brother is a (8) ________. He acts on a children’s show. Their cousin works as a sound (9) ________, managing all the sound for the TV. Tonight, if you watch the show, you will (10) ________ their work.",
+ o:[["performer","presenter","writer"],["done","did","do"],["is","was","will"],["operator","animator","comedian"],["for","since","at"],["start","starts","starting"],["aquarium","planetarium","theatre"],["designer","artist","puppeteer"],["clown","editor","actor"],["see","saw","seen"]],
+ a:[1,0,0,2,0,1,2,2,1,0],
+ h:["تعمل في برامج التلفاز وتجري مقابلات = presenter","has + التصريف الثالث: done","ترتيب مستقبلي: is + meeting","عرض كوميدي ← comedian","مدة زمنية (two years) ← for","It + مضارع بسيط ← starts (جدول مواعيد)","العروض تُقدَّم في المسرح theatre","يمثل في برنامج أطفال بالدمى ← puppeteer","sound editor محرر الصوت","بعد will فعل مجرد: see"]},
+r1:{l:["My sister is at home and she wants to go out and play with other children on Saturday.","My brother is quite interested in space and stars. I think he wants to learn more about the planets this week.","I am ready for an exciting day! We plan to try the climbing wall and the fastest rides at the theme park, which closes at 11 p.m.","My friends and I are planning to visit the city museum this weekend. I need to find out how much the tickets cost.","I am going to the art gallery tomorrow with my family. I hope it is not too big because I don’t want to get tired."],
+ r:["You can buy them online for only three rials each. Kids under eight can enter the museum free.","We will look at the new paintings from Europe. After that, we will sit in the café and have some tea together.","I think the planetarium is the best place. We are visiting the show about black holes at 6:30 p.m. on Friday.","She is going to enjoy her time at the Soft Play Centre! I am taking my children there tomorrow morning at 10:00 a.m.","We will start with the biggest ride, have something to eat, and enjoy the night before leaving.","The ice rink is very good! We will get our skates, and we will learn not to fall down."],
+ a:[3,2,4,0,1]},
+r2:{t:"On Saturday morning, my family and I went to a Safari Park outside the city. I have been interested in animals since I was very young. The weather was sunny and hot. We drove slowly through the park, hoping to see some wild animals. I was thinking that we would buy some ice-cream later because it was really warm.\n\nSuddenly, my little brother first saw a big animal and said, “Look!”. Then we stopped the car and I saw it standing behind a tree. It had a small head and long legs. I guessed it might be a camel, but it looked different. My dad used his guidebook to check what it was.\n\nOn Sunday, we went back to the same place. I knew that if we waited for some time, we would see the animal again. After an hour, the animal came out. I saw that it had long whiskers, two small horns and wide feet. It was a strange animal.\n\nOn Monday, I asked one of the park’s presenters about the animal. She smiled and showed me a picture. She had worked at the park for ten years. She told me that it was a kind of gazelle. I learned that it had special feet and didn’t need much water to live. Finally, I knew what the animal was!",
+ q:[{q:"Where did the writer and his family go on Saturday?",a:[["safari"]],m:"(To) a Safari Park"},{q:"Who saw the big animal first?",a:[["brother"]],m:"His little brother"},{q:"When did the writer go back to see the animal again?",a:[["sunday"]],m:"(On) Sunday"},{q:"How many horns did the animal have?",a:[["two"],["2"]],m:"Two"},{q:"How long did the park presenter work there?",a:[["ten"],["10"]],m:"Ten years"}]},
+w1:{task:"Write a short paragraph about an animal called <b>Dolphin</b>. Use ALL the information in the box. Your writing should be correct and well-organized.",title:"Dolphin",box:["Mammal, live / oceans, seas and warm water","has / about 80–100 teeth","length / 2–4 metres long     weight / 150–650 kg","colour / grey / white / black","food / fish and sea animals","live in groups / can jump"],
+ m:"The dolphin is a mammal. It lives in oceans, seas and warm water. A dolphin has about 80 to 100 teeth. It is between two and four metres long, and it weighs from 150 to 650 kilograms. Dolphins are grey, white or black. They eat fish and other sea animals. Dolphins live in groups, and they are very clever. They can also jump high out of the water. I think the dolphin is an amazing animal."},
+w2:{sit:"Your friend Ahmed / Sara is planning to visit you and wants to know about your plans for this weekend.",task:"Write an email to your friend telling him/her what you are going to do this weekend, where you are going (places you will visit), what activities you will do, who will go with you and how much time you will stay there.",
+ m:"Dear Ahmed,\n\nHow are you? Thank you for your email. I'm happy you are coming to visit me! Here are my plans for this weekend.\n\nOn Friday morning, I'm going to visit the science museum with my father and my brother. We are going to see robots and do some experiments. We will stay there for three hours. In the afternoon, we are going to the bowling alley, and in the evening we will have dinner at a fish restaurant near the beach. On Saturday, we are going to the theme park for the whole day.\n\nI think it will be a fantastic weekend. Please come with us!\n\nSee you soon.\nBest wishes,\nRashid"}},
+
+/* ================= TEST 3 : real 2025/2026 second session ================= */
+{name:"Practice Test 3",sub:"Based on the 2025/2026 second-session exam",
+l1:{topic:"travel",q:[
+ {q:"What did the speaker buy the tickets for?",o:[["✈️","plane"],["🚗","car"],["🚌","bus"]],a:0,v:"M",s:"We wanted to go by car, but it's a very long way. So yesterday I bought the tickets for the plane. We're flying to Dubai on Friday."},
+ {q:"Where are they going to stay?",o:[["🏨","hotel"],["⛺🌲","camp in the forest"],["🏠","house"]],a:1,v:"F",s:"The hotels are full and my uncle's house is too small. So we're going to stay in a tent in the forest. It's going to be fun!"},
+ {q:"What did their friend forget?",o:[["🛂","passport"],["🧳","suitcase"],["🗺️","map"]],a:0,v:"M",s:"At the airport, our friend Ali had his suitcase and his map, but he forgot his passport! His dad had to bring it to him."},
+ {q:"When did they arrive in Nizwa?",o:[["🕛","12 o'clock"],["🕢","7:30"],["🕙","10 o'clock"]],a:2,v:"F",s:"We left Muscat at eight o'clock in the morning and we arrived in Nizwa at ten o'clock. Then we visited the fort and the souq."},
+ {q:"Which animals did they see swimming beside the boat?",o:[["🦈","sharks"],["🐬","dolphins"],["🐋","whales"]],a:1,v:"M",s:"We went on a boat trip in Musandam. We didn't see any sharks or whales, but some dolphins swam beside the boat. They jumped out of the water!"}]},
+l2:{intro:"a dialogue between <b><i>Saif and Sarah</i></b>",s:[
+ ["M","Hello Sarah. Thank you for coming."],
+ ["F","Hi Saif. I'm really excited to meet you at last!"],
+ ["M","Me too. So, let's talk about our new project, the school science fair."],
+ ["F","Great. I have the report about the costs. It's ready."],
+ ["M","Excellent. Let's discuss the report now. How much will the tables cost?"],
+ ["F","About fifty rials. And the posters cost ten rials."],
+ ["M","That's fine. Shall we sit somewhere quiet?"],
+ ["F","Yes, let's sit in the coffee shop next to the library."],
+ ["M","Good idea. I'll get two cups of tea."]],
+ st:[["The woman is excited to meet the man.",true],["They are discussing an old project.",false],["The woman has a report about the costs ready.",true],["The man doesn’t discuss the report.",false],["They will sit in a coffee shop.",true]]},
+gr:{t:"Last weekend, we went to the (1) ______ in Muscat. It was amazing! A funny (2) ______ made everyone laugh, and a brave (3) ______ jumped through fire. Later, we saw a camel with a big (4) ______ and a monkey trying to (5) ______ a banana. I was so happy because I (6) ______ to this place since I was ten. Tomorrow, we are (7) ______ to visit the science museum. If it’s sunny, we (8) ______ go to the adventure playground too. I’ve (9) ______ packed my suitcase and a guidebook (10) ______ the trip.",
+ o:[["circus","planetarium","bowling alley"],["presenter","writer","clown"],["stunt performer","sound editor","animator"],["fin","hump","beak"],["sting","dig","bite"],["haven’t been","have been","hasn’t been"],["going","go","went"],["is","will","have"],["since","already","after"],["at","to","for"]],
+ a:[0,2,0,1,2,0,0,1,1,2],
+ h:["مهرّج ومؤدي يقفز في النار وجمل وقرد ← circus","يُضحك الجميع ← clown","يقفز في النار ← stunt performer","الجمل له سنام hump","القرد يعضّ الموزة ← bite","سعيد لأنني لم أزره منذ كنت في العاشرة: I haven’t been","are + going to (خطة)","الشرط الأول: If + مضارع، will + فعل","I’ve already packed = حزمت بالفعل","for the trip = من أجل الرحلة"]},
+r1:{l:["My brother loves to play video games on his new TV after he finishes all his homework for school.","For her birthday, my sister got a fantastic new camera which is quite small and easy to carry around.","I saw a strange animal in the forest. It has lots of brown fur and sharp claws. I think it might be dangerous, so we shouldn't get too close.","After school, my friends and I always go to the park to play our favourite sport together.","My uncle is a writer, he wrote a famous book about an old palace. He has lived in Dubai since 2018. He is visiting us next month."],
+ r:["She is always taking amazing photos of interesting animals and beautiful flowers that she finds in our garden at home.","It could be a bear. You shouldn't go near it. If it’s scared, it may roar or fight. Let’s explore a different path.","We have a really exciting basketball match, trying to win points against the other team before the sun goes down in the evening.","That’s cool! I’m really excited about meeting him. I've read his book four times. I want to be a presenter or performer one day.","The capital city of Oman has many tall buildings and a famous museum to visit.","His favourite is a football game where he can play with his friends online and try to win for his team."],
+ a:[5,0,1,2,3]},
+r2:{t:"Last Friday, my class went on a trip to the safari park. We packed our bags with raincoats, umbrellas, and washbags. I also took my camera and guidebook. We got on the bus early in the morning and arrived at the park at 9 o’clock.\n\nFirst, we saw some camels and Arabian oryxes with long horns. The guide told us that oryxes live in the desert and get water from their food. I took a photo of the oryxes because they looked amazing.\n\nNext, we walked to the lion area. The lions roared loudly. One lion had big paws and sharp claws. We stayed behind the wall and watched them from a safe place to protect ourselves. It was exciting but a little dangerous.\n\nAfter that, we visited the aquarium. We saw fish with fins and scales. Some fish swam very fast. I also saw some turtles. They had flippers and a hard shell. I took more photos with my camera.\n\nAt lunchtime, we sat in the picnic area and ate some food. I drank juice and shared snacks with my friends. At 5 o’clock, we went to the gift shop to buy a postcard.\n\nIt was a wonderful day. I learned many new things about animals and had fun with my classmates. I hope we go again next year.",
+ q:[{q:"Where did the class go?",a:[["safari"],["trip"]],m:"The safari park"},{q:"Who told them about the oryxes?",a:[["guide"]],m:"The guide"},{q:"Why did they stay behind the wall?",a:[["protect"],["safe"]],m:"To protect themselves"},{q:"What did they see in the aquarium?",a:[["fish","turtle"]],m:"Fish and turtles"},{q:"When did they buy a postcard?",a:[["5"],["five"]],m:"At 5 o’clock"}]},
+w1:{task:"Write a paragraph about an animal called <b>eagle</b>. Use ALL the information in the box. Your writing should be correct and well-organized.",title:"Eagle",box:["strong / fast / bird","two / wings","sharp / eyes     strong / beak","live / mountains / forests","hunt / small birds     lay / eggs"],
+ m:"The eagle is a strong and fast bird. It has two big wings, so it can fly very high in the sky. It has sharp eyes and it can see small animals from far away. It also has a strong beak. Eagles live in mountains and forests. They hunt small birds and other small animals for food. Eagles lay eggs in big nests at the top of high trees or mountains. I think the eagle is a beautiful and amazing bird."},
+w2:{sit:"A place that you would like to visit with your family.",task:"Write an email to Fahad / Fatima telling him/her why you would like to visit it, the things that you like to see, the food that you would like to eat and the activities that you would do there.",
+ m:"Dear Fahad,\n\nHow are you? I hope you and your family are well. I'm writing to tell you about a place I would like to visit with my family. It is Salalah!\n\nI would like to visit Salalah because the weather is cool and rainy in the summer and everything is green. I would like to see the waterfalls, the mountains and the beautiful beaches. I would also like to visit the old souq. I would like to eat fresh coconuts and bananas from the farms. We would go on a boat trip and take lots of photos.\n\nI'm sure it will be a fantastic holiday!\n\nWrite back soon.\nBest wishes,\nRashid"}},
+
+/* ================= TEST 4 : new – Welcome + Unit 1 Entertainment ================= */
+{name:"Practice Test 4",sub:"New • Welcome + Unit 1 Entertainment",
+l1:{topic:"entertainment",q:[
+ {q:"Where is Mazin going tonight?",o:[["🎳","bowling alley"],["⛸️","ice rink"],["🎪","circus"]],a:1,v:"M",s:"I love bowling, but tonight I'm not going to the bowling alley. I'm going to the ice rink with my cousins. I hope I don't fall!"},
+ {q:"What is Asma's job?",o:[["🎤","presenter"],["✏️","animator"],["🎥","camera operator"]],a:2,v:"F",s:"My name's Asma. I've worked on TV shows for six years. I'm not a presenter. I work behind the camera. I'm a camera operator, and I film the shows."},
+ {q:"How long has he been a clown?",o:[["🤡","2 years"],["🤡","5 years"],["🤡","10 years"]],a:1,v:"M",s:"Before I joined the circus, I was a puppeteer for two years. I've been a clown for five years now, and I still love making children laugh."},
+ {q:"What time does the 3D film start?",o:[["🕓","4:00"],["🕠","5:30"],["🕖","7:00"]],a:1,v:"F",s:"We wanted to see the 3D film at four o'clock, but there were no tickets left. So we're seeing the next show. It starts at half past five."},
+ {q:"Where did they go last weekend?",o:[["🐠🦈","aquarium"],["🪐","planetarium"],["🖼️","art gallery"]],a:0,v:"M",s:"Last weekend we wanted to visit the art gallery, but it was closed. So we went to the aquarium instead. We saw sharks and turtles."}]},
+l2:{intro:"a dialogue between <b><i>Huda and Khalid</i></b> about a school show",s:[
+ ["F","Hi Khalid. Are you in the school show this week?"],
+ ["M","Yes, I am! I've been in the drama club for two years now."],
+ ["F","What are you doing in the show? Are you the presenter?"],
+ ["M","No, Ahmed is the presenter. I'm a puppeteer. I move the puppets behind a small stage."],
+ ["F","That sounds fun! When is the show?"],
+ ["M","It's on Thursday evening at seven o'clock, in the school theatre."],
+ ["F","How much are the tickets?"],
+ ["M","Tickets for children are one rial, and tickets for adults are two rials."],
+ ["F","OK. I'm going to bring my little brother. He loves puppets!"],
+ ["M","Great! See you on Thursday."]],
+ st:[["Khalid has been in the drama club for two years.",true],["Khalid is the presenter in the show.",false],["The show is on Thursday evening.",true],["Tickets cost three rials for adults.",false],["Huda is going to bring her brother.",true]]},
+gr:{t:"My cousin Amna (1) ______ a costume designer. She has worked at the city theatre (2) ______ 2021. Every day, she (3) ______ beautiful clothes for the actors. Right now, she (4) ______ a dress for a new play. Last week, while she (5) ______ to work, she met a famous (6) ______ who makes people laugh. The theatre is the place (7) ______ she works with the actors. Tomorrow evening, she (8) ______ a show at the art (9) ______. She says this show is (10) ______ than last year’s show.",
+ o:[["are","is","be"],["for","at","since"],["makes","make","making"],["designed","is designing","designs"],["was walking","walks","walked"],["animator","comedian","sound editor"],["who","which","where"],["sees","is seeing","saw"],["rink","alley","gallery"],["good","best","better"]],
+ a:[1,2,0,1,0,1,2,1,2,2],
+ h:["Amna مفرد ← is","2021 نقطة بداية ← since","Every day عادة ← makes","Right now ← is designing (مضارع مستمر)","while + ماضٍ مستمر: was walking","يُضحك الناس ← comedian","مكان ← where","Tomorrow + ترتيب مؤكد ← is seeing","art gallery = معرض فني","than ← صيغة مقارنة: better"]},
+r1:{l:["Salim has loved drawing since he was five. He wants to make cartoons for children’s TV.","Mariam’s little sister is four. Her mother wants a safe place where she can play on a rainy day.","Yousef and his dad love stars and planets. They want to learn about the Moon this weekend.","Badr likes films with dangerous jumps and fast cars. He wants to do those things in films one day.","Rahma’s family want to see lions and giraffes from their car."],
+ r:["They are visiting the planetarium on Friday to watch a show about the Moon.","He is going to study to be an animator next year. He has already made a short cartoon film.","The safari park is the best place. You can drive slowly and see wild animals.","The soft play centre is perfect. It has slides and soft balls, and it is inside.","He wants to be a stunt performer. He has watched every action film this year.","She has been a make-up artist for ten years. She works at the TV station."],
+ a:[1,3,0,4,2]},
+r2:{t:"Hi, I’m Maryam. Last month, my class visited the new science museum in Muscat. We travelled there by bus and arrived at nine o’clock. A friendly guide called Mr Saleh met us at the door. He has worked at the museum since 2019.\n\nFirst, we went to the space room. We saw a real rocket engine and we learned about the planets. Then we watched a short 3D film about the Moon. My friend Huda was a bit scared because the film was very loud!\n\nAt twelve o’clock, we had lunch in the museum café. I ate a chicken sandwich and drank orange juice. After lunch, we did experiments with water and colours. It was my favourite part of the day.\n\nWe left the museum at two o’clock. I’m going to visit it again next month with my parents because there are many rooms I didn’t see.",
+ q:[{q:"How did the class travel to the museum?",a:[["bus"]],m:"By bus"},{q:"Who met them at the door?",a:[["guide"],["saleh"]],m:"A guide (Mr Saleh)"},{q:"Why was Huda scared?",a:[["loud"]],m:"The film was loud"},{q:"What did Maryam drink at lunch?",a:[["orange"],["juice"]],m:"Orange juice"},{q:"When is she going to visit the museum again?",a:[["next","month"]],m:"Next month"}]},
+w1:{task:"Write a paragraph about a place of entertainment called <b>Blue Sea Aquarium</b>. Use ALL the information in the box. Your writing should be correct and well organized.",title:"Blue Sea Aquarium",box:["Muscat, Oman / big / new","fish / sharks / turtles","open / every day / 10 a.m. – 9 p.m.","tickets / 3 rials adults / 1 rial children","3D cinema / gift shop / café","like / colourful fish     good for / families / school trips"],
+ m:"Blue Sea Aquarium is a big new aquarium in Muscat, Oman. Visitors can see many kinds of fish, sharks and turtles there. The aquarium is open every day from ten in the morning to nine in the evening. Tickets cost three rials for adults and one rial for children. There is also a 3D cinema, a gift shop and a café. I really like the aquarium because the fish are very colourful. It is a great place and it is good for families and school trips."},
+w2:{sit:"You are going to a special show at the planetarium with your family next Friday.",task:"Write an email to your friend inviting him/her to come with you. Tell him/her what the show is about, when it starts, how you are going to get there, what you will do after the show and why he/she will enjoy it.",
+ m:"Dear Majid,\n\nHow are you? I hope you are well. I'm writing to invite you to a special show at the planetarium next Friday.\n\nThe show is about the planets and the Moon, and a famous presenter is talking about space. It starts at six o'clock in the evening. My dad is driving us there in his car, so we can pick you up from your house at five. After the show, we are going to have dinner at a pizza restaurant near the planetarium.\n\nI'm sure you will enjoy it because you love stars and space. Please tell me if you can come!\n\nSee you soon.\nBest wishes,\nRashid"}},
+
+/* ================= TEST 5 : new – Unit 2 Awesome animals ================= */
+{name:"Practice Test 5",sub:"New • Unit 2 Awesome animals",
+l1:{topic:"animals",q:[
+ {q:"Which animal did the speaker see in the desert?",o:[["🐫","camel"],["🦔","hedgehog"],["🦎","lizard"]],a:2,v:"M",s:"We were walking in the desert when I saw something hiding under a rock. It had green scales and a long tail. It wasn't a hedgehog. It was a lizard!"},
+ {q:"What does a hedgehog do when it is scared?",o:[["🏃","runs away"],["🌀","curls up"],["⛏️","digs"]],a:1,v:"F",s:"Hedgehogs can dig and they can run quite fast. But when a hedgehog is scared, it curls up into a ball. Its spines keep it safe."},
+ {q:"Where does a camel store fat?",o:[["🐫","hump"],["🐾","paws"],["👅","tongue"]],a:0,v:"M",s:"Camels can live in the desert for a long time without food. They store fat in their hump, not in their legs or their feet."},
+ {q:"Where do green turtles lay their eggs?",o:[["🏖️","in the sand"],["🌳","in a tree"],["🌊","in the sea"]],a:0,v:"F",s:"Every year, green turtles come to Ras Al Jinz. They don't lay their eggs in the water. They dig holes in the sand and lay their eggs there."},
+ {q:"Which animal can sting?",o:[["🐝","bee"],["🦁","lion"],["🐕","dog"]],a:0,v:"M",s:"Be careful in the garden. Lions roar and dogs bite, but this little insect can sting you. Bees usually sting when they are scared."}]},
+l2:{intro:"a dialogue between <b><i>Ali and Muna</i></b> about a school trip",s:[
+ ["M","Muna, are you going on the school trip next week?"],
+ ["F","Yes! It's on Tuesday. We're going to the safari park."],
+ ["M","Lucky you! What animals will you see there?"],
+ ["F","Lions, giraffes and lots of birds. There's also a reptile house with snakes."],
+ ["M","Do you like snakes?"],
+ ["F","No! I can't stand snakes. But I find lizards really interesting."],
+ ["M","What time does the bus leave?"],
+ ["F","It leaves at eight o'clock."],
+ ["M","Eight? That's early! What if it rains?"],
+ ["F","If it rains, we'll visit the aquarium instead."],
+ ["M","That's a good plan. Have fun!"]],
+ st:[["Muna’s school trip is next Monday.",false],["They are going to visit the safari park.",true],["Muna can’t stand snakes.",true],["The bus leaves at nine o’clock.",false],["If it rains, they will visit the aquarium.",true]]},
+gr:{t:"Yesterday, I saw a strange animal in my garden. It had brown (1) ______ and long (2) ______ on its face, like a cat. It (3) ______ be a cat because it was very small and had a long thin tail. I think it (4) ______ be a mouse. When I went near it, it (5) ______ away very fast. My brother says, “If you (6) ______ some cheese in the garden, it (7) ______ come back.” I hope he is right! I (8) ______ animals since I was six, and I find them really (9) ______. Next week, I’m going to the zoo (10) ______ my father.",
+ o:[["scales","fur","feathers"],["horns","fins","whiskers"],["must","can't","is"],["mustn't","will","might"],["ran","run","runs"],["will put","put","putting"],["is","did","will"],["loved","have loved","love"],["interested","interest","interesting"],["at","with","on"]],
+ a:[1,2,1,2,0,1,2,1,2,1],
+ h:["حيوان صغير بني ← fur (فرو)","مثل القطة ← whiskers (شوارب)","صغير جدًا وذيله طويل ← مستحيل أن يكون قطة: can't","احتمال ← might be","ماضٍ (When I went) ← ran","بعد If مضارع بسيط ← put","نتيجة الشرط ← will","since ← مضارع تام: have loved","find them + صفة تصف الشيء ← interesting","with my father = مع أبي"]},
+r1:{l:["This animal lives in the sea. It has fins and grey skin, but it isn’t a fish.","This insect has two antennae and big colourful wings.","This big cat has sharp claws and a very loud voice.","This bird can’t fly, but it can swim and dive very well.","This animal has a hard shell and lays its eggs in the sand."],
+ r:["It can’t be a pet. It roars when it is angry, and people call it the king of the jungle.","It is a turtle. If people make too much noise, it will go back to the sea.","It must be a dolphin. Dolphins breathe air and live in groups.","It is a camel. It has a hump and can walk in the desert for days.","It might be a butterfly. If you touch its wings, they can break.","It could be a penguin. It uses its flippers to swim and catch fish."],
+ a:[2,4,0,5,1]},
+r2:{t:"Last November, my family and I drove to Ras Al Jinz, a famous turtle reserve near Sur. The journey took four hours by car. We stayed in a small hotel near the beach.\n\nAt nine o’clock in the evening, a guide took us to the beach. He told us not to use our phones or cameras because the light can scare the turtles. If a turtle is scared, it will go back to the sea without laying its eggs.\n\nAfter half an hour, we saw a big green turtle. She came out of the water slowly and dug a deep hole in the sand with her flippers. Then she laid about one hundred eggs! The guide said the baby turtles will come out after about two months.\n\nEarly the next morning, we saw some baby turtles running to the sea. It was the most amazing thing I have ever seen. I’m going to write a report about turtles for my science class.",
+ q:[{q:"How did the family travel to Ras Al Jinz?",a:[["car"],["drove"]],m:"By car"},{q:"Why couldn’t they use their cameras?",a:[["scare"],["light"]],m:"Light scares the turtles"},{q:"What did the turtle dig the hole with?",a:[["flipper"]],m:"Her flippers"},{q:"How many eggs did the turtle lay?",a:[["hundred"],["100"]],m:"About one hundred (100)"},{q:"What is the writer going to write?",a:[["report"]],m:"A report about turtles"}]},
+w1:{task:"Write a paragraph about an animal called <b>Camel</b>. Use ALL the information in the box. Your writing should be correct and well organized.",title:"Camel",box:["mammal / live / desert","big / long legs / long neck","has / hump / store fat","colour / brown / white","food / plants / dates     drink / a lot of water / once","can walk / many days / without water"],
+ m:"The camel is a mammal that lives in the desert. It is a big animal with long legs and a long neck. A camel has a hump on its back, and it stores fat in it. Camels are brown or white. They eat plants and dates, and they can drink a lot of water at once. They can walk for many days without water, so people use them to travel in the desert. I think the camel is a strong and amazing animal."},
+w2:{sit:"You visited a safari park last weekend.",task:"Write an email to your friend Majid / Maryam telling him/her where you went and who you went with, what animals you saw, which animal you liked most and why, and what you are going to do next time.",
+ m:"Dear Majid,\n\nHow are you? I hope you are well. I'm writing to tell you about my trip to the safari park last weekend.\n\nI went there with my parents and my little sister on Friday. We drove slowly through the park in our car. We saw lions, giraffes, zebras and some Arabian oryxes with long horns. One lion was roaring loudly, and my sister was a bit scared! My favourite animal was the giraffe because it has a very long neck and it eats leaves from the tops of the trees.\n\nNext time, I'm going to take my camera and take lots of photos.\n\nWrite back soon.\nBest wishes,\nRashid"}},
+
+/* ================= TEST 6 : new – Unit 3 Travel + Learning club ================= */
+{name:"Practice Test 6",sub:"New • Unit 3 Travel + Learning club",
+l1:{topic:"travel",q:[
+ {q:"What time does the train leave?",o:[["🕕","6:00"],["🕡","6:30"],["🕖","7:00"]],a:1,v:"F",s:"Hurry up! The train doesn't leave at six. It leaves at half past six, and we only have ten minutes to get to the station."},
+ {q:"What is he going to pack first?",o:[["🛂","passport"],["🔌","charger"],["🪥","toothbrush"]],a:1,v:"M",s:"My phone battery is always low, so the first thing I'm going to pack is my charger. Then I'll pack my toothbrush and my passport."},
+ {q:"Which month are they travelling?",o:[["🗓️","March"],["🗓️","July"],["🗓️","December"]],a:1,v:"F",s:"We usually travel in December, but not this year. We're going to visit London in July, in the summer holiday."},
+ {q:"What will the weather be like in Salalah?",o:[["☀️","sunny"],["🌧️","rainy"],["❄️","cold"]],a:1,v:"M",s:"It's very sunny in Muscat now, but I think it will be rainy in Salalah next week. So I'm going to take my raincoat and an umbrella."},
+ {q:"How are they going to travel to Khasab?",o:[["✈️","plane"],["⛴️","ferry"],["🚌","bus"]],a:1,v:"F",s:"We could fly to Khasab, but we're going to travel by ferry. I'm a bit nervous about flying, and I love the sea."}]},
+l2:{intro:"a dialogue between <b><i>Hamed and Aisha</i></b> about a journey",s:[
+ ["M","Aisha, where are you going with that big suitcase?"],
+ ["F","I'm going to visit my grandmother in Sur. I can't wait!"],
+ ["M","How are you going to get there?"],
+ ["F","By bus. I've got my ticket already."],
+ ["M","What time does the bus leave?"],
+ ["F","It leaves at ten o'clock and it arrives in Sur at two."],
+ ["M","Have you packed everything?"],
+ ["F","Yes, I packed my suitcase last night: clothes, a washbag and a small pillow for the journey."],
+ ["M","When are you coming back?"],
+ ["F","On Sunday afternoon."],
+ ["M","Your suitcase looks heavy. I'll carry it to the car for you."],
+ ["F","Thanks, Hamed!"]],
+ st:[["Aisha is going to visit her grandmother in Nizwa.",false],["She is travelling by bus.",true],["The bus leaves at ten o’clock.",true],["Aisha has already packed her suitcase.",true],["Aisha is coming back on Friday.",false]]},
+gr:{t:"Hi! My name is Rashid. Next month, my family and I (1) ______ to visit Zanzibar. We bought the tickets last week. Our flight (2) ______ at 6 a.m. on Saturday, so we have to (3) ______ our suitcases on Friday night. My mum says we (4) ______ an umbrella because it might rain. I’m going to take my (5) ______ for my phone. When we (6) ______ off the plane, my uncle is meeting us at the airport. I think the weather (7) ______ be hot. We are going to (8) ______ the old town and the beaches. Our holiday is (9) ______ July, in the (10) ______.",
+ o:[["will","are going","go"],["is leave","leaving","leaves"],["packed","pack","packing"],["need","needs","needing"],["pillow","soap","charger"],["take","get","catch"],["is","going","will"],["explore","exploring","explored"],["on","at","in"],["winter","summer","spring"]],
+ a:[1,2,1,0,2,1,2,0,2,1],
+ h:["خطة مسبقة (اشترينا التذاكر) ← are going to","جدول مواعيد الطيران ← مضارع بسيط: leaves","have to + فعل مجرد: pack","we ← need (بدون s)","لشحن الهاتف ← charger","get off = ينزل من وسيلة النقل","توقع (I think) ← will","going to + فعل مجرد: explore","مع الأشهر نستخدم in","يوليو في فصل الصيف summer"]},
+r1:{l:["Sultan is flying to London tomorrow. He has packed his suitcase, but he can’t find his passport.","Layla’s family are going camping in the mountains in January.","Amal is at the bus station. She wants to know when the next bus to Ibri leaves.","Faisal is on the plane. It is going to land in ten minutes.","Hind loves visiting new places, especially old castles and forts."],
+ r:["The next bus to Ibri leaves at 3:15 and arrives at six o’clock.","He has to find it. If he doesn’t have it, he won’t get on the plane.","She is going to explore Nizwa Fort with her guidebook next weekend.","He bought some medicine at the pharmacy because he had a headache.","They need warm clothes and a tent, but they don’t need flip-flops.","Please take your seat and wear your seat belt. We will arrive at Salalah Airport soon."],
+ a:[1,4,0,5,2]},
+r2:{t:"My name is Zainab. Last summer, my family went on a journey to Turkey. We left Muscat on the first of August. Our plane took off at seven in the morning and landed in Istanbul five hours later.\n\nWe stayed in a hotel near the sea for ten days. Every morning, we explored a different part of the city. My favourite place was a very old palace with beautiful gardens. My brother Saeed liked the boat trip best because he saw some dolphins.\n\nThe weather was hot and sunny, but one afternoon it rained heavily. Luckily, my mum always packs umbrellas in her bag!\n\nNext year, we are going to visit Malaysia in December. I can’t wait! I’m going to take my camera and a new guidebook.",
+ q:[{q:"When did the family leave Muscat?",a:[["august"],["1"]],m:"The first of August"},{q:"How long did they stay in the hotel?",a:[["ten"],["10"]],m:"(For) ten days"},{q:"What was Zainab’s favourite place?",a:[["palace"]],m:"A very old palace"},{q:"Why did Saeed like the boat trip best?",a:[["dolphin"]],m:"He saw some dolphins"},{q:"Which country are they going to visit next year?",a:[["malaysia"]],m:"Malaysia"}]},
+w1:{task:"Write a paragraph about a famous city called <b>Nizwa</b>. Use ALL the information in the box. Your writing should be correct and well organized.",title:"Nizwa",box:["old city / Ad Dakhiliyah, Oman","famous / fort / big souq","things to buy / pottery / dates / silver","best time to visit / winter / cool weather","travel / by car / from Muscat / 2 hours","like / history     good for / families / tourists"],
+ m:"Nizwa is an old city in Ad Dakhiliyah, Oman. It is famous for its big fort and its souq. In the souq, you can buy pottery, dates and silver. The best time to visit Nizwa is in winter because the weather is cool. You can travel there by car from Muscat, and the journey takes about two hours. I really like Nizwa because it has a lot of history. It is a wonderful place and it is good for families and tourists."},
+w2:{sit:"You are going on a holiday next month.",task:"Write an email to your friend telling him/her where you are going and when, how you are travelling and what time you are leaving, what you are going to pack and what you are going to do there.",
+ m:"Dear Salim,\n\nHow are you? I hope you are well. Guess what! I'm going on holiday to Salalah next month, and I can't wait!\n\nWe are leaving on the tenth of July. We are travelling by plane, and our flight takes off at eight in the morning and lands at half past nine. I'm going to pack my suitcase the night before. I need my charger, my toothbrush, my camera and a raincoat because it might rain.\n\nIn Salalah, we are going to visit the mountains and the waterfalls. If the weather is good, we will go on a boat trip. I'll send you some photos!\n\nWrite soon.\nBest wishes,\nRashid"}}
+];
+
+</script>
+<script>
+var L="ABCDEF",S=null,AUD={},AEL=null,playing=null,VO=[];
+function $(s){return document.querySelector(s)}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function best(){try{return JSON.parse(localStorage.getItem("eng7best")||"{}")}catch(e){return{}}}
+function saveBest(i,v){try{var b=best();if(!(b[i]>=v)){b[i]=v;localStorage.setItem("eng7best",JSON.stringify(b))}}catch(e){}}
+function loadV(){var v=speechSynthesis.getVoices().filter(function(x){return /^en/i.test(x.lang)});VO=[v[0]||null,v[1]||v[0]||null]}
+if(window.speechSynthesis){loadV();speechSynthesis.onvoiceschanged=loadV}
+function resetBtn(b){if(b){b.classList.remove("stop");b.textContent=b.dataset.l}}
+function speak(lines,btn){
+ if(!window.speechSynthesis){resetBtn(btn);playing=null;return}
+ playing=btn;btn.classList.add("stop");btn.textContent="■ Stop";var i=0;
+ function next(){if(playing!==btn)return;if(i>=lines.length){resetBtn(btn);playing=null;return}
+  var ln=lines[i++],u=new SpeechSynthesisUtterance(ln[1]);u.lang="en-GB";u.rate=.85;var v=VO[ln[0][0]=="M"?0:1];if(v)u.voice=v;
+  u.onend=function(){setTimeout(next,350)};u.onerror=function(){setTimeout(next,100)};speechSynthesis.speak(u)}
+ next();
+}
+function play(id,btn){
+ if(window.speechSynthesis)speechSynthesis.cancel();
+ if(AEL){AEL.pause();AEL=null}
+ if(playing===btn){playing=null;resetBtn(btn);return}
+ resetBtn(playing);
+ var a=new Audio("audio/"+S.ti+"_"+id+".mp3");AEL=a;playing=btn;btn.classList.add("stop");btn.textContent="■ Stop";
+ a.onended=function(){if(AEL===a){AEL=null;playing=null;resetBtn(btn)}};
+ a.onerror=function(){if(AEL!==a)return;AEL=null;speak(AUD[id],btn)};
+ a.play().catch(function(){});
+}
+function pbtn(id,label){return '<button class="play" data-l="'+label+'" onclick="play(\''+id+'\',this)">'+label+'</button>'}
+function stopAll(){if(window.speechSynthesis)speechSynthesis.cancel();if(AEL){AEL.pause();AEL=null}playing=null}
+
+function home(){
+ stopAll();var b=best(),h='<div class="top"><div style="font-size:30px">🌊📚🌊</div><h1>ضفاف الإنجليزي للصف السابع</h1><p>Grade 7 English – Final Exam Revision (Semester One)</p><p class="ar" style="font-size:13px">نماذج مراجعة بنفس تنسيق الاختبار النهائي: ٤ أقسام × ١٠ درجات = ٤٠ درجة</p></div><div class="wrap">';
+ h+='<div class="card"><div class="tests">';
+ TESTS.forEach(function(t,i){h+='<div class="tbtn" onclick="openTest('+i+')"><b>📝 '+t.name+'</b><small>'+t.sub+'</small><small>Listening • Grammar/Vocabulary • Reading • Writing</small>'+(b[i]!=null?'<div class="best">Best score: '+b[i]+' / 40</div>':'')+'</div>'});
+ h+='</div></div><div class="card ar"><details><summary>📋 مواصفات الاختبار النهائي للصف السابع</summary><ul class="guide">'+
+ '<li>مدة الاختبار <b>ساعتان</b>، والدرجة الكلية <b>٤٠</b>: استماع ١٠، قواعد ومفردات ١٠، قراءة ١٠، كتابة ١٠.</li>'+
+ '<li>🎧 <b>Listening 1:</b> خمسة أشخاص يتكلمون، ولكل سؤال ثلاث صور، ظلّل الصورة الصحيحة. انتبه: المتكلم يذكر الخيارات الخاطئة أيضًا!</li>'+
+ '<li>🎧 <b>Listening 2:</b> حوار بين شخصين، و٥ عبارات True / False.</li>'+
+ '<li>✏️ <b>Grammar/Vocabulary:</b> قطعة فيها ١٠ فراغات، ولكل فراغ ٣ خيارات. اقرأ الجملة كاملة وابحث عن الدليل (since/for، tomorrow، If، now…).</li>'+
+ '<li>📖 <b>Reading 1:</b> طابق ٥ نصوص مع ٦ نصوص في الصندوق (نص زائد).</li>'+
+ '<li>📖 <b>Reading 2:</b> قطعة طويلة و٥ أسئلة، الإجابة <b>لا تزيد عن أربع كلمات أو رقم</b>، وتؤخذ من القطعة.</li>'+
+ '<li>📝 <b>Writing 1:</b> فقرة عن مكان أو حيوان باستخدام <b>كل</b> المعلومات في الصندوق.</li>'+
+ '<li>📝 <b>Writing 2:</b> بريد إلكتروني <b>٨٠ كلمة على الأقل</b>. تُخصم درجة إذا نسيت التحية (Dear …,) أو الخاتمة (Best wishes, + اسمك).</li>'+
+ '<li>🔊 الحوارات مسجّلة بأصوات إنجليزية واضحة. في الاختبار الحقيقي يُعاد التسجيل مرتين.</li></ul></details></div>';
+ h+='<div class="foot ar">تنفيذ المعلمة: هاجر البلوشية</div></div>';
+ $("#app").innerHTML=h;window.scrollTo(0,0);
+}
+function head(t){return '<div class="phead"><span>ENGLISH, GRADE 7, SEMESTER ONE – REVISION</span><span>'+t.name.toUpperCase()+'</span></div>'}
+function sbox(label,id){return '<div class="score"><span>'+label+'<br>SCORE</span><div class="sbox"><div id="'+id+'"></div><div>10</div></div></div>'}
+function bub(k,v){return '<span class="bub" data-k="'+k+'" data-v="'+v+'"></span>'}
+function openTest(ti){
+ stopAll();var t=TESTS[ti];S={ti:ti,ans:{},marked:false};AUD={};
+ var H='<div class="top" style="padding:12px"><b>'+t.name+'</b> – '+t.sub+'</div><div class="wrap" id="pw">';
+ // L1
+ H+='<div class="paper">'+head(t)+'<div class="stitle"><span>LISTENING 1 (Items 1–5)</span><span>(5 marks)</span></div><div class="instr">You are going to hear five people speaking about <b>'+t.l1.topic+'</b>. Listen, and for each question, shade in the bubble next to the correct answer.</div><div class="arh">اضغط ▶ لسماع كل متحدث، ثم اختر الصورة الصحيحة.</div>';
+ t.l1.q.forEach(function(q,i){AUD["l1_"+i]=[[q.v,q.s]];
+  H+='<div class="l1q"><div class="qt"><b>'+(i+1)+'.</b> '+esc(q.q)+' '+pbtn("l1_"+i,"▶ Listen")+'</div><div class="l1o">'+q.o.map(function(o,j){return '<span class="po" onclick="pick(this.firstChild)">'+bub("l1_"+i,j)+'<span class="pb">'+o[0]+'<small>'+esc(o[1])+'</small></span></span>'}).join('')+'</div><div class="trans"><b>Audio:</b> '+esc(q.s)+'</div></div>'});
+ H+='</div>';
+ // L2
+ AUD.l2=t.l2.s;
+ H+='<div class="paper">'+head(t)+'<div class="stitle"><span>LISTENING 2 (Items 6–10)</span><span>(5 marks)</span></div><div class="instr">You are going to hear '+t.l2.intro+'. Listen, and for each item, shade in the bubble to indicate whether the statement is True/False.</div><div class="plays">'+pbtn("l2","▶ Play the dialogue")+'</div>';
+ H+='<table class="grid tf"><tr><th style="text-align:left">Statements</th><th>True</th><th>False</th></tr>';
+ t.l2.st.forEach(function(s,i){H+='<tr><td class="st"><b>'+(i+6)+'.</b> '+esc(s[0])+'</td><td onclick="pick(this.firstChild)">'+bub("l2_"+i,1)+'</td><td onclick="pick(this.firstChild)">'+bub("l2_"+i,0)+'</td></tr>'});
+ H+='</table><div class="trans"><b>Audio script:</b><br>'+t.l2.s.map(function(x){return esc(x[1])}).join('<br>')+'</div>'+sbox("LISTENING","sc_l")+'</div>';
+ // GR
+ var n=0,ct=esc(t.gr.t).replace(/\((\d+)\)\s*_+/g,function(m,d){return '('+d+') <span class="bl" id="bl'+(d-1)+'">&nbsp;</span>'});
+ H+='<div class="paper">'+head(t)+'<div class="stitle"><span>GRAMMAR/VOCABULARY (Items 1–10)</span><span>(10 marks)</span></div><div class="instr">For each item, shade in the bubble next to the correct option.</div><div class="cloze">'+ct+'</div><table class="gg">';
+ t.gr.o.forEach(function(o,i){H+='<tr><td>'+(i+1)+'.</td>'+o.map(function(x,j){return '<td><span class="opt" onclick="pick(this.firstChild)">'+bub("g_"+i,j)+' '+esc(x)+'</span></td>'}).join('')+'</tr><tr><td></td><td colspan="3"><span class="hint">💡 '+t.gr.h[i]+'</span></td></tr>'});
+ H+='</table>'+sbox("GRM/VCB","sc_g")+'</div>';
+ // R1
+ H+='<div class="paper">'+head(t)+'<div class="stitle"><span>READING 1 (Items 1–5)</span><span>(5 marks)</span></div><div class="instr">Match the five texts on the left with the texts in the box. (There is ONE extra text in the box.)</div><div class="r1w"><div>'+t.r1.l.map(function(x,i){return '<div class="it"><b>'+(i+1)+'.</b> '+esc(x)+'</div>'}).join('')+'</div><div style="border:1.5px solid #000;padding:6px">'+t.r1.r.map(function(x,i){return '<div class="it" style="border:0;border-bottom:1px dashed #999"><b>'+L[i]+'.</b> '+esc(x)+'</div>'}).join('')+'</div></div>';
+ H+='<table class="grid"><tr><th></th>';for(var c=0;c<6;c++)H+='<th>'+L[c]+'</th>';H+='</tr>';
+ for(var r=0;r<5;r++){H+='<tr><td>'+(r+1)+'.</td>';for(var c=0;c<6;c++)H+='<td onclick="pick(this.firstChild)">'+bub("r1_"+r,c)+'</td>';H+='</tr>'}
+ H+='</table></div>';
+ // R2
+ H+='<div class="paper">'+head(t)+'<div class="stitle"><span>READING 2 (Items 6–10)</span><span>(5 marks)</span></div><div class="instr">Read the text. Then complete the task.</div><div class="passage">'+esc(t.r2.t).replace(/\n\n/g,'<br><br>')+'</div><div class="instr">For each question, write a short answer (not more than <b>FOUR WORDS</b> or a <b>NUMBER</b>).</div>';
+ t.r2.q.forEach(function(q,i){H+='<div class="q"><div><b>'+(i+6)+'.</b> '+esc(q.q)+'</div><input class="sa" id="sa'+i+'" autocomplete="off" spellcheck="false"><div class="mans">✔ '+esc(q.m)+'</div></div>'});
+ H+=sbox("READING","sc_r")+'</div>';
+ // W1
+ H+='<div class="paper">'+head(t)+'<div class="stitle"><span>WRITING 1</span><span>(5 marks)</span></div><div class="instr" style="font-style:normal">'+t.w1.task+'</div><div class="infobox"><div>'+esc(t.w1.title)+'</div>'+t.w1.box.map(function(x){return '<div>'+esc(x)+'</div>'}).join('')+'</div>'+wr(1)+'<div class="model" id="m1"><b>Model answer:</b>\n'+esc(t.w1.m)+'</div></div>';
+ // W2
+ H+='<div class="paper">'+head(t)+'<div class="stitle"><span>WRITING 2</span><span>(5 marks)</span></div><div class="instr" style="font-style:normal">Complete the following task. Write <b>at least 80 words</b>.</div><div class="wbox"><b>Situation:</b> '+esc(t.w2.sit)+'<br><br><b>Task:</b> '+esc(t.w2.task)+'</div><div>Your writing should be clear and well organised.</div>'+wr(2)+'<div class="model" id="m2"><b>Model answer:</b>\n'+esc(t.w2.m)+'</div>'+sbox("WRITING","sc_w")+'</div>';
+ H+='<div id="res"></div></div><div class="bar"><button class="btn s" onclick="home()">🏠 Tests</button><button class="btn p" id="mk" onclick="mark()">✅ Finish & Mark</button></div>';
+ $("#app").innerHTML=H;window.scrollTo(0,0);
+}
+function wr(n){
+ var need=n==1?40:80;
+ var items=n==1?["استخدمت كل المعلومات الموجودة في الصندوق","جملي كاملة ومترابطة (and, because, also, so)","الحروف الكبيرة والنقطة والإملاء صحيحة","زمن الفعل صحيح (مضارع بسيط للوصف)","بدأت بجملة افتتاحية وختمت برأيي"]:["كتبت تحية في البداية (Dear …,)","أجبت عن كل نقاط المهمة (Task)","استخدمت أزمنة صحيحة ومتنوعة","الحروف الكبيرة والنقطة والفاصلة صحيحة","كتبت خاتمة (Best wishes,) واسمي في النهاية"];
+ return '<textarea id="w'+n+'" placeholder="Write here..." oninput="wc('+n+')" spellcheck="false"></textarea><div class="wc no" id="wc'+n+'">Words: 0'+(n==2?' / 80':'')+'</div>'+
+ '<div class="chk"><b>✔️ صحّح كتابتك (كل بند = درجة):</b>'+items.map(function(x){return '<label><input type="checkbox" class="wk'+n+'"> '+x+'</label>'}).join('')+
+ (n==2?'<label style="color:#666;font-size:12px">* إذا كتبت أقل من ٨٠ كلمة تنقص درجة.</label>':'')+'<button class="btn s" style="margin-top:6px;padding:7px 12px;font-size:13px" onclick="var m=document.getElementById(\'m'+n+'\');m.style.display=m.style.display==\'block\'?\'none\':\'block\'">👀 نموذج إجابة</button></div>';
+}
+function wc(n){var v=$("#w"+n).value.trim(),c=v?v.split(/\s+/).length:0,e=$("#wc"+n);e.textContent="Words: "+c+(n==2?" / 80":"");e.className="wc "+((n==2?c>=80:c>=40)?"ok":"no");return c}
+function pick(b){if(!b||!b.dataset||S.marked)return;var k=b.dataset.k;document.querySelectorAll('.bub[data-k="'+k+'"]').forEach(function(x){x.classList.remove("on")});b.classList.add("on");S.ans[k]=+b.dataset.v;
+ if(k[0]=="g"){var i=+k.slice(2);$("#bl"+i).textContent=TESTS[S.ti].gr.o[i][+b.dataset.v]}}
+function chk(k,correct){var got=S.ans[k];document.querySelectorAll('.bub[data-k="'+k+'"]').forEach(function(x){var v=+x.dataset.v;if(v===got)x.classList.add(v===correct?"ok":"bad");else if(v===correct)x.classList.add("should")});return got===correct?1:0}
+function norm(s){return " "+s.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ")+" "}
+function chkSA(q,val){var v=norm(val);if(val.trim().split(/\s+/).length>5)return 0;return q.a.some(function(alt){return alt.every(function(w){return v.indexOf(w)>=0})})?1:0}
+function mark(){
+ if(S.marked){openTest(S.ti);return}
+ var t=TESTS[S.ti],l=0,g=0,r=0,w=0;
+ t.l1.q.forEach(function(q,i){l+=chk("l1_"+i,q.a)});t.l2.st.forEach(function(s,i){l+=chk("l2_"+i,s[1]?1:0)});
+ t.gr.a.forEach(function(a,i){g+=chk("g_"+i,a)});
+ t.r1.a.forEach(function(a,i){r+=chk("r1_"+i,a)});
+ t.r2.q.forEach(function(q,i){var e=$("#sa"+i),ok=chkSA(q,e.value);r+=ok;e.classList.add(ok?"ok":"bad");e.readOnly=true});
+ [1,2].forEach(function(n){var c=wc(n),s=document.querySelectorAll(".wk"+n+":checked").length;if(n==2&&c<80&&s>0)s--;if(c<10)s=0;w+=Math.min(5,s)});
+ S.marked=true;$("#pw").classList.add("marked");
+ $("#sc_l").textContent=l;$("#sc_g").textContent=g;$("#sc_r").textContent=r;$("#sc_w").textContent=w;
+ var tot=l+g+r+w;saveBest(S.ti,tot);
+ var msg=tot>=36?"ممتاز! 🌟 أنت جاهز للاختبار":tot>=28?"جيد جدًا 👏 راجع الأخطاء الملونة بالأحمر":"راجع الإجابات الصحيحة (الدائرة الخضراء) وأعد المحاولة 💪";
+ $("#res").innerHTML='<div class="card result"><h2>Your score: '+tot+' / 40</h2><div class="ar">'+msg+'</div><table class="rt"><tr><td>LISTENING</td><td>'+l+' / 10</td></tr><tr><td>GRM/VCB</td><td>'+g+' / 10</td></tr><tr><td>READING</td><td>'+r+' / 10</td></tr><tr><td>WRITING</td><td>'+w+' / 10</td></tr><tr><td><b>TOTAL</b></td><td>'+tot+' / 40</td></tr></table><div class="ar" style="font-size:13px;color:#555">🟢 الإجابة الصحيحة • 🔴 إجابتك الخاطئة • تظهر الآن نصوص الاستماع والتلميحات والإجابات النموذجية. إجابات Reading 2 تُصحَّح بالكلمات المفتاحية — إذا كانت إجابتك صحيحة بمعناها اعتبرها صحيحة. درجة الكتابة من قائمة التحقق ويمكن لولي الأمر أو المعلم مراجعتها.</div></div>';
+ $("#mk").textContent="🔄 Try again";
+ document.querySelectorAll(".model").forEach(function(m){m.style.display="block"});
+ $("#res").scrollIntoView({behavior:"smooth"});
+}
+home();
+</script>
+</body>
+</html>
