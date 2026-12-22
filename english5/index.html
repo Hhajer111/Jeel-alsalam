@@ -315,7 +315,19 @@ function loadV(){var v=speechSynthesis.getVoices().filter(function(x){return /^e
  var mal=pool.filter(function(x){return /male|man|daniel|alex|fred|george|ryan|david|mark|oliver|arthur|thomas|rishi/i.test(x.name)&&!/female/i.test(x.name)});
  VO=[mal[0]||pool[0]||null, fem[0]||pool[1]||pool[0]||null];}
 if(window.speechSynthesis){loadV();speechSynthesis.onvoiceschanged=loadV}
-var playing=null;
+var playing=null,AEL=null;
+function play(id,btn){
+ if(window.speechSynthesis)speechSynthesis.cancel();
+ if(AEL){AEL.pause();AEL=null}
+ if(playing===btn){playing=null;btn.classList.remove("stop");btn.textContent=btn.dataset.l;return}
+ if(playing){playing.classList.remove("stop");playing.textContent=playing.dataset.l}
+ var src="audio/"+S.ti+"_"+(id=="l2"?"l2":"l1_"+id.slice(2))+".mp3";
+ var a=new Audio(src);AEL=a;playing=btn;btn.classList.add("stop");btn.textContent="■ Stop";
+ var done=function(){if(AEL===a){AEL=null;playing=null;btn.classList.remove("stop");btn.textContent=btn.dataset.l}};
+ a.onended=done;
+ a.onerror=function(){if(AEL!==a)return;AEL=null;playing=null;btn.classList.remove("stop");btn.textContent=btn.dataset.l;speak(AUD[id],btn)};
+ a.play().catch(function(){});
+}
 function speak(lines,btn){
  if(!window.speechSynthesis){alert("Sorry, your browser can't read the audio. جرّب متصفح Chrome أو Safari.");return}
  speechSynthesis.cancel();
@@ -332,12 +344,12 @@ function speak(lines,btn){
   speechSynthesis.speak(u);}
  next();
 }
-function pbtn(id,label){return '<button class="play" data-l="'+label+'" onclick="speak(AUD[\''+id+'\'],this)">'+label+'</button>'}
+function pbtn(id,label){return '<button class="play" data-l="'+label+'" onclick="play(\''+id+'\',this)">'+label+'</button>'}
 var AUD={};
 
 // ---------- home ----------
 function home(){
- if(window.speechSynthesis)speechSynthesis.cancel();playing=null;
+ if(window.speechSynthesis)speechSynthesis.cancel();if(AEL){AEL.pause();AEL=null}playing=null;
  var b=best(),h='<div class="top"><div style="font-size:30px">🌊📚🌊</div><h1>ضفاف الإنجليزي للصف الخامس</h1><p>Grade 5 English – Final Exam Revision (Semester One)</p><p class="ar" style="font-size:13px">نماذج مراجعة بنفس تنسيق الاختبار النهائي: ٤ أقسام × ١٠ درجات = ٤٠ درجة</p></div><div class="wrap">';
  h+='<div class="card"><div class="tests">';
  TESTS.forEach(function(t,i){h+='<div class="tbtn" onclick="openTest('+i+')"><b>📝 '+t.name+'</b><small>'+t.sub+'</small><small>Listening • Vocabulary & Grammar • Reading • Writing</small>'+(b[i]!=null?'<div class="best">Best score: '+b[i]+' / 40</div>':'')+'</div>'});
