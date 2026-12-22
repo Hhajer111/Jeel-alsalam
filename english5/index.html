@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grade 5 English – Final Exam Revision</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e9eef3;font-family:Verdana,Tahoma,Arial,sans-serif;color:#111;font-size:15px}
+.ar{direction:rtl;font-family:Tahoma,Arial,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:12px}
+.top{background:linear-gradient(120deg,#0b4f8a,#1d7fc4);color:#fff;border-radius:0 0 22px 22px;padding:18px 16px 22px;text-align:center}
+.top h1{margin:4px 0;font-size:22px}.top p{margin:4px 0;opacity:.95}
+.card{background:#fff;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.tests{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.tbtn{background:#fff;border:2px solid #cfdbe7;border-radius:14px;padding:14px;cursor:pointer;text-align:left}
+.tbtn:hover{border-color:#1d7fc4}.tbtn b{font-size:17px;color:#0b4f8a}.tbtn small{display:block;color:#555;margin-top:4px}
+.tbtn .best{margin-top:8px;font-size:13px;color:#1a7f37;font-weight:bold}
+details summary{cursor:pointer;font-weight:bold;color:#0b4f8a}
+.guide li{margin:6px 0;line-height:1.7}
+/* exam paper */
+.paper{background:#fff;border:1px solid #bbb;padding:18px 18px 26px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.phead{display:flex;justify-content:space-between;font-size:10px;font-weight:bold;border-bottom:3px solid #000;padding-bottom:3px;margin-bottom:12px}
+.stitle{display:flex;justify-content:space-between;font-weight:bold;font-size:14px;margin-bottom:8px}
+.instr{font-style:italic;font-size:13px;line-height:1.6;margin:6px 0 4px}
+.arh{direction:rtl;font-size:12.5px;color:#0b6b3a;background:#eefaf2;border-radius:8px;padding:5px 9px;margin:4px 0 10px;font-family:Tahoma,Arial}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.pic{border:1.5px solid #000;position:relative;min-height:92px;display:flex;align-items:center;justify-content:center;font-size:44px;background:#fff}
+.pic .lt{position:absolute;top:0;left:0;font-size:12px;font-weight:bold;border-right:1.5px solid #000;border-bottom:1.5px solid #000;padding:1px 6px;background:#fff}
+.grid{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+.grid th{font-weight:bold;padding:5px 2px}.grid td{text-align:center;padding:7px 2px}
+.grid td:first-child,.grid th:first-child{text-align:left;font-weight:bold;width:52px}
+.bub{display:inline-block;width:24px;height:16px;border:2px solid #000;border-radius:50%;cursor:pointer;vertical-align:middle;background:#fff}
+.bub.on{background:#111}
+.bub.ok{background:#1a9b4b;border-color:#1a9b4b}.bub.bad{background:#d93025;border-color:#d93025}.bub.should{box-shadow:0 0 0 3px #1a9b4b}
+.q{margin:12px 0}.q .qt{display:flex;gap:6px}.q .num{font-weight:bold;min-width:26px}
+.opts{display:flex;flex-wrap:wrap;gap:6px 26px;margin:8px 0 0 30px}
+.opt{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px}
+.gr{margin:14px 0;line-height:2.1}.gr .ib{display:inline-flex;align-items:center;gap:4px;font-weight:bold;margin:0 3px;cursor:pointer}
+.play{background:#0b4f8a;color:#fff;border:0;border-radius:20px;padding:7px 14px;font-size:13px;cursor:pointer;margin:3px 4px 3px 0;font-family:inherit}
+.play.stop{background:#777}
+.plays{margin:8px 0}
+.text{border:1px solid #000;padding:8px;font-size:13px;line-height:1.55}
+.r1t td{border:1px solid #000;vertical-align:middle}.r1t .bub{width:19px;height:14px}
+.r1t td{padding:6px 1px}.r1t td.tx{text-align:left;font-size:12.5px;line-height:1.5;padding:6px}
+.passage{border:1.5px solid #000;padding:10px 12px;font-size:13.5px;line-height:1.75;margin:8px 0}
+.tf td{border:1px solid #000;padding:7px 4px}.grid.tf td.st{text-align:left;font-size:13px;width:auto;font-weight:normal}.tf td:not(.st){width:62px}
+.wbox{border:1.5px solid #000;padding:10px 12px;margin:8px 0;font-size:14px}
+.wbox ul{margin:6px 0 0;padding-left:22px}
+textarea{width:100%;min-height:170px;font-family:inherit;font-size:15px;line-height:30px;border:1px solid #999;padding:6px 8px;background:repeating-linear-gradient(#fff,#fff 29px,#cfd8e3 30px);resize:vertical}
+.wc{font-size:13px;font-weight:bold;margin:4px 0}.wc.ok{color:#1a7f37}.wc.no{color:#c0392b}
+.chk{direction:rtl;font-family:Tahoma,Arial;font-size:13.5px;background:#f6f8fb;border-radius:10px;padding:8px 12px;margin-top:8px}
+.chk label{display:block;margin:5px 0}
+.model{display:none;background:#fff8e1;border:1px dashed #e0a800;border-radius:10px;padding:10px 12px;margin-top:8px;white-space:pre-wrap;line-height:1.7;font-size:14px}
+.score{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:12px;font-weight:bold;font-size:12px}
+.sbox{border:1.5px solid #000;width:58px;text-align:center}.sbox div{height:30px;line-height:30px;font-size:16px}.sbox div+div{border-top:1.5px solid #000}
+.bar{position:sticky;bottom:0;background:#fff;border-top:1px solid #ccd;padding:10px;display:flex;gap:8px;justify-content:center;z-index:5}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-size:15px;font-weight:bold;cursor:pointer;font-family:inherit}
+.btn.p{background:#1a9b4b;color:#fff}.btn.s{background:#e3e9f0;color:#0b4f8a}
+.result{text-align:center}.result h2{margin:6px 0;color:#0b4f8a}
+.rt{border-collapse:collapse;margin:10px auto;font-size:14px}.rt td{border:1.5px solid #000;padding:8px 14px}.rt td:last-child{text-align:center;font-weight:bold;min-width:70px}
+.hint{display:none;direction:rtl;font-family:Tahoma,Arial;font-size:12.5px;color:#7a4b00;background:#fff4dc;border-radius:8px;padding:3px 8px;margin:4px 0 0 30px}
+.marked .hint{display:inline-block}
+.trans{display:none;margin-top:8px;font-size:13px;line-height:1.7;background:#f3f7ff;border-radius:10px;padding:8px 12px}
+.marked .trans{display:block}
+.trans b{color:#0b4f8a}
+.foot{text-align:center;color:#666;font-size:12px;margin:20px 0}
+@media(max-width:520px){.pic{font-size:34px;min-height:74px}.opts{margin-left:6px;gap:6px 16px}.paper{padding:12px 10px 20px}.grid td{padding:6px 0}.bub{width:21px;height:15px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var TESTS = [
+// ================= TEST 1 =================
+{
+ name:"Practice Test 1", sub:"Based on the 2025/2026 morning exam",
+ l1:{topic:"activities", pics:["🍕👩‍👧","🔧🚗","🏃🏁","📖🌙","💻👧","🤹"],
+  d:[
+   {s:[["A","What are you doing, Salma?"],["B","I'm practising for the talent show. I can throw three balls in the air and catch them!"],["A","Wow! You are great at juggling."]],a:5},
+   {s:[["A","Mum, can I help you in the kitchen?"],["B","Yes, please. Put the cheese and the tomatoes on the pizza."],["A","I love making pizza!"]],a:0},
+   {s:[["A","Did you run in the school race yesterday?"],["B","Yes, I did. I was the fastest. I won the race!"]],a:2},
+   {s:[["A","What are you doing on the computer, Huda?"],["B","I'm sending an email to my cousin in Salalah."]],a:4},
+   {s:[["A","Oh no! My toy car is broken."],["B","Don't worry. Give it to me. I'm good at fixing toys."]],a:1}
+  ]},
+ l2:{intro:"a dialogue between <b><i>Hilal and Sultan</i></b> about <b><i>shopping</i></b>",
+  s:[["A","Hi Sultan! Where are you going?"],["B","Hi Hilal. I'm going to the mall. It's my sister's birthday tomorrow and I'm looking for a gift for her."],["A","What do you want to buy?"],["B","I want to buy a necklace from the jeweller's. She loves necklaces."],["A","How much is the necklace?"],["B","It costs seven rials, but I only have five rials."],["A","Oh! So what can you buy?"],["B","I can buy a teddy bear. It's only three rials. She likes teddy bears too."],["A","Good idea! After shopping, let's have ice-cream."],["B","Great! I love ice-cream."]],
+  q:[{q:"Sultan is looking for a __________ for his sister.",o:["cake","dress","gift"],a:2},
+     {q:"He wants to buy a necklace from the __________.",o:["gift shop","jeweller's","phone shop"],a:1},
+     {q:"The necklace costs __________ rials.",o:["five","nine","seven"],a:2},
+     {q:"Sultan bought a _________ for his sister.",o:["book","dress","teddy bear"],a:2},
+     {q:"After shopping, Sultan and Hilal plan to have __________.",o:["ice-cream","coffee","tea"],a:0}]},
+ voc:{p:["💇‍♀️","🧪","⌨️","🛰️","🎁"],w:["keyboard","experiment","hair","satellite","phone","gift"],a:[2,1,0,3,5]},
+ gr:[{b:"I am good",o:["at","to"],e:"making pizza.",a:0,h:"good at + verb-ing"},
+     {b:"Ten years ago, I",o:["don't","didn't"],e:"have a computer.",a:1,h:"Ten years ago = الماضي → didn't"},
+     {b:"That is the CD player",o:["who","which"],e:"my brother wants.",a:1,h:"which للأشياء، who للأشخاص"},
+     {b:"",o:["How","Where"],e:"much is the ball? It's three rials.",a:0,h:"How much? للسؤال عن السعر"},
+     {b:"My friend is",o:["shorter","shortest"],e:"than me.",a:0,h:"than → صيغة المقارنة -er"}],
+ r1:{p:["🤹‍♀️","🎂🍓","🥩🍗","🧑‍🚀🏛️","⚽🧢"],
+  t:["Fatma is confident. She's great at juggling and always practises it before the talent show starts.",
+     "Ali is baking a cake with chocolate and strawberries. He is decorating it with cream and fruit.",
+     "Muna went to the butcher's. She bought one chicken and one kilo of fresh meat.",
+     "We are visiting a space museum. There is a big spacesuit behind the glass display.",
+     "I bought a football and a red cap from the gift shop near the corner."],a:[0,1,2,3,4],shuffle:true},
+ r2:{t:"Last Sunday, Ali went to the mall with his brother because their father was at work. They wanted to buy a new bag for school. After visiting two shops, Ali didn't find his phone. He searched in his pockets, but it wasn't there. He was very worried. Ali and his brother went back to the second shop and asked the shopkeeper. The man smiled and said, \"Yes! A customer found it and gave it to me.\" Ali was so happy and thanked the man many times. He learned to be more careful with his things. After that, Ali kept his phone in his bag. It was a day he won't forget.",
+  s:[["Ali went to the mall with his father.",false],["Ali lost his phone after visiting two shops.",true],["A customer gave the phone to the shopkeeper.",true],["Ali left the mall without finding his phone.",false],["Ali decided to keep his phone in his bag next time.",true]]},
+ w1:{topic:"My Favourite School Subject",q:["What subject do you enjoy?","Why is it your favourite?"],
+  m:"My favourite school subject is Science. I enjoy it very much because it is interesting and fun. In Science lessons, we do experiments in the lab and we learn about plants, animals and space. My Science teacher is kind and helpful. She explains the lessons clearly. I want to be a scientist when I grow up."},
+ w2:{sit:"You are planning to celebrate your birthday party next week. You want to invite your friend Sami / Samia to your party. Write an email to invite him / her.",q:["When is the party?","Where is the party?","What time does it start?","What will you do at the party?"],
+  m:"Dear Sami,\nHow are you? I hope you are fine. I am writing to invite you to my birthday party. The party is next Thursday at my house in Nizwa. It starts at 5 o'clock in the afternoon. We will eat cake and pizza, play games and watch a funny film. Please come!\nSee you soon,\nRakan"}
+},
+// ================= TEST 2 =================
+{
+ name:"Practice Test 2", sub:"Based on the 2025/2026 afternoon exam",
+ l1:{topic:"shopping", pics:["💊","🐟","👟","🥕🍎","🥩","🧸"],
+  d:[
+   {s:[["A","I have a headache. Where can I buy some medicine?"],["B","Go to the pharmacy next to the bank."]],a:0},
+   {s:[["A","Good morning. I'd like two kilos of carrots and some apples, please."],["B","Here you are. That's two rials."]],a:3},
+   {s:[["A","These trainers are too small for me."],["B","Let's try a bigger size. This shop has lots of shoes."]],a:2},
+   {s:[["A","Mum wants fresh fish for lunch."],["B","OK. Let's go to the fishmonger's near the beach."]],a:1},
+   {s:[["A","I want to buy a present for my little brother."],["B","Let's go to the toy shop. He loves teddy bears and cars."]],a:5}
+  ]},
+ l2:{intro:"a dialogue between <b><i>Ali and Fatima</i></b> about visiting the <b><i>Space Museum</i></b>",
+  s:[["A","Hi Fatima. Where were you last week?"],["B","Hi Ali. Last week, I went on the school trip to the Space Museum."],["A","Really? What did you see there?"],["B","I saw a real spacesuit and a very big rocket."],["A","Did you learn anything new?"],["B","Yes! Astronauts don't sleep in beds. They sleep in sleeping bags on the walls!"],["A","That's amazing. When does the museum open?"],["B","It opens from 9 am to 5 pm every day."],["A","Is it expensive?"],["B","No. The ticket price for students is only one rial."]],
+  q:[{q:"Fatima went on the school trip to the Space Museum __________.",o:["last week","yesterday","last month"],a:0},
+     {q:"At the museum, she saw a spacesuit and __________.",o:["planets","stars","a rocket"],a:2},
+     {q:"Astronauts sleep in __________.",o:["small beds","floating rooms","sleeping bags"],a:2},
+     {q:"The museum opens from 9 am to __________.",o:["3 pm","5 pm","8 pm"],a:1},
+     {q:"The ticket price for students is __________.",o:["one rial","two rials","free"],a:0}]},
+ voc:{p:["🤖","🚀","🧑‍🚀","🪐","⌨️"],w:["an astronaut","a robot","a keyboard","a rocket","a planet","a wallet"],a:[1,3,0,4,2]},
+ gr:[{b:"Raya is shorter",o:["the","than"],e:"her sister.",a:1,h:"shorter + than"},
+     {b:"Ahmed",o:["wrote","writes"],e:"the story last week.",a:0,h:"last week → الماضي wrote"},
+     {b:"I watched a film",o:["who","which"],e:"was about the lion king.",a:1,h:"film شيء → which"},
+     {b:"Salim is",o:["good at","good to"],e:"juggling balls.",a:0,h:"good at + verb-ing"},
+     {b:"",o:["Did","Does"],e:"Maryam visit you yesterday?",a:0,h:"yesterday → Did"}],
+ r1:{p:["💊🤒","🍽️🎉","🛰️🌍","🐟🦐","📚🌙"],
+  t:["Fatima was sick yesterday. She didn't go to the hospital because her mother went to the pharmacy and bought her some medicine.",
+     "My aunt had a big dinner party. We sat at a long table with lots of delicious food.",
+     "Satellites go around the Earth every day and send important information about the weather.",
+     "Ahmed works as a fishmonger. He works in a supermarket near his house. He sells different kinds of fish and seafood.",
+     "I have an exam tomorrow, so I am spending a long time studying. Sometimes I stay up late with my books."],a:[0,1,2,3,4],shuffle:true},
+ r2:{t:"Last month, Ahmed went on an amazing trip with his family. They visited the Children's Discovery Museum! It was very noisy and fun. First, they went to a big room with lots of colourful blocks. Ahmed helped his little brother to build a tower. The tower was very tall. Then, they visited the Science Corner. Ahmed pressed a button and watched a small robot drawing a picture. Before they left, Ahmed's little sister bought a small, shiny pencil from the gift shop. His brother bought a toy bus. They were very happy about the cool things they saw and did at the museum.",
+  s:[["The family visited the Dinosaur Discovery Museum.",false],["The museum they visited was quiet.",false],["The first place they visited was the big room.",true],["Ahmed pressed a button to make the robot draw a picture.",true],["Ahmed's little brother bought a small, shiny pencil.",false]]},
+ w1:{topic:"My Favourite Food",q:["What is the food you like?","Where do you get it from?","Who do you like to eat it with?"],
+  m:"My favourite food is chicken majboos. It is a traditional Omani dish with rice, chicken and spices. My mother cooks it at home every Friday. Sometimes we buy it from a restaurant near our house. I like to eat it with my family because we sit together and talk. It is delicious and healthy."},
+ w2:{sit:"Your friend Hamza / Salwa wants some information about your visit to the sports shop. Write an email to tell him / her about the shop that you visited.",q:["Where is the shop?","What did you buy?","Why do you like it?"],
+  m:"Dear Hamza,\nHow are you? Last weekend, I visited a new sports shop. It is in the big mall in Muscat, next to the toy shop. I bought a new football and a blue helmet for my bike. I like this shop because it is big and the prices are cheap. The shopkeeper was friendly too.\nBest wishes,\nRakan"}
+},
+// ================= TEST 3 =================
+{
+ name:"Practice Test 3", sub:"Based on the 2025/2026 second-session exam",
+ l1:{topic:"hobbies", pics:["🎂","🧪","🔢","🏀","🧸🔧","🔤✏️"],
+  d:[
+   {s:[["A","What's your hobby, Nasser?"],["B","I love science. I do experiments with my dad at the weekend."]],a:1},
+   {s:[["A","Can you spell the word 'beautiful'?"],["B","Yes! B-E-A-U-T-I-F-U-L. I'm great at spelling."]],a:5},
+   {s:[["A","Look at this delicious cake!"],["B","Thank you. I baked it for my mum's birthday."]],a:0},
+   {s:[["A","Are you good at throwing a ball?"],["B","Yes, I am. I play basketball every afternoon."]],a:3},
+   {s:[["A","How many stars are on this card?"],["B","Let me count. One, two, three... There are twenty stars."]],a:2}
+  ]},
+ l2:{intro:"a dialogue between <b><i>Tom and David</i></b>",
+  s:[["A","Hi David. You look happy today!"],["B","Hi Tom. Yes! My dad gave me some money. I want to buy a tablet."],["A","Where are you going to buy it?"],["B","In the mall. There's a big phone shop there."],["A","When will you go?"],["B","After lunch. My brother is going with me."],["A","Can I come too? I want to buy a phone case."],["B","Sure! See you after lunch."]],
+  q:[{q:"What does David want to buy?",o:["Tablet","Mobile phone","Laptop"],a:0},
+     {q:"Where is David going to buy it?",o:["In the mall","At the supermarket","At school"],a:0},
+     {q:"When will David go to the shop?",o:["Before lunch","After lunch","In the night"],a:1},
+     {q:"Who is going to the shop with David?",o:["His father","His brother","Tom's sister"],a:1},
+     {q:"What does Tom want to buy from the shop?",o:["Phone case","Camera","Printer"],a:0}]},
+ voc:{p:["⌨️","☀️🪐","⛑️","💍","🖱️"],w:["wallet","keyboard","solar system","helmet","jewellery","mouse"],a:[1,2,3,4,5]},
+ gr:[{b:"He",o:["has","have"],e:"got five brothers.",a:0,h:"He/She/It → has got"},
+     {b:"She will",o:["call","called"],e:"you later.",a:0,h:"will + الفعل الأساسي"},
+     {b:"My brother Sami is the",o:["taller","tallest"],e:"in the family.",a:1,h:"the + -est للتفضيل"},
+     {b:"The phone",o:["who","which"],e:"I bought yesterday is expensive.",a:1,h:"phone شيء → which"},
+     {b:"Last summer, I",o:["visit","visited"],e:"Salalah with my family.",a:1,h:"Last summer → الماضي"}],
+ r1:{p:["🧒🏃‍♂️🏆","📮✉️","👴📞","🔭⭐","🛍️💰"],
+  t:["Khalid is very fast. He won the race at school and got a big gold cup.",
+     "In the past, my grandfather posted letters to his friends. Now we send emails.",
+     "My grandpa is calling me on his old telephone. He wants to tell me a story.",
+     "At night, Maha looks at the stars and the Moon with her new telescope.",
+     "Sara saved her pocket money for three months. Today she is spending it at the mall."],a:[0,1,2,3,4],shuffle:true},
+ r2:{t:"My name is Salim. I am eleven years old. My best friend is Yousef. He is taller than me and he has short, curly hair. Yousef is very hard-working and kind. He always helps me with Maths because he is great at counting. I help him with English because I'm good at spelling. Last Saturday, we went to the park together. We played football and we ate sandwiches. Yousef's little sister came with us. She was shy at first, but then she played with us. Next week, we will visit the Science Museum.",
+  s:[["Yousef is shorter than Salim.",false],["Yousef has curly hair.",true],["Salim helps Yousef with Maths.",false],["They went to the park last Saturday.",true],["Yousef's sister was confident at first.",false]]},
+ w1:{topic:"My Favourite Friend",q:["What is his / her name?","What does he / she look like?","What is he / she like?","What do you do together?"],
+  m:"My favourite friend is Ahmed. He is eleven years old. He is tall and he has short, dark hair. Ahmed is very kind, polite and hard-working. He is good at drawing and he is great at football. We go to the same school. We play football together every afternoon and we study together for exams."},
+ w2:{sit:"Your friend wants some information about your hobbies. Write an email to tell him / her about the hobbies you did in the holiday.",q:["What are your hobbies?","When and where did you do them?","Why do you like them?"],
+  m:"Dear Ali,\nHow are you? I want to tell you about my holiday. I did many hobbies. I played football with my cousins every evening in the park. I also baked a chocolate cake with my mum. It was delicious! I like these hobbies because they are fun and I can do them with my family.\nYour friend,\nRakan"}
+},
+// ================= TEST 4 =================
+{
+ name:"Practice Test 4", sub:"New test – all units",
+ l1:{topic:"then and now", pics:["📮✉️","📧💻","☎️👴","🖊️✍️","👟🎀","🥪"],
+  d:[
+   {s:[["A","Grandma, how did you talk to your friends in the past?"],["B","We didn't have mobile phones. I called them on the telephone at home."]],a:2},
+   {s:[["A","Where are you going, Dad?"],["B","To the post office. I want to post a letter to my brother."]],a:0},
+   {s:[["A","Can you help me? I can't tie my shoelace."],["B","Of course. Look, it's easy."]],a:4},
+   {s:[["A","I'm hungry!"],["B","Me too. Let's make a cheese sandwich."]],a:5},
+   {s:[["A","Did you write a letter to your teacher?"],["B","No, I sent her an email on my computer."]],a:1}
+  ]},
+ l2:{intro:"a dialogue between <b><i>Maha and her grandmother</i></b> about <b><i>life in the past</i></b>",
+  s:[["A","Grandma, what was life like when you were ten years old?"],["B","It was very different, Maha. We didn't have computers or tablets."],["A","How did you go to school?"],["B","I walked to school with my sister. It was two kilometres away."],["A","What did you do after school?"],["B","I helped my mother. Then I played with my friends outside."],["A","Could you swim?"],["B","No, I couldn't swim, but I could ride a bike."]],
+  q:[{q:"When Grandma was young, they didn't have __________.",o:["books","computers","bikes"],a:1},
+     {q:"Grandma went to school __________.",o:["by bus","by car","on foot"],a:2},
+     {q:"She went to school with her __________.",o:["sister","brother","mother"],a:0},
+     {q:"After school, she helped her __________.",o:["father","teacher","mother"],a:2},
+     {q:"Grandma could __________.",o:["swim","ride a bike","use a computer"],a:1}]},
+ voc:{p:["📱","💿","🖱️","☎️","✉️"],w:["mobile phone","telescope","CD player","mouse","telephone","letter"],a:[0,2,3,4,5]},
+ gr:[{b:"When I was five, I",o:["can't","couldn't"],e:"read.",a:1,h:"When I was five = الماضي → couldn't"},
+     {b:"Yesterday, we",o:["go","went"],e:"to the beach.",a:1,h:"Yesterday → went"},
+     {b:"She",o:["brush","brushes"],e:"her teeth before she goes to bed.",a:1,h:"She → يضاف s/es"},
+     {b:"This box is",o:["bigger","more big"],e:"than that box.",a:0,h:"big → bigger"},
+     {b:"I",o:["will","won't"],e:"go to school on Friday. It's the weekend.",a:1,h:"الجمعة عطلة → won't"}],
+ r1:{p:["🙈","😎🎤","😴🛋️","🧹🧺","🤗🎁"],
+  t:["Laila doesn't like talking to new people. She is very shy.",
+     "Hamad is singing in front of the whole school. He is very confident.",
+     "My brother is lazy. He sleeps on the sofa all day and doesn't help at home.",
+     "Noor is very tidy. She puts all her clothes and toys in the right place.",
+     "Salem is kind. He gave his little cousin a present and a big hug."],a:[0,1,2,3,4],shuffle:true},
+ r2:{t:"Fifty years ago, life in Oman was very different. My grandfather didn't have a mobile phone or a computer. When he wanted to talk to his friends in another city, he wrote a letter and posted it. The letter took two weeks to arrive! He listened to the radio every evening with his family. There wasn't any television in his village. He walked to school every day because there weren't any buses. Today, I send emails and I can call my cousins on my tablet. I think life is easier now, but my grandfather says life was happier then.",
+  s:[["The grandfather had a computer fifty years ago.",false],["His letters took two weeks to arrive.",true],["He watched television every evening.",false],["He went to school on foot.",true],["The grandfather thinks life is happier now.",false]]},
+ w1:{topic:"Describe a Member of Your Family",q:["Who is he / she?","What does he / she look like?","What is he / she like?","What is he / she good at?"],
+  m:"I want to describe my uncle Saif. He is thirty years old. He is tall and he has short, dark hair and a beard. My uncle is very kind and friendly. He always tells us funny stories. He is hard-working and he is great at fixing cars. I love visiting him every weekend."},
+ w2:{sit:"Your friend Mazin / Muna is going to visit Oman. Write an email to tell him / her about a shopping trip you will go on together.",q:["Where will you go?","What shops will you visit?","What will you buy?"],
+  m:"Dear Mazin,\nI am happy that you will visit Oman next month! We will go to Muttrah Souq in Muscat. We will visit the jeweller's, the gift shop and the spice shops. You can buy a silver ring for your mother and I will buy a toy car for my brother. Then we will eat ice-cream by the sea.\nSee you soon,\nRakan"}
+},
+// ================= TEST 5 =================
+{
+ name:"Practice Test 5", sub:"New test – all units",
+ l1:{topic:"space", pics:["🚀","🔭","🌙","🛰️","🧑‍🚀","☄️"],
+  d:[
+   {s:[["A","Look at the sky! What's that bright light with a long tail?"],["B","It's a comet! It's moving very fast."]],a:5},
+   {s:[["A","What do you want to be in the future?"],["B","I want to be an astronaut and walk on the Moon."]],a:4},
+   {s:[["A","Can I look at the planets with your telescope?"],["B","Sure. Look, you can see Saturn!"]],a:1},
+   {s:[["A","How does the TV get pictures from far away?"],["B","A satellite goes around the Earth and sends them."]],a:3},
+   {s:[["A","What's on the news today?"],["B","A big rocket will go into space tomorrow at ten o'clock."]],a:0}
+  ]},
+ l2:{intro:"a dialogue between <b><i>Khalid and Amal</i></b> about <b><i>a trip to the planetarium</i></b>",
+  s:[["A","Amal, will you come to the planetarium with us on Thursday?"],["B","I'd love to! How far is it?"],["A","It's about thirty kilometres from here. We'll go by bus."],["B","How much is the ticket?"],["A","It's two rials for children."],["B","What will we see there?"],["A","We'll watch a film about the solar system and the Sun."],["B","Great! I won't forget my camera."]],
+  q:[{q:"They will go to the planetarium on __________.",o:["Tuesday","Thursday","Friday"],a:1},
+     {q:"The planetarium is about __________ kilometres away.",o:["thirteen","thirty","three"],a:1},
+     {q:"They will go there by __________.",o:["bus","car","taxi"],a:0},
+     {q:"The ticket for children costs __________.",o:["one rial","two rials","five rials"],a:1},
+     {q:"Amal won't forget her __________.",o:["bag","camera","phone"],a:1}]},
+ voc:{p:["☀️","🌍","⭐","🪐","🚀"],w:["Sun","Earth","star","planet","rocket","comet"],a:[0,1,2,3,4]},
+ gr:[{b:"",o:["How","What"],e:"far is the Moon from the Earth?",a:0,h:"How far? للمسافة"},
+     {b:"",o:["How many","How much"],e:"planets are there in the solar system?",a:0,h:"How many + جمع يُعد"},
+     {b:"In the future, people",o:["will","did"],e:"live on Mars.",a:0,h:"In the future → will"},
+     {b:"Jupiter is the",o:["bigger","biggest"],e:"planet in the solar system.",a:1,h:"the + -est"},
+     {b:"Ten thousand is",o:["10,000","100,000"],e:"",a:0,h:"ten thousand = 10,000"}],
+ r1:{p:["🥕🍎","💍","⚽🏸","💊","🧸🚂"],
+  t:["You can buy fresh carrots, apples and oranges at this shop.",
+     "Mum bought a beautiful gold ring and a necklace from this shop.",
+     "Ahmed needs a new football and a racket. He is going to this shop.",
+     "I have a cold. Dad is buying some medicine for me from this shop.",
+     "My little sister wants a teddy bear and a toy train for her birthday."],a:[0,1,2,3,4],shuffle:true},
+ r2:{t:"Saturn is the sixth planet from the Sun. It is the second biggest planet in our solar system. Jupiter is bigger than Saturn. Saturn has beautiful rings around it. The rings are made of ice and rock. Saturn is very far from the Earth, so we can't see the rings without a telescope. A day on Saturn is about ten hours long, but a year on Saturn is about thirty Earth years! Scientists sent a spaceship called Cassini to Saturn. It took photos of the planet for thirteen years.",
+  s:[["Saturn is the biggest planet in the solar system.",false],["Saturn's rings are made of ice and rock.",true],["We can see Saturn's rings without a telescope.",false],["A day on Saturn is shorter than a day on Earth.",true],["Cassini took photos of Saturn for thirty years.",false]]},
+ w1:{topic:"A Place I Want to Visit in Space",q:["Where do you want to go?","How will you go there?","What will you see and do?"],
+  m:"I want to visit the Moon. I will go there in a big rocket with other astronauts. I will wear a white spacesuit and a helmet. On the Moon, I will walk and jump because it is easy there. I will see the Earth from far away. It will look like a small blue ball. I will take many photos."},
+ w2:{sit:"You went to the Space Museum with your class last week. Write an email to your friend Yaqoob / Shahad to tell him / her about the trip.",q:["When did you go?","What did you see?","What did you like most?"],
+  m:"Dear Yaqoob,\nHow are you? Last Tuesday, I went to the Space Museum with my class. We saw a real spacesuit, a rocket and a big model of the solar system. We also watched a short film about astronauts. I liked the telescope most because I saw the Moon very clearly. It was a great day!\nBest wishes,\nRakan"}
+},
+// ================= TEST 6 =================
+{
+ name:"Practice Test 6", sub:"New test – all units",
+ l1:{topic:"people", pics:["👩‍🦱","🧔","👱‍♀️","👨‍🦲🥸","👧🏻💇‍♀️","👴"],
+  d:[
+   {s:[["A","Who's your new teacher?"],["B","Miss Laila. She has long, curly, dark hair."]],a:0},
+   {s:[["A","Is that your uncle?"],["B","Yes. He's the man with the big black beard."]],a:1},
+   {s:[["A","Which girl is your cousin?"],["B","The girl with long, straight, fair hair."]],a:2},
+   {s:[["A","What does your grandpa look like?"],["B","He's old and he has white hair. He's very kind."]],a:5},
+   {s:[["A","I went to the hairdresser's yesterday."],["B","Wow! Your hair is short now. It looks nice."]],a:4}
+  ]},
+ l2:{intro:"a dialogue between <b><i>Saud and Mona</i></b> about <b><i>pocket money</i></b>",
+  s:[["A","Mona, do you get pocket money?"],["B","Yes. My dad gives me three rials every week."],["A","What do you do with it?"],["B","I spend one rial and I save two rials in my money box."],["A","Why do you save money?"],["B","I want to buy a new bike. It costs forty rials."],["A","That's a lot! Where will you buy it?"],["B","From the sports shop next to the corner shop."]],
+  q:[{q:"Mona gets __________ rials every week.",o:["two","three","four"],a:1},
+     {q:"She saves her money in a __________.",o:["purse","wallet","money box"],a:2},
+     {q:"Mona saves __________ rials every week.",o:["one","two","three"],a:1},
+     {q:"She wants to buy a new __________.",o:["bike","tablet","watch"],a:0},
+     {q:"The shop is next to the __________.",o:["pharmacy","corner shop","toy shop"],a:1}]},
+ voc:{p:["🥩","🐟","👛","🐷🪙","👟"],w:["butcher's","fishmonger's","purse","money box","shoe shop","kiosk"],a:[0,1,2,3,4]},
+ gr:[{b:"The pharmacy is the shop",o:["where","who"],e:"you buy medicine.",a:0,h:"where للأماكن"},
+     {b:"A fishmonger is a person",o:["which","who"],e:"sells fish.",a:1,h:"who للأشخاص"},
+     {b:"We",o:["have to","has to"],e:"wear a uniform at school.",a:0,h:"We → have to"},
+     {b:"She",o:["have to","has to"],e:"do her homework now.",a:1,h:"She → has to"},
+     {b:"",o:["After","Before"],e:"I eat, I wash my hands. (first wash, then eat)",a:1,h:"أغسل يدي أولًا ثم آكل → Before I eat"}],
+ r1:{p:["🎂🎈","🐟🎣","📖👧","🤹‍♂️🎪","💻👦"],
+  t:["It's Huda's birthday. There are lots of balloons and a big chocolate cake.",
+     "My father went fishing early in the morning and came back with ten fish.",
+     "Reem loves reading. She reads a story before she goes to bed every night.",
+     "At the talent show, Majid juggled five balls. Everyone clapped!",
+     "Faisal is using his computer to do his homework."],a:[0,1,2,3,4],shuffle:true},
+ r2:{t:"Hi, I'm Aisha. I go to the shops with my mum every Saturday. First, we go to the greengrocer's because Mum wants fresh vegetables and fruit. Then we go to the butcher's to buy meat. I don't like the butcher's because it's cold inside! After that, we visit the pharmacy next to the bank. Last week, I spent my pocket money at the gift shop. I bought a pink purse for my sister. It was only two rials. Next Saturday, I will buy a book from the bookshop.",
+  s:[["Aisha goes shopping with her mum every Friday.",false],["They go to the greengrocer's first.",true],["Aisha thinks the butcher's is warm.",false],["Aisha bought a purse for her sister.",true],["Next Saturday, Aisha will buy a toy.",false]]},
+ w1:{topic:"My Daily Routine",q:["What time do you get up?","What do you do before school?","What do you do after school?"],
+  m:"I get up at six o'clock every morning. Before I go to school, I wash my face, brush my teeth and pray. Then I eat breakfast with my family. I go to school by bus. After school, I have lunch and do my homework. In the evening, I play football with my friends. I go to bed at nine o'clock."},
+ w2:{sit:"Your friend Talal / Asma has a new tablet. Write an email to him / her about technology then and now.",q:["What did people use in the past?","What do people use now?","Which do you like more? Why?"],
+  m:"Dear Talal,\nCongratulations on your new tablet! Did you know that in the past people didn't have tablets? They posted letters and called on the telephone at home. Now we send emails and use mobile phones and computers. I like technology now more because it is fast and easy. But we have to use it carefully.\nYour friend,\nRakan"}
+}
+];
+
+</script>
+<script>
+var L="ABCDEF";
+var S=null; // current test state
+function $(s){return document.querySelector(s)}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function best(){try{return JSON.parse(localStorage.getItem("eng5best")||"{}")}catch(e){return{}}}
+function saveBest(i,v){try{var b=best();if(!(b[i]>=v)){b[i]=v;localStorage.setItem("eng5best",JSON.stringify(b))}}catch(e){}}
+// seeded shuffle
+function perm(n,seed){var a=[];for(var i=0;i<n;i++)a.push(i);var s=seed*9301+49297;for(var i=n-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor(s/233280*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+// ---------- speech ----------
+var VO=[];
+function loadV(){var v=speechSynthesis.getVoices().filter(function(x){return /^en/i.test(x.lang)});
+ var gb=v.filter(function(x){return /GB|UK/i.test(x.lang+x.name)});var pool=gb.length>=2?gb:v;
+ var fem=pool.filter(function(x){return /female|woman|samantha|karen|serena|kate|susan|zira|libby|sonia|moira|tessa|fiona|victoria/i.test(x.name)});
+ var mal=pool.filter(function(x){return /male|man|daniel|alex|fred|george|ryan|david|mark|oliver|arthur|thomas|rishi/i.test(x.name)&&!/female/i.test(x.name)});
+ VO=[mal[0]||pool[0]||null, fem[0]||pool[1]||pool[0]||null];}
+if(window.speechSynthesis){loadV();speechSynthesis.onvoiceschanged=loadV}
+var playing=null;
+function speak(lines,btn){
+ if(!window.speechSynthesis){alert("Sorry, your browser can't read the audio. جرّب متصفح Chrome أو Safari.");return}
+ speechSynthesis.cancel();
+ if(playing===btn){playing=null;btn.classList.remove("stop");btn.textContent=btn.dataset.l;return}
+ if(playing){playing.classList.remove("stop");playing.textContent=playing.dataset.l}
+ playing=btn;btn.classList.add("stop");btn.textContent="■ Stop";
+ var i=0;
+ function next(){ if(playing!==btn)return;
+  if(i>=lines.length){btn.classList.remove("stop");btn.textContent=btn.dataset.l;playing=null;return}
+  var ln=lines[i++];var u=new SpeechSynthesisUtterance(ln[1]);u.lang="en-GB";u.rate=.82;
+  var v=VO[ln[0]=="A"?0:1];if(v)u.voice=v;
+  if(!VO[0]||VO[0]===VO[1])u.pitch=ln[0]=="A"?0.8:1.35;
+  u.onend=function(){setTimeout(next,350)};u.onerror=function(){setTimeout(next,100)};
+  speechSynthesis.speak(u);}
+ next();
+}
+function pbtn(id,label){return '<button class="play" data-l="'+label+'" onclick="speak(AUD[\''+id+'\'],this)">'+label+'</button>'}
+var AUD={};
+
+// ---------- home ----------
+function home(){
+ if(window.speechSynthesis)speechSynthesis.cancel();playing=null;
+ var b=best(),h='<div class="top"><div style="font-size:30px">🌊📚🌊</div><h1>ضفاف الإنجليزي للصف الخامس</h1><p>Grade 5 English – Final Exam Revision (Semester One)</p><p class="ar" style="font-size:13px">نماذج مراجعة بنفس تنسيق الاختبار النهائي: ٤ أقسام × ١٠ درجات = ٤٠ درجة</p></div><div class="wrap">';
+ h+='<div class="card"><div class="tests">';
+ TESTS.forEach(function(t,i){h+='<div class="tbtn" onclick="openTest('+i+')"><b>📝 '+t.name+'</b><small>'+t.sub+'</small><small>Listening • Vocabulary & Grammar • Reading • Writing</small>'+(b[i]!=null?'<div class="best">Best score: '+b[i]+' / 40</div>':'')+'</div>'});
+ h+='</div></div>';
+ h+='<div class="card ar"><details><summary>📋 مواصفات الاختبار النهائي (اقرأها قبل البدء)</summary><ul class="guide">'+
+ '<li>مدة الاختبار <b>ساعة ونصف</b>، والدرجة الكلية <b>٤٠</b> موزعة على أربعة أقسام، لكل قسم ١٠ درجات.</li>'+
+ '<li>🎧 <b>الاستماع:</b> الجزء الأول ٥ حوارات قصيرة تطابقها مع ٦ صور (صورة زائدة). الجزء الثاني حوار واحد و٥ أسئلة بثلاثة خيارات. ركّز على: من؟ أين؟ متى؟ ماذا؟ كم السعر؟</li>'+
+ '<li>📚 <b>المفردات:</b> طابق ٥ صور مع الكلمات من بين ٦ كلمات.</li>'+
+ '<li>✏️ <b>القواعد:</b> ٥ جمل، اختر الإجابة الصحيحة من خيارين.</li>'+
+ '<li>📖 <b>القراءة:</b> الجزء الأول ٥ نصوص قصيرة تطابقها مع الصور. الجزء الثاني قطعة و٥ عبارات True / False — انتبه، تفصيل واحد يغيّر المعنى!</li>'+
+ '<li>📝 <b>الكتابة:</b> مهمتان، كل واحدة ٥ درجات و٤٠ كلمة على الأقل: نص وصفي + بريد إلكتروني (تحية، سبب الكتابة، التفاصيل، خاتمة واسم المرسل).</li>'+
+ '<li>انتبه للحروف الكبيرة والنقطة والإملاء وزمن الفعل، وظلّل دائرة واحدة فقط لكل سؤال.</li>'+
+ '<li>🔊 في الصفحة يقرأ الجهاز الحوارات بصوت إنجليزي. في الاختبار الحقيقي يُعاد التسجيل مرتين، فاستمع مرتين ثم أجب.</li></ul></details></div>';
+ h+='<div class="foot ar">تنفيذ المعلمة: هاجر البلوشية</div></div>';
+ $("#app").innerHTML=h;window.scrollTo(0,0);
+}
+
+// ---------- test ----------
+function openTest(ti){
+ var t=TESTS[ti];S={ti:ti,ans:{},marked:false,vp:perm(5,ti+3),rp:perm(5,ti+11)};AUD={};
+ var H='<div class="top" style="padding:12px"><b>'+t.name+'</b> – '+t.sub+'</div><div class="wrap" id="paperwrap">';
+ var head=function(){return '<div class="phead"><span>ENGLISH, GRADE 5, SEMESTER ONE – REVISION</span><span>'+t.name.toUpperCase()+'</span></div>'};
+ // LISTENING 1
+ H+='<div class="paper">'+head()+'<div class="stitle"><span>LISTENING 1 (Items 1–5)</span><span>(5 marks)</span></div>';
+ H+='<div class="instr">You are going to hear five short dialogues about <b>'+t.l1.topic+'</b>. Match the pictures with dialogues. For each text, shade in the bubble under the correct option.</div>';
+ H+='<div class="arh">اضغط ▶ لسماع كل حوار، ثم ظلّل حرف الصورة المناسبة. هناك صورة زائدة.</div><div class="plays">';
+ t.l1.d.forEach(function(d,i){AUD["l1"+i]=d.s;H+=pbtn("l1"+i,"▶ Text "+(i+1))});
+ H+='</div><div class="pics">';t.l1.pics.forEach(function(p,i){H+='<div class="pic"><span class="lt">'+L[i]+'.</span>'+p+'</div>'});H+='</div>';
+ H+='<table class="grid"><tr><th>Text</th>';for(var c=0;c<6;c++)H+='<th>'+L[c]+'</th>';H+='</tr>';
+ for(var r=0;r<5;r++){H+='<tr><td>'+(r+1)+'.</td>';for(var c=0;c<6;c++)H+='<td><span class="bub" data-k="l1_'+r+'" data-v="'+c+'" onclick="pick(this)"></span></td>';H+='</tr>'}
+ H+='</table><div class="trans"><b>Audio script:</b><br>'+t.l1.d.map(function(d,i){return '<b>'+(i+1)+'.</b> '+d.s.map(function(x){return esc(x[1])}).join(' – ')+' <i>→ '+L[d.a]+'</i>'}).join('<br>')+'</div></div>';
+ // LISTENING 2
+ AUD.l2=t.l2.s;
+ H+='<div class="paper">'+head()+'<div class="stitle"><span>LISTENING 2 (Items 6–10)</span><span>(5 marks)</span></div>';
+ H+='<div class="instr">You are going to hear '+t.l2.intro+'. Listen, and shade in the bubble next to the correct option.</div><div class="arh">استمع للحوار كاملًا (مرتين)، ثم اختر الإجابة الصحيحة.</div><div class="plays">'+pbtn("l2","▶ Play the dialogue")+'</div>';
+ t.l2.q.forEach(function(q,i){H+=mcq("l2_"+i,i+6,q.q,q.o)});
+ H+='<div class="trans"><b>Audio script:</b><br>'+t.l2.s.map(function(x){return esc(x[1])}).join('<br>')+'</div>';
+ H+=sbox("LISTENING","sc_l")+'</div>';
+ // VOCAB
+ H+='<div class="paper">'+head()+'<div class="stitle"><span>VOCABULARY (Items 1–5)</span><span>(5 marks)</span></div><div class="instr">Match the pictures with the words. For each picture, shade in the bubble under the correct option.</div><div class="arh">انظر لكل صورة واختر الكلمة المناسبة. هناك كلمة زائدة.</div><div class="pics">';
+ S.vp.forEach(function(pi,i){H+='<div class="pic"><span class="lt">'+(i+1)+'.</span>'+t.voc.p[pi]+'</div>'});H+='</div>';
+ H+='<table class="grid"><tr><th></th>';t.voc.w.forEach(function(w){H+='<th style="font-size:11.5px;font-weight:normal">'+w+'</th>'});H+='</tr>';
+ for(var r=0;r<5;r++){H+='<tr><td>'+(r+1)+'.</td>';for(var c=0;c<6;c++)H+='<td><span class="bub" data-k="v_'+r+'" data-v="'+c+'" onclick="pick(this)"></span></td>';H+='</tr>'}
+ H+='</table></div>';
+ // GRAMMAR
+ H+='<div class="paper">'+head()+'<div class="stitle"><span>GRAMMAR (Items 6–10)</span><span>(5 marks)</span></div><div class="instr">For each item, shade in the bubble next to the correct option.</div>';
+ t.gr.forEach(function(g,i){H+='<div class="gr"><b>'+(i+6)+'.</b> '+esc(g.b)+' '+g.o.map(function(o,j){return '<span class="ib" onclick="pick(this.firstChild)"><span class="bub" data-k="g_'+i+'" data-v="'+j+'"></span>'+esc(o)+'</span>'}).join(' / ')+' <span style="letter-spacing:1px">__________</span> '+esc(g.e)+'<br><span class="hint">💡 '+g.h+'</span></div>'});
+ H+=sbox("GRM/VCB","sc_g")+'</div>';
+ // READING 1
+ H+='<div class="paper">'+head()+'<div class="stitle"><span>READING 1 (Items 1–5)</span><span>(5 marks)</span></div><div class="instr">Read the texts. Match the pictures with the texts. For each text, shade in the bubble under the correct option.</div><div class="pics">';
+ S.rp.forEach(function(pi,i){H+='<div class="pic"><span class="lt">'+L[i]+'.</span>'+t.r1.p[pi]+'</div>'});H+='</div>';
+ H+='<table class="grid r1t"><tr><th>Texts</th><th></th>';for(var c=0;c<5;c++)H+='<th>'+L[c]+'</th>';H+='</tr>';
+ t.r1.t.forEach(function(tx,r){H+='<tr><td>'+(r+1)+'.</td><td class="tx">'+esc(tx)+'</td>';for(var c=0;c<5;c++)H+='<td><span class="bub" data-k="r1_'+r+'" data-v="'+c+'" onclick="pick(this)"></span></td>';H+='</tr>'});
+ H+='</table></div>';
+ // READING 2
+ H+='<div class="paper">'+head()+'<div class="stitle"><span>READING 2 (Items 6–10)</span><span>(5 marks)</span></div><div class="instr">Read the text. Are the statements True or False? Shade in the correct bubble.</div><div class="passage">'+esc(t.r2.t)+'</div>';
+ H+='<table class="grid tf"><tr><th style="text-align:left">Statements</th><th>True</th><th>False</th></tr>';
+ t.r2.s.forEach(function(s,i){H+='<tr><td class="st"><b>'+(i+6)+'.</b> '+esc(s[0])+'</td><td><span class="bub" data-k="r2_'+i+'" data-v="1" onclick="pick(this)"></span></td><td><span class="bub" data-k="r2_'+i+'" data-v="0" onclick="pick(this)"></span></td></tr>'});
+ H+='</table>'+sbox("READING","sc_r")+'</div>';
+ // WRITING
+ H+='<div class="paper">'+head()+'<div class="stitle"><span>WRITING 1</span><span>(5 marks)</span></div><div class="instr" style="font-style:normal">Write a descriptive text of <b>at least 40 words</b> on the following topic:</div><div class="wbox" style="text-align:center"><b>“'+esc(t.w1.topic)+'”</b></div><div>Use these questions to plan your writing:<ul>'+t.w1.q.map(function(q){return '<li>'+esc(q)+'</li>'}).join('')+'</ul>Your writing should be clear and organised.</div>'+wr(1,false)+'<div class="model" id="m1"><b>Model answer:</b>\n'+esc(t.w1.m)+'</div></div>';
+ H+='<div class="paper">'+head()+'<div class="stitle"><span>WRITING 2</span><span>(5 marks)</span></div><div class="instr" style="font-style:normal">Complete the following task. Write <b>at least 40 words</b>.</div><div class="wbox"><b>Situation:</b> '+esc(t.w2.sit)+'</div><div>Use these questions to help you plan your writing:<ul>'+t.w2.q.map(function(q){return '<li>'+esc(q)+'</li>'}).join('')+'</ul>Your writing should be clear and well organised.</div>'+wr(2,true)+'<div class="model" id="m2"><b>Model answer:</b>\n'+esc(t.w2.m)+'</div>'+sbox("WRITING","sc_w")+'</div>';
+ H+='<div id="res"></div></div><div class="bar"><button class="btn s" onclick="home()">🏠 Tests</button><button class="btn p" id="mk" onclick="mark()">✅ Finish & Mark</button></div>';
+ $("#app").innerHTML=H;window.scrollTo(0,0);
+}
+function mcq(k,n,q,o){return '<div class="q"><div class="qt"><span class="num">'+n+'.</span><span>'+esc(q)+'</span></div><div class="opts">'+o.map(function(x,j){return '<span class="opt" onclick="pick(this.firstChild)"><span class="bub" data-k="'+k+'" data-v="'+j+'"></span>'+esc(x)+'</span>'}).join('')+'</div></div>'}
+function sbox(label,id){return '<div class="score"><span>'+label+'<br>SCORE</span><div class="sbox"><div id="'+id+'"></div><div>10</div></div></div>'}
+function wr(n,email){
+ var items=email?["كتبت تحية في البداية (Dear …,)","أجبت عن جميع الأسئلة المطلوبة","استخدمت الحروف الكبيرة والنقطة والفاصلة","استخدمت زمن الفعل الصحيح","كتبت خاتمة واسمي في النهاية"]:["أجبت عن جميع الأسئلة المطلوبة","كتابتي مرتبة وجملي كاملة ومترابطة","استخدمت الحروف الكبيرة والنقطة","استخدمت زمن الفعل الصحيح والإملاء صحيح"];
+ return '<textarea id="w'+n+'" placeholder="Write here..." oninput="wc('+n+')" spellcheck="false"></textarea><div class="wc no" id="wc'+n+'">Words: 0 / 40</div>'+
+ '<div class="chk"><b>✔️ صحّح كتابتك (كل بند = درجة):</b>'+(email?'':'<label><input type="checkbox" id="wa'+n+'" disabled> كتبت ٤٠ كلمة على الأقل (تلقائي)</label>')+items.map(function(x,i){return '<label><input type="checkbox" class="wk'+n+'"> '+x+'</label>'}).join('')+
+ (email?'<label style="color:#666;font-size:12px">* إذا كتبت أقل من ٤٠ كلمة تنقص درجة.</label>':'')+'<button class="btn s" style="margin-top:6px;padding:7px 12px;font-size:13px" onclick="var m=document.getElementById(\'m'+n+'\');m.style.display=m.style.display==\'block\'?\'none\':\'block\'">👀 نموذج إجابة</button></div>';
+}
+function wc(n){var v=$("#w"+n).value.trim(),c=v?v.split(/\s+/).length:0,e=$("#wc"+n);e.textContent="Words: "+c+" / 40";e.className="wc "+(c>=40?"ok":"no");var a=$("#wa"+n);if(a)a.checked=c>=40;return c}
+function pick(b){if(!b||S.marked)return;var k=b.dataset.k;document.querySelectorAll('.bub[data-k="'+k+'"]').forEach(function(x){x.classList.remove("on")});b.classList.add("on");S.ans[k]=+b.dataset.v}
+function chk(k,correct){var got=S.ans[k];document.querySelectorAll('.bub[data-k="'+k+'"]').forEach(function(x){var v=+x.dataset.v;if(v===got)x.classList.add(v===correct?"ok":"bad");else if(v===correct)x.classList.add("should")});return got===correct?1:0}
+function mark(){
+ if(S.marked){openTest(S.ti);return}
+ var t=TESTS[S.ti],l=0,g=0,r=0;
+ t.l1.d.forEach(function(d,i){l+=chk("l1_"+i,d.a)});t.l2.q.forEach(function(q,i){l+=chk("l2_"+i,q.a)});
+ S.vp.forEach(function(pi,i){g+=chk("v_"+i,t.voc.a[pi])});t.gr.forEach(function(q,i){g+=chk("g_"+i,q.a)});
+ t.r1.t.forEach(function(x,i){r+=chk("r1_"+i,S.rp.indexOf(t.r1.a[i]))});t.r2.s.forEach(function(s,i){r+=chk("r2_"+i,s[1]?1:0)});
+ var w=0;[1,2].forEach(function(n){var c=wc(n),s=document.querySelectorAll(".wk"+n+":checked").length;if(n==1){s+=c>=40?1:0}else if(c<40&&s>0)s--;if(c===0)s=0;w+=Math.min(5,s)});
+ S.marked=true;$("#paperwrap").classList.add("marked");
+ $("#sc_l").textContent=l;$("#sc_g").textContent=g;$("#sc_r").textContent=r;$("#sc_w").textContent=w;
+ var tot=l+g+r+w;saveBest(S.ti,tot);
+ var msg=tot>=36?"ممتاز! 🌟 أنت جاهز للاختبار":tot>=28?"جيد جدًا 👏 راجع الأخطاء الملونة بالأحمر":"راجع الإجابات الصحيحة (الدائرة الخضراء) وأعد المحاولة 💪";
+ $("#res").innerHTML='<div class="card result"><h2>Your score: '+tot+' / 40</h2><div class="ar">'+msg+'</div><table class="rt"><tr><td>LISTENING</td><td>'+l+' / 10</td></tr><tr><td>GRM/VCB</td><td>'+g+' / 10</td></tr><tr><td>READING</td><td>'+r+' / 10</td></tr><tr><td>WRITING</td><td>'+w+' / 10</td></tr><tr><td><b>TOTAL</b></td><td>'+tot+' / 40</td></tr></table><div class="ar" style="font-size:13px;color:#555">🟢 الإجابة الصحيحة • 🔴 إجابتك الخاطئة • تظهر الآن نصوص الاستماع والتلميحات تحت الأسئلة. درجة الكتابة من قائمة التحقق — يمكن لولي الأمر مراجعتها مع نموذج الإجابة.</div></div>';
+ $("#mk").textContent="🔄 Try again";
+ document.querySelectorAll(".model").forEach(function(m){m.style.display="block"});
+ $("#res").scrollIntoView({behavior:"smooth"});
+}
+home();
+</script>
+</body>
+</html>
