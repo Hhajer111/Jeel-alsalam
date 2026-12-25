@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار تجريبي: مساعد صحي (قسطرة وريدية)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f6;color:#17302f;font:18px/1.6 "Segoe UI",Tahoma,Arial,sans-serif}
+main{max-width:640px;margin:auto;padding:20px 16px 48px}
+h1{font-size:22px;margin:0 0 4px}
+.note,.en{color:#4d6564;font-size:15px}
+.en{display:block;direction:ltr;text-align:right}
+.bar{height:6px;background:#d5e0df;border-radius:3px;margin:16px 0 8px}
+.bar i{display:block;height:100%;background:#0b6b66;border-radius:3px}
+h2{font-size:20px;margin:16px 0}
+button{font:inherit;cursor:pointer;border-radius:10px;width:100%;padding:12px 14px;margin:0 0 10px}
+.opt{background:#fff;border:2px solid #cfdbda;color:inherit;text-align:right}
+.opt:disabled{cursor:default}
+.ok{border-color:#1b7f3b;background:#e5f5e9}
+.no{border-color:#b3261e;background:#fbe9e7}
+.go{background:#0b6b66;color:#fff;border:0;text-align:center;font-weight:600}
+.ex{background:#fff;border-radius:10px;padding:12px 14px;margin:4px 0 14px}
+.rev{background:#fff;border-radius:10px;padding:12px 14px;margin:0 0 10px}
+button:focus-visible{outline:3px solid #e0a100}
+</style>
+</head>
+<body>
+<main>
+<h1>اختبار تجريبي: مساعد صحي (قسطرة وريدية)</h1>
+<div class="note">أسئلة متوقعة للتدريب، وليست أسئلة رسمية من وزارة الصحة.</div>
+<div id="app"></div>
+</main>
+<script>
+// [السؤال, English, [الخيارات: الأول هو الصحيح], الشرح]
+const Q=[
+["ما أول خطوة قبل سحب الدم أو تركيب الكانيولا؟","What is the first step before the procedure?",["التحقق من هوية المريض|Identify the patient","ربط التورنيكيه على الذراع|Apply the tourniquet","تعقيم موضع الوخز|Clean the site","كتابة ملصق الأنبوب|Label the tube"],"الخطأ في هوية المريض من أخطر الأخطاء، لذلك يأتي التحقق قبل أي إجراء."],
+["كيف تتحقق من هوية مريض واعٍ؟","How do you identify a conscious patient?",["اسمه الكامل ورقم ملفه|Full name and file number","رقم غرفته ورقم سريره|Room number and bed number","اسمه الأول فقط|First name only","سؤال مريض مجاور|Ask the next patient"],"يلزم معرّفان على الأقل. رقم الغرفة أو السرير لا يُعتمد لأنه يتغير."],
+["ما الوريد المفضل لسحب الدم عند البالغين؟","Preferred vein for venipuncture in adults?",["|Median cubital vein","|Basilic vein","|Great saphenous vein","|External jugular vein"],"كبير وثابت وأبعد نسبيًا عن الشريان والأعصاب مقارنة بوريد Basilic."],
+["ما أقصى مدة موصى بها لربط التورنيكيه عند سحب الدم؟","Maximum recommended tourniquet time?",["دقيقة واحدة|1 minute","ثلاث دقائق|3 minutes","خمس دقائق|5 minutes","عشر دقائق|10 minutes"],"الإطالة تسبب تركّز الدم (hemoconcentration) وقد تغيّر النتائج."],
+["ما زاوية إدخال الإبرة المعتادة لسحب الدم الوريدي؟","Usual needle angle for venipuncture?",["|15–30°","|45–60°","|60–75°","|90°"],"زاوية 90° تُستخدم للحقن العضلي، والزاوية الكبيرة قد تخترق الوريد."],
+["ماذا تفعل بعد مسح الجلد بالكحول 70%؟","What do you do after cleaning with 70% alcohol?",["أتركه يجف وحده|Let it air dry","أنفخ عليه حتى يجف|Blow on it to dry","ألمس الوريد ثانية|Touch the vein again","أدخل الإبرة فورًا|Insert at once"],"الجفاف يكمل مفعول التعقيم ويقلل الألم وتكسر الدم. النفخ واللمس يلوثان الموضع."],
+["ما لون الكانيولا مقاس 20G؟","Colour of a 20G cannula?",["وردي|Pink","أخضر|Green","أزرق|Blue","أصفر|Yellow"],"20G وردي، 18G أخضر، 22G أزرق، 24G أصفر."],
+["أي كانيولا لها أكبر قطر؟","Which cannula has the largest diameter?",["|14G","|18G","|22G","|24G"],"كلما صغر رقم الـ gauge كبر القطر وزادت سرعة التدفق."],
+["مريض بالغ في صدمة نزفية ويحتاج سوائل بسرعة. ما الأنسب؟","Adult in haemorrhagic shock needs rapid fluids. Best choice?",["كانيولا واسعة|Large bore, 14–16G","كانيولا رفيعة|Small bore, 22–24G","إبرة فراشة|Butterfly needle, 23G","إبرة إنسولين|Insulin needle, 29G"],"القطر الواسع يسمح بإعطاء السوائل والدم بسرعة."],
+["ما المقاس الأنسب غالبًا لرضيع أوردته رفيعة؟","Usual size for an infant with fine veins?",["أصفر|24G Yellow","أخضر|18G Green","رمادي|16G Grey","برتقالي|14G Orange"],"24G من أصغر المقاسات الشائعة ويناسب الأوردة الصغيرة والضعيفة."],
+["أي ذراع تتجنب في مريض غسيل كلى؟","Which arm do you avoid in a dialysis patient?",["الذراع التي فيها فستولا|Arm with AV fistula","الذراع التي يكتب بها دائمًا|Dominant arm","الذراع اليسرى دائمًا|Always the left arm","الذراع ذات الأوردة الواضحة|Arm with clear veins"],"الفستولا هي شريان حياة مريض الغسيل، والوخز أو الربط قد يتلفها."],
+["مريضة لديها استئصال ثدي أيمن مع الغدد الليمفاوية. من أين تسحب؟","Right mastectomy with node removal. Which site?",["الذراع اليسرى|Left arm","الذراع اليمنى|Right arm","ظهر اليد اليمنى|Right hand","المعصم الأيمن|Right wrist"],"نتجنب جهة العملية بسبب خطر الوذمة الليمفاوية والعدوى."],
+["تورم وبرودة وشحوب حول الكانيولا. ما السبب؟","Swelling, coolness and pallor around the cannula?",["|Infiltration","|Phlebitis","|Air embolism","|Fluid overload"],"تسرّب المحلول إلى الأنسجة يسبب تورمًا وبرودة. Phlebitis يسبب حرارة واحمرارًا."],
+["ما أول تصرف عند حدوث Infiltration؟","First action for infiltration?",["إيقاف المحلول|Stop the infusion","زيادة سرعة المحلول|Increase the rate","دفع محلول بقوة|Flush with force","الانتظار ساعة|Wait one hour"],"نوقف المحلول ثم نزيل الكانيولا ونرفع الطرف ونبلّغ ونوثّق. إذا كان الدواء مهيّجًا للأنسجة (vesicant)، أوقفه وبلّغ فورًا قبل إزالة الكانيولا."],
+["احمرار وحرارة وألم على مسار الوريد. ما التشخيص الأرجح؟","Redness, warmth and pain along the vein?",["|Phlebitis","|Infiltration","|Haematoma","|Vasovagal syncope"],"Phlebitis هو التهاب الوريد. تُزال الكانيولا ويُختار موضع آخر."],
+["بدأ يظهر تجمع دموي أثناء سحب الدم. ماذا تفعل؟","A haematoma forms during the draw. What do you do?",["أفك الرباط وأسحب الإبرة وأضغط|Release, remove, press","أكمل السحب وأثبّت الإبرة وأنتظر|Continue, hold, wait","أشد الرباط وأحرّك الإبرة وأسحب|Tighten, move, draw","أدلّك الموضع وأدفئه وأكمل|Massage, warm, continue"],"فك التورنيكيه أولًا يقلل ضغط الوريد، ثم تُسحب الإبرة ويُضغط الموضع."],
+["شعر المريض بدوخة أثناء السحب. ما التصرف الصحيح؟","The patient feels faint during the draw?",["أوقف السحب وأمدده|Stop and lie him flat","أوقف السحب وأجعله يقف|Stop and stand him up","أكمل السحب بسرعة|Finish quickly","أتركه لأطلب مساعدة|Leave to get help"],"الأولوية لمنع السقوط: أزل الإبرة ومدده وابقَ معه واطلب المساعدة وراقب علاماته."],
+["خرج دم أحمر فاتح نابض. ماذا حدث؟","Bright red pulsating blood appears. What happened?",["وخز شريان|Arterial puncture","وخز وريد سليم|Normal venipuncture","وخز عصب|Nerve injury","وخز وعاء ليمفاوي|Lymphatic puncture"],"أزل الإبرة واضغط بقوة 5 دقائق على الأقل، ثم بلّغ ووثّق."],
+["أي عينة تُسحب أولًا؟","Which specimen is drawn first?",["مزرعة الدم|Blood culture","الأنبوب البنفسجي|Lavender EDTA","الأنبوب الرمادي|Grey fluoride","الأنبوب الأخضر|Green heparin"],"تُسحب المزرعة أولًا لتقليل خطر التلوث."],
+["أي أنبوب يُستخدم لفحص CBC؟","Which tube is used for CBC?",["بنفسجي|Lavender (EDTA)","أزرق فاتح|Light blue (citrate)","رمادي|Grey (fluoride)","أحمر|Red (no anticoagulant)"],"EDTA يمنع التجلط ويحافظ على شكل خلايا الدم."],
+["أي أنبوب يُستخدم لفحص PT/INR؟","Which tube is used for PT/INR?",["أزرق فاتح|Light blue","بنفسجي|Lavender","أخضر|Green","ذهبي|Gold (serum gel)"],"يحتوي على سترات الصوديوم، ويجب ملؤه إلى الخط المحدد."],
+["كيف تخلط الدم مع مانع التجلط في الأنبوب؟","How do you mix an anticoagulant tube?",["أقلبه بلطف عدة مرات|Invert it gently","أرجّه بقوة عدة مرات|Shake it vigorously","أتركه بدون تحريك|Leave it still","أنقله لأنبوب آخر|Pour into another tube"],"الرج القوي يكسر كريات الدم (hemolysis) ويفسد النتيجة."],
+["متى يُكتب ملصق أنبوب الدم؟","When do you label the tube?",["بعد السحب وبجانب المريض|After draw, at bedside","قبل السحب وبعيدًا عن المريض|Before draw, away from him","بعد الوصول إلى المختبر|On reaching the lab","في نهاية المناوبة|At end of shift"],"الكتابة عند المريض فور السحب تمنع تبديل العينات."],
+["ما أول تصرف بعد وخزة إبرة مستعملة؟","First action after a used needle-stick?",["أغسل بالماء والصابون|Wash with soap and water","أعصر الجرح بقوة لإخراج الدم|Squeeze the wound","أغمر الجرح في الكلور|Soak in bleach","أغطيه وأكمل العمل|Cover and continue"],"ثم بلّغ فورًا، لأن الوقاية من HIV تُبدأ في أسرع وقت وخلال 72 ساعة."],
+["كيف تتخلص من الإبرة المستعملة؟","How do you dispose of a used needle?",["في صندوق الأدوات الحادة فورًا|Sharps box at once","أعيد الغطاء بيدين ثم أرميها|Recap, then discard","في الكيس الأصفر|Yellow bag","أثنيها ثم أرميها|Bend, then discard"],"إعادة الغطاء أو ثني الإبرة من أسباب الوخز الشائعة."],
+["متى تُستبدل حاوية الأدوات الحادة؟","When is a sharps container replaced?",["عند امتلاء ثلاثة أرباعها|Three-quarters full","عند امتلائها بالكامل|Completely full","عند بروز الإبر منها|Needles sticking out","مرة واحدة كل سنة|Once every year"],"الامتلاء الزائد يعرّض العاملين للوخز."],
+["متى تنظف يديك عند التعامل مع المريض؟","When do you perform hand hygiene?",["قبل لمس المريض وبعده|Before and after contact","بعد لمس المريض فقط|After contact only","عند عدم لبس القفازات فقط|Only without gloves","عند اتساخ اليدين فقط|Only if visibly dirty"],"هما من اللحظات الخمس لنظافة اليدين. القفازات لا تغني عن تنظيف اليدين."],
+["رفض مريض بالغ واعٍ تركيب الكانيولا. ماذا تفعل؟","A competent adult refuses the cannula?",["أحترم رفضه وأبلّغ المسؤول|Respect and report","أركّبها له مع تثبيت يده|Hold him and insert","أخبره أنها إجراء آخر|Say it is something else","آخذ موافقة مرافقه بدلًا منه|Ask his companion"],"للمريض الواعي حق الرفض. اشرح له بهدوء، ثم بلّغ الممرض أو الطبيب ووثّق."],
+["أي نبض طبيعي لبالغ في الراحة؟","Which resting adult pulse is normal?",["|76 bpm","|42 bpm","|118 bpm","|135 bpm"],"المعدل الطبيعي للبالغ في الراحة 60–100 نبضة في الدقيقة."],
+["ما معنى الاختصار NPO؟","What does NPO mean?",["لا شيء عن طريق الفم|Nothing by mouth","دواء ليلي عن طريق الفم|Night oral medicine","ضغط ونبض طبيعيان|Normal pressure and pulse","إبرة عند اللزوم|Needle when needed"],"أي أن المريض صائم عن الأكل والشرب، مثل ما قبل العمليات."]
+];
+const app=document.getElementById('app');
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const txt=o=>{const[a,e]=o.split('|');return a+(e?`<span class="en">${e}</span>`:'')};
+let list,n,wrong;
+function start(qs){list=mix(qs);n=0;wrong=[];show()}
+function show(){
+  const[q,e,o,x]=list[n];
+  app.innerHTML=`<div class="bar"><i style="width:${n/list.length*100}%"></i></div><div class="note">السؤال ${n+1} من ${list.length}</div><h2>${q}<span class="en">${e}</span></h2><div id="os"></div><div id="fb" aria-live="polite"></div>`;
+  const os=document.getElementById('os');
+  mix(o).forEach(t=>{const b=document.createElement('button');b.className='opt';b.innerHTML=txt(t);b.dataset.ok=t===o[0]?1:'';b.onclick=()=>pick(b,x);os.append(b)});
+  scrollTo(0,0);
+}
+function pick(b,x){
+  document.querySelectorAll('.opt').forEach(k=>{k.disabled=true;if(k.dataset.ok)k.classList.add('ok')});
+  const ok=!!b.dataset.ok;
+  if(!ok){b.classList.add('no');wrong.push(list[n])}
+  const fb=document.getElementById('fb');
+  fb.innerHTML=`<div class="ex"><b>${ok?'إجابة صحيحة.':'إجابة خاطئة.'}</b> ${x}</div><button class="go">${n+1<list.length?'السؤال التالي':'عرض النتيجة'}</button>`;
+  const g=fb.querySelector('.go');g.onclick=()=>{n++;n<list.length?show():end()};
+  g.scrollIntoView({block:'nearest'});
+}
+function end(){
+  app.innerHTML=`<h2>النتيجة: ${list.length-wrong.length} من ${list.length}</h2>`+(wrong.length?'<button class="go" id="w">أعد الأسئلة الخاطئة فقط</button>':'')+'<button class="opt" id="r" style="text-align:center">أعد الاختبار كاملًا</button>'+(wrong.length?'<h2>للمراجعة</h2>':'')+wrong.map(([q,e,o,x])=>`<div class="rev"><b>${q}</b><br>${txt(o[0])}<div class="note">${x}</div></div>`).join('');
+  const w=wrong;
+  if(w.length)document.getElementById('w').onclick=()=>start(w);
+  document.getElementById('r').onclick=()=>start(Q);
+  scrollTo(0,0);
+}
+start(Q);
+</script>
+</body>
+</html>
